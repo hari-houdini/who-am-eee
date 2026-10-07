@@ -555,3 +555,21 @@ const server = Bun.serve({
 | Nested BEM (`.a__b__c`) | Max one level deep (`.a__b`) |
 | Animating layout properties | `transform` + `opacity` only |
 | `tabindex` > 0 | Correct DOM order |
+
+---
+
+## Agent skills
+
+Skills that support this repository's engineering workflow read from the following files for configuration:
+
+### Issue tracker
+
+Issues are tracked in [GitHub Issues](https://github.com/hari-houdini/who-am-eee/issues). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical triage labels route issues through the workflow. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Architecture decisions and domain context live in a single-context layout (`CONTEXT.md` + `docs/adr/`). See `docs/agents/domain.md`.
