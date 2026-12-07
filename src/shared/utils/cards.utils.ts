@@ -1,11 +1,10 @@
-import { CARD_THEMES, CAREER, FAN_TUNE, MOTIONS } from "../const/cards.const";
+import { CARD_THEMES, CAREER, FAN_TUNE } from "../const/cards.const";
 import { PROJECTS } from "../const/project.const";
 import type {
 	CardAccent,
 	CardData,
 	CardPose,
 	CardThemeId,
-	MotionId,
 } from "../types/cards.types";
 
 /** Accents the projects take in turn. */
@@ -51,32 +50,6 @@ function parseThemeHash(hash: string): CardThemeId | null {
 }
 
 /**
- * Turns a URL hash into an intro and outro id.
- *
- * @param hash - Raw `location.hash`, with or without the `#`.
- * @returns The motion it names, or `null` when it names none.
- */
-function parseMotionHash(hash: string): MotionId | null {
-	const parts = hash.replace(/^#/, "").toLowerCase().split("/");
-	for (const part of parts) {
-		const found = MOTIONS.find((spec) => spec.id === part);
-		if (found) return found.id;
-	}
-	return null;
-}
-
-/**
- * Writes the design and the motion as a URL hash.
- *
- * @param theme - The design showing.
- * @param motion - The intro and outro in use.
- * @returns The hash without its `#`, such as `mosaic/deal`.
- */
-function writeHash(theme: CardThemeId, motion: MotionId): string {
-	return `${theme}/${motion}`;
-}
-
-/**
  * Works out where one card sits in the Fan, from its distance to the place the
  * cards are at. The place need not be a whole card: between two cards the pose
  * glides from one to the other, which is what lets scrolling feel continuous.
@@ -109,4 +82,4 @@ function poseFor(
 	};
 }
 
-export { buildCards, parseMotionHash, parseThemeHash, poseFor, writeHash };
+export { buildCards, parseThemeHash, poseFor };

@@ -1,12 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { CARD_THEMES, MOTIONS } from "../const/cards.const";
-import {
-	buildCards,
-	parseMotionHash,
-	parseThemeHash,
-	poseFor,
-	writeHash,
-} from "./cards.utils";
+import { CARD_THEMES } from "../const/cards.const";
+import { buildCards, parseThemeHash, poseFor } from "./cards.utils";
 
 describe("buildCards", () => {
 	test("makes seven cards with unique ids", () => {
@@ -77,30 +71,5 @@ describe("poseFor", () => {
 	test("ribbon twists neighbours about the vertical, the others do not", () => {
 		expect(poseFor(4, 3, "ribbon").ry).toBeGreaterThan(0);
 		expect(poseFor(4, 3, "mosaic").ry).toBe(0);
-	});
-});
-
-describe("parseMotionHash", () => {
-	test("finds a motion after the design", () => {
-		expect(parseMotionHash("#mosaic/deal")).toBe("deal");
-		expect(parseMotionHash("#BLOOM")).toBe("bloom");
-	});
-	test("returns null for anything else", () => {
-		expect(parseMotionHash("#mosaic")).toBeNull();
-		expect(parseMotionHash("")).toBeNull();
-	});
-	test("every motion can be reached", () => {
-		for (const spec of MOTIONS) {
-			expect(parseMotionHash(spec.id)).toBe(spec.id);
-		}
-	});
-});
-
-describe("writeHash", () => {
-	test("joins design and motion, and reads back", () => {
-		const hash = writeHash("ribbon", "unfold");
-		expect(hash).toBe("ribbon/unfold");
-		expect(parseThemeHash(hash)).toBe("ribbon");
-		expect(parseMotionHash(hash)).toBe("unfold");
 	});
 });

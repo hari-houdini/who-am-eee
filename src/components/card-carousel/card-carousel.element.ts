@@ -1,8 +1,7 @@
 import {
 	CARDS_SHOWN_EVENT,
-	DEFAULT_MOTION,
 	DEFAULT_THEME,
-	MOTIONS,
+	REVEAL,
 } from "../../shared/const/cards.const";
 import {
 	DRAG_PER_CARD,
@@ -11,17 +10,10 @@ import {
 	SETTLE_MS,
 	SMOOTH_TIME,
 } from "../../shared/const/scroll.const";
-import type {
-	CardData,
-	CardsShown,
-	CardThemeId,
-	MotionId,
-	MotionSpec,
-} from "../../shared/types/cards.types";
+import type { CardData, CardThemeId } from "../../shared/types/cards.types";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
 	buildCards,
-	parseMotionHash,
 	parseThemeHash,
 	poseFor,
 } from "../../shared/utils/cards.utils";
@@ -100,30 +92,19 @@ function createItem(
 const VIEW_SHARE = 0.3;
 
 /**
- * Looks up an intro and outro.
- *
- * @param id - Which one.
- * @returns Its spec; the first when the id is unknown.
- */
-function motionSpec(id: MotionId): MotionSpec {
-	return MOTIONS.find((spec) => spec.id === id) ?? (MOTIONS[0] as MotionSpec);
-}
-
-/**
  * `<card-carousel>` a fan of holographic cards in one of three designs, set by
  * the `theme` attribute: `gargantua`, `mosaic` or `ribbon`.
  *
  * The cards sit at a place that need not be whole. The wheel, a drag, the keys
  * and the buttons all move a target, and the place chases it through a damped
  * spring, so every way of moving glides. When the cards scroll into view they
- * play an intro, and an outro when they scroll out; the `motion` attribute picks
- * which of five.
+ * play an intro, and an outro when they scroll out; they open like a hand.
  *
  * @customElement card-carousel
  */
 class CardCarousel extends HTMLElement {
 	/** Attributes that change the look. */
-	static observedAttributes = ["theme", "motion"];
+	static observedAttributes = ["theme"];
 
 	/** Removes every listener at once. */
 	#controller: AbortController | null = null;
@@ -143,7 +124,7 @@ class CardCarousel extends HTMLElement {
 	/** Card the chosen look is on, so work is done only when it changes. */
 	#active = -1;
 
-	/** Design and motion last reported, so the picker hears only changes. */
+	/** Design last reported, so the picker hears only changes. */
 	#look = "";
 
 	/** Design the cards were last dressed in. */
@@ -208,11 +189,6 @@ class CardCarousel extends HTMLElement {
 	/** The card design showing now. */
 	get theme(): CardThemeId {
 		return parseThemeHash(this.getAttribute("theme") ?? "") ?? DEFAULT_THEME;
-	}
-
-	/** The intro and outro in use. */
-	get motion(): MotionId {
-		return parseMotionHash(this.getAttribute("motion") ?? "") ?? DEFAULT_MOTION;
 	}
 
 	/** Builds the cards and wires every way of moving. */
@@ -335,22 +311,8 @@ class CardCarousel extends HTMLElement {
 	/** Nothing to do: styles and listeners stay with the element. */
 	adoptedCallback(): void {}
 
-	/**
-	 * Redraws when the design changes, and plays the new motion when it does.
-	 *
-	 * @param name - Attribute that changed.
-	 * @param oldValue - Value before.
-	 * @param newValue - Value now.
-	 */
-	attributeChangedCallback(
-		name: string,
-		oldValue: string | null,
-		newValue: string | null,
-	): void {
-		if (name === "motion" && oldValue !== null && oldValue !== newValue) {
-			this.replay();
-			return;
-		}
+	/** Redraws when the design changes. */
+	attributeChangedCallback(): void {
 		this.#render();
 	}
 
@@ -430,7 +392,7 @@ class CardCarousel extends HTMLElement {
 		this.#last = now;
 		const calm = this.#calm();
 		const count = this.#cards.length;
-		const spec = motionSpec(this.motion);
+		const spec = REVEAL;
 		if (calm) {
 			this.#spring = { value: this.#target, velocity: 0 };
 			this.#reveal = this.#direction === 1 ? 1 : 0;
@@ -567,7 +529,7 @@ class CardCarousel extends HTMLElement {
 		const shadow = this.shadowRoot;
 		if (!shadow) return;
 		const theme = this.theme;
-		const spec = motionSpec(this.motion);
+		const spec = REVEAL;
 		const count = this.#cards.length;
 		const place = clampPosition(this.#spring.value, count || 1);
 		const active = Math.round(place);
@@ -596,8 +558,7 @@ class CardCarousel extends HTMLElement {
 							),
 							entering,
 						);
-			const pose =
-				t >= 1 ? base : revealPose(spec.id, base, t, i < active ? -1 : 1);
+			const pose = t >= 1 ? base : revealPose(base, t);
 			item.classList.toggle("carousel__item--gone", pose.opacity < 0.04);
 			item.style.setProperty("--x", pose.x.toFixed(4));
 			item.style.setProperty("--y", pose.y.toFixed(4));
@@ -608,13 +569,11 @@ class CardCarousel extends HTMLElement {
 			item.style.setProperty("--o", pose.opacity.toFixed(3));
 			item.style.setProperty("--layer", String(pose.layer));
 		});
-		const look = `${theme}/${spec.id}`;
+		const look = theme;
 		if (look !== this.#look) {
 			this.#look = look;
 			dispatchEvent(
-				new CustomEvent<CardsShown>(CARDS_SHOWN_EVENT, {
-					detail: { theme, motion: spec.id },
-				}),
+				new CustomEvent<CardThemeId>(CARDS_SHOWN_EVENT, { detail: theme }),
 			);
 		}
 		if (active === this.#active && look === this.#dressed) return;

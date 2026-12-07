@@ -57,8 +57,8 @@ Bun runtime, no framework.
   foil). Each bends the Fan its own way. More designs will follow, and the cards
   are not yet placed in the space canvases. The cards move with the wheel, a
   trackpad or a swipe, damped so they glide and settle on a card, and play an
-  intro when the carousel comes into view and an outro when it leaves. Five
-  intros are being compared (Rise, Deal, Unfold, Drift, Bloom); none is chosen.
+  intro when the carousel comes into view and an outro when it leaves. The
+  intro opens the cards like a hand (Unfold, chosen from five tried).
   The seven cards are the owner's work, projects and study, using only the
   evidence on hand.
 

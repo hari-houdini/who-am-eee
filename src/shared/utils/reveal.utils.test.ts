@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { MOTIONS } from "../const/cards.const";
+import { REVEAL } from "../const/cards.const";
 import { poseFor } from "./cards.utils";
 import {
 	cardProgress,
@@ -65,36 +65,25 @@ describe("cardProgress", () => {
 
 describe("revealPose", () => {
 	const rest = poseFor(4, 3, "mosaic");
-	test("every motion lands exactly on the resting pose", () => {
-		for (const spec of MOTIONS) {
-			expect(revealPose(spec.id, rest, 1, 1)).toEqual(rest);
-		}
+	test("lands exactly on the resting pose", () => {
+		expect(revealPose(rest, 1)).toEqual(rest);
 	});
-	test("every motion starts unseen", () => {
-		for (const spec of MOTIONS) {
-			expect(revealPose(spec.id, rest, 0, 1).opacity).toBe(0);
-		}
+	test("starts unseen and shut: no fan angle, no drop", () => {
+		const shut = revealPose(rest, 0);
+		expect(shut.opacity).toBe(0);
+		expect(shut.rz).toBe(0);
+		expect(shut.y).toBe(0);
 	});
-	test("rise comes from below, bloom from behind, deal from the left", () => {
-		expect(revealPose("rise", rest, 0, 1).y).toBeGreaterThan(rest.y + 2);
-		expect(revealPose("bloom", rest, 0, 1).z).toBeLessThan(rest.z - 5);
-		expect(revealPose("deal", rest, 0, 1).x).toBeLessThan(rest.x - 2);
-	});
-	test("unfold starts shut: no fan angle", () => {
-		expect(revealPose("unfold", rest, 0, 1).rz).toBe(0);
-	});
-	test("drift comes in from the side the card is on", () => {
-		expect(revealPose("drift", rest, 0, 1).x).toBeGreaterThan(rest.x);
-		expect(revealPose("drift", rest, 0, -1).x).toBeLessThan(rest.x);
+	test("opens in between", () => {
+		const half = revealPose(rest, 0.5);
+		expect(half.rz).toBeCloseTo(rest.rz / 2);
+		expect(half.opacity).toBe(rest.opacity);
 	});
 });
 
-describe("MOTIONS", () => {
-	test("five, each with a shorter outro and a stagger that leaves room to play", () => {
-		expect(MOTIONS).toHaveLength(5);
-		for (const spec of MOTIONS) {
-			expect(spec.outro).toBeLessThanOrEqual(spec.intro);
-			expect(spec.stagger * 6).toBeLessThan(0.8);
-		}
+describe("REVEAL", () => {
+	test("the outro is shorter and the stagger leaves room to play", () => {
+		expect(REVEAL.outro).toBeLessThanOrEqual(REVEAL.intro);
+		expect(REVEAL.stagger * 6).toBeLessThan(0.8);
 	});
 });

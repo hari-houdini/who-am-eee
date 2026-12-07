@@ -1,4 +1,4 @@
-import type { CardPose, MotionSpec } from "../types/cards.types";
+import type { CardPose, RevealSpec } from "../types/cards.types";
 
 /**
  * Clamps to the unit range.
@@ -43,7 +43,7 @@ function revealRank(
 	index: number,
 	active: number,
 	count: number,
-	order: MotionSpec["order"],
+	order: RevealSpec["order"],
 ): number {
 	if (order === "left") return index;
 	if (order === "right") return count - 1 - index;
@@ -83,64 +83,22 @@ function shapeProgress(t: number, entering: boolean): number {
 }
 
 /**
- * Bends a resting pose towards where the card comes from or goes to.
+ * Bends a resting pose towards a shut hand: every card folds back on the one
+ * beneath it, flat and a little small, and fades in at once.
  *
- * @param motion - Which intro and outro.
  * @param pose - The card's resting place in the Fan.
- * @param t - Eased progress: `0` away, `1` at rest.
- * @param side - `-1` for a card left of the chosen one, `1` for the right.
+ * @param t - Eased progress: `0` shut, `1` at rest.
  * @returns A pose between the two.
  */
-function revealPose(
-	motion: MotionSpec["id"],
-	pose: CardPose,
-	t: number,
-	side: -1 | 1,
-): CardPose {
-	const u = 1 - t;
-	switch (motion) {
-		case "rise":
-			return {
-				...pose,
-				y: pose.y + u * 3.6,
-				scale: pose.scale * (0.9 + 0.1 * t),
-				opacity: pose.opacity * unit(t * 2.4),
-			};
-		case "deal":
-			return {
-				...pose,
-				x: pose.x - u * 3.4,
-				y: pose.y + u * 0.5,
-				rz: pose.rz * t - u * 14,
-				ry: pose.ry - u * 28,
-				opacity: pose.opacity * unit(t * 3),
-			};
-		case "unfold":
-			return {
-				...pose,
-				y: pose.y * t,
-				rz: pose.rz * t,
-				ry: pose.ry * t,
-				scale: pose.scale * (0.94 + 0.06 * t),
-				opacity: pose.opacity * unit(t * 5),
-			};
-		case "drift":
-			return {
-				...pose,
-				x: pose.x + side * u * 4.2,
-				y: pose.y + u * 0.6,
-				ry: pose.ry + side * u * 62,
-				opacity: pose.opacity * unit(t * 2.2),
-			};
-		case "bloom":
-			return {
-				...pose,
-				z: pose.z - u * 10,
-				y: pose.y + u * 0.5,
-				ry: pose.ry + side * u * 26,
-				opacity: pose.opacity * unit(t * 1.8),
-			};
-	}
+function revealPose(pose: CardPose, t: number): CardPose {
+	return {
+		...pose,
+		y: pose.y * t,
+		rz: pose.rz * t,
+		ry: pose.ry * t,
+		scale: pose.scale * (0.94 + 0.06 * t),
+		opacity: pose.opacity * unit(t * 5),
+	};
 }
 
 export {

@@ -41,22 +41,13 @@ type CardThemeSpec = {
 	caption: string;
 };
 
-/** The five ways the cards arrive and leave. */
-type MotionId = "rise" | "deal" | "unfold" | "drift" | "bloom";
-
-/** One intro and outro, as the picker lists it and the carousel plays it. */
-type MotionSpec = {
-	/** Identifier and URL hash. */
-	id: MotionId;
-	/** Display name. */
-	name: string;
-	/** One line on how the cards move. */
-	caption: string;
+/** How the cards arrive and leave. */
+type RevealSpec = {
 	/** Seconds the whole intro takes, last card included. */
 	intro: number;
 	/** Seconds the outro takes; shorter, because leaving should not hold anyone. */
 	outro: number;
-	/** Share of the run the start of one card trails the one before, `0` to `0.2`. */
+	/** Share of the run the start of one card trails the one before. */
 	stagger: number;
 	/** Which card goes first: the chosen one and outwards, or from one end. */
 	order: "centre" | "left" | "right";
@@ -66,18 +57,8 @@ type MotionSpec = {
 type CardsPick = {
 	/** A card design. */
 	theme?: CardThemeId;
-	/** An intro and outro. */
-	motion?: MotionId;
 	/** `true` to play the outro and then the intro again. */
 	replay?: boolean;
-};
-
-/** What the carousel reports once drawn. */
-type CardsShown = {
-	/** The design showing. */
-	theme: CardThemeId;
-	/** The intro and outro in use. */
-	motion: MotionId;
 };
 
 /** How the Fan is bent for one card design. */
@@ -120,10 +101,8 @@ export type {
 	CardData,
 	CardPose,
 	CardsPick,
-	CardsShown,
 	CardThemeId,
 	CardThemeSpec,
 	FanTune,
-	MotionId,
-	MotionSpec,
+	RevealSpec,
 };
