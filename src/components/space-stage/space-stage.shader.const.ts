@@ -58,6 +58,7 @@ uniform float uTime;
 uniform float uStars;
 uniform float uNeb;
 uniform float uBand;
+uniform float uVoid;
 varying vec3 vDir;
 ${NOISE_GLSL}
 vec3 starLayer(vec3 d, float scale, float density, float seed) {
@@ -80,7 +81,8 @@ void main() {
 	vec3 d = normalize(vDir);
 	float up = clamp(d.y, 0.0, 1.0);
 	vec3 col = mix(uHorizon, uZenith, pow(up, 0.45));
-	col += uHorizon * exp(-max(d.y, 0.0) * 9.0) * 0.9;
+	col += uHorizon * exp(-max(d.y, 0.0) * 9.0) * 0.9 * (1.0 - uVoid);
+	col = mix(col, uZenith, uVoid);
 
 	vec3 bn = normalize(vec3(0.3, 0.8, -0.5));
 	float band = exp(-pow(dot(d, bn) * 3.2, 2.0));
@@ -90,16 +92,16 @@ void main() {
 	float n1 = smoothstep(0.35, 0.85, w);
 	float n2 = smoothstep(0.45, 0.9, fbm(q * 3.1 + 7.0));
 	vec3 neb = (mix(uNebA, uNebB, w) * n1 + uNebC * n2 * 0.7) * uNeb * (0.3 + band * uBand * 1.5);
-	float above = smoothstep(-0.02, 0.22, d.y);
+	float above = max(smoothstep(-0.02, 0.22, d.y), uVoid);
 	col += neb * 0.6 * above;
 
 	vec3 st = starLayer(d, 18.0, uStars * 0.04, 11.0) * 0.6
 		+ starLayer(d, 38.0, uStars * 0.3, 1.0)
 		+ starLayer(d, 70.0, uStars * 0.4, 2.0)
 		+ starLayer(d, 130.0, uStars * 0.5, 3.0) * 0.8;
-	col += st * (1.0 + band * uBand * 2.2) * smoothstep(-0.02, 0.12, d.y) * 1.5;
+	col += st * (1.0 + band * uBand * 2.2) * max(smoothstep(-0.02, 0.12, d.y), uVoid) * 1.5;
 
-	col = mix(col, uHorizon * 0.4, smoothstep(0.0, -0.25, d.y));
+	col = mix(col, uHorizon * 0.4, smoothstep(0.0, -0.25, d.y) * (1.0 - uVoid));
 	gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -219,6 +221,23 @@ void main() {
 }
 `;
 
+/**
+ * Throws away broken pixels before bloom sees them. One not-a-number or
+ * infinite value would otherwise be blurred across the whole frame as black.
+ */
+const GUARD_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tDiffuse;
+varying vec2 vUv;
+float sane(float v) {
+	return v >= 0.0 && v < 4000.0 ? v : 0.0;
+}
+void main() {
+	vec4 c = texture2D(tDiffuse, vUv);
+	gl_FragColor = vec4(sane(c.r), sane(c.g), sane(c.b), 1.0);
+}
+`;
+
 /** Final pass: chromatic fringe, vignette and film grain, in display space. */
 const FX_FRAG = /* glsl */ `
 precision highp float;
@@ -227,6 +246,8 @@ uniform float uTime;
 uniform float uFringe;
 uniform float uVignette;
 uniform float uGrain;
+uniform float uRush;
+uniform vec2 uCentre;
 varying vec2 vUv;
 float rnd(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -239,6 +260,17 @@ void main() {
 		texture2D(tDiffuse, vUv - off).r,
 		texture2D(tDiffuse, vUv).g,
 		texture2D(tDiffuse, vUv + off).b);
+	if (uRush > 0.0) {
+		// Everything smears away from the point being flown at.
+		vec2 away = vUv - uCentre;
+		float jitter = rnd(vUv * 913.0 + fract(uTime));
+		vec3 acc = col;
+		for (int i = 0; i < 9; i++) {
+			float s = (float(i) + jitter) / 9.0 * uRush * 0.085;
+			acc += texture2D(tDiffuse, vUv - away * s).rgb;
+		}
+		col = mix(col, acc / 10.0, smoothstep(0.06, 0.42, length(away)));
+	}
 	col *= 1.0 - uVignette * smoothstep(0.1, 0.62, r2 * 2.0);
 	col += (rnd(vUv * 1731.0 + fract(uTime) * 91.0) - 0.5) * uGrain;
 	gl_FragColor = vec4(col, 1.0);
@@ -249,6 +281,7 @@ export {
 	BILLBOARD_VERT,
 	FX_FRAG,
 	GLOW_FRAG,
+	GUARD_FRAG,
 	NOISE_GLSL,
 	SKY_FRAG,
 	SKY_VERT,

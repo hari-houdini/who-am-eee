@@ -38,8 +38,8 @@ function createSpaceTab(family: { id: string; name: string }): HTMLLIElement {
 }
 
 /**
- * `<space-picker>` the five-way switch under the scene: tabs, the caption of
- * the space showing, and the keyboard shortcuts.
+ * `<space-picker>` the switch under the scene: a tab per space, the caption of
+ * what is showing and the keyboard shortcuts.
  *
  * @customElement space-picker
  */
@@ -129,6 +129,14 @@ class SpacePicker extends HTMLElement {
 			const on = button.getAttribute("data-family") === family;
 			button.classList.toggle("picker__space--on", on);
 			button.setAttribute("aria-pressed", String(on));
+		}
+		const action = shadow?.querySelector<HTMLElement>(".picker__action");
+		if (action) action.hidden = family !== "speed";
+		const hint = shadow?.querySelector(".picker__hint");
+		if (hint) {
+			hint.textContent = `G, E, P, L pick a space. Move the cursor to ${
+				family === "speed" ? "bend the run" : "stir the water"
+			}.`;
 		}
 		const caption = shadow?.querySelector(".picker__caption");
 		const space = SPACES.find((s) => s.id === id);

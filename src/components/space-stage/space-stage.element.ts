@@ -13,8 +13,9 @@ import { createStage, type Stage } from "./space-stage.scene.animation";
 import template from "./space-stage.template.html" with { type: "text" };
 
 /**
- * `<space-stage>` the abstract-space scene: five worlds of neon, crystal and
- * stars standing in rippling water, swapped by window events.
+ * `<space-stage>` the abstract-space scene: worlds of light, glass and stars
+ * standing in rippling water, swapped by window events. Holding the pointer, or
+ * the space bar, jumps the light-speed worlds to full speed.
  *
  * @customElement space-stage
  */
@@ -130,6 +131,30 @@ class SpaceStage extends HTMLElement {
 			() => this.#stage?.pointer(0, 0, false),
 			{ signal },
 		);
+
+		this.addEventListener("pointerdown", () => this.#stage?.jump(true), {
+			signal,
+		});
+		for (const type of ["pointerup", "pointercancel", "blur"] as const) {
+			addEventListener(type, () => this.#stage?.jump(false), { signal });
+		}
+		for (const [type, held] of [
+			["keydown", true],
+			["keyup", false],
+		] as const) {
+			addEventListener(
+				type,
+				(event) => {
+					const e = event as KeyboardEvent;
+					// A focused button or link keeps the space bar for itself.
+					if (e.code !== "Space" || e.composedPath()[0] !== document.body)
+						return;
+					e.preventDefault();
+					this.#stage?.jump(held);
+				},
+				{ signal },
+			);
+		}
 
 		void this.#swap(parseSpaceHash(location.hash) ?? DEFAULT_SPACE, true);
 	}

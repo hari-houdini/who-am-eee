@@ -75,9 +75,26 @@ const PRISM_SCENE = {
 	"id" | "family" | "name" | "caption" | "alt"
 >;
 
+/** Camera and water shared by the light-speed space. */
+const SPEED_SCENE = {
+	fog: 0.004,
+	camera: {
+		eye: [0, 5.4, 14],
+		look: [0, 6, -60],
+		fov: 72,
+		drift: [0.7, 0.25, 0.4],
+	},
+	water: {
+		deep: "#020208",
+		reflect: 0.86,
+		ripple: 0.6,
+		source: [0, -24, 7],
+	},
+} as const satisfies Pick<SpaceSpec, "fog" | "camera" | "water">;
+
 /**
- * The chosen spaces and their variations. Colours drive the shared sky, fog,
- * water and grade; each variation's own geometry lives in its builder.
+ * The chosen spaces, one each. Colours drive the shared sky, fog,
+ * water and grade; each space's own geometry lives in its builder.
  */
 const SPACES = [
 	{
@@ -128,13 +145,32 @@ const SPACES = [
 		alt: "A thin twisted blade of glass tumbles above black water, violet-tinged, flashing from edge-on to flat.",
 		...PRISM_SCENE,
 	},
+	{
+		id: "nebula",
+		family: "speed",
+		name: "Nebula",
+		caption: "Through a stellar nursery. Nobody woke up.",
+		alt: "Clouds of rose, teal, violet and amber gas lit from within roll past, with bright stars flaring among them.",
+		sky: {
+			zenith: "#02020c",
+			horizon: "#02020c",
+			nebula: ["#3a0f5a", "#7a1a3a", "#064a5a"],
+			nebulaAmount: 0.4,
+			stars: 1,
+			band: 0.5,
+		},
+		...SPEED_SCENE,
+		grade: { bloom: 0.55, radius: 0.55, threshold: 0.9, exposure: 1 },
+		dust: "#ffffff",
+	},
 ] as const satisfies readonly SpaceSpec[];
 
-/** The three spaces, with the key that jumps to each. */
+/** The four spaces, with the key that jumps to each. */
 const SPACE_FAMILIES = [
 	{ id: "gate", name: "Gate", key: "g" },
 	{ id: "eclipse", name: "Eclipse", key: "e" },
 	{ id: "prism", name: "Prism", key: "p" },
+	{ id: "speed", name: "Lightspeed", key: "l" },
 ] as const satisfies readonly {
 	id: SpaceFamily;
 	name: string;

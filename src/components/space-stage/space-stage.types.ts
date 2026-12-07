@@ -1,4 +1,4 @@
-import type { Camera, Group, WebGLRenderer } from "three";
+import type { Camera, Group, Vector2, WebGLRenderer } from "three";
 
 /**
  * A built space: its objects plus the per-frame motion that goes with them.
@@ -27,6 +27,21 @@ type World = {
 	dispose?: () => void;
 };
 
+/**
+ * How fast the run is going and which way it leans. The stage writes it once a
+ * frame; light-speed worlds read it.
+ */
+type Drive = {
+	/** World units travelled; only ever grows while moving. */
+	travel: number;
+	/** How deep into the jump, 0 (cruise) to 1. */
+	boost: number;
+	/** Smoothed cursor, -1 to 1 each way. */
+	steer: Vector2;
+	/** World height of one drawing-buffer pixel at distance 1. */
+	pixel: number;
+};
+
 /** What a builder is given. */
 type BuildContext = {
 	/** Seeded random source, so the layout is the same every visit. */
@@ -35,6 +50,8 @@ type BuildContext = {
 	renderer: WebGLRenderer;
 	/** The scene camera, for builders that face it. */
 	camera: Camera;
+	/** Speed, jump and steering for worlds that move. */
+	drive: Drive;
 };
 
-export type { BuildContext, World };
+export type { BuildContext, Drive, World };

@@ -45,8 +45,14 @@ Bun runtime, no framework.
   and Prism is Ribbon (a thin hyper-real glass blade wrung through several turns
   and tumbling, after the glass sculpture example at vgpu.sh, lit only by the
   scene's own lights, with no beam and no rainbow on the water, at the end of an
-  avenue of iridescent slabs in cold cyan and lime light). The owner likes the
-  cursor stirring the water. How the cube leads into it is the owner's to define.
+  avenue of iridescent slabs in cold cyan and lime light). The fourth
+  space is Lightspeed (after the Inspira UI light speed highway).
+  Lightspeed is Nebula: a flight through banks of lit gas, with young stars
+  flaring inside it and abstract chrome and light flying past. It has no water.
+  The viewpoint flies the road: it banks into bends, the stars swing and the
+  picture smears toward the edges. Pressing and holding jumps to full speed and
+  the cursor bends the run. The owner likes the cursor stirring the water in
+  the other three spaces. How the cube leads into it is the owner's to define.
   Cards (`/cards`) is a design page, in the same spirit as `/space`: a holographic
   card engraved across its whole face, with a picture of one of the settled spaces
   at its centre, that turns to pearlescent foil under the pointer (after the

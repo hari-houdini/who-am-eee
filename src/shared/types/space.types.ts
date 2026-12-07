@@ -1,5 +1,8 @@
-/** The three chosen spaces. Each holds one or more variations. */
-type SpaceFamily = "gate" | "eclipse" | "prism";
+/** The four spaces. */
+type SpaceFamily = "gate" | "eclipse" | "prism" | "speed";
+
+/** The one light speed: a flight through banks of lit gas. */
+type SpeedId = "nebula";
 
 /** The black hole of Eclipse. */
 type EclipseId = "gargantua";
@@ -29,7 +32,7 @@ type GateLook = {
 type PrismId = "ribbon";
 
 /** Identifier of one variation, also its URL hash. */
-type SpaceId = GateId | PrismId | EclipseId;
+type SpaceId = GateId | PrismId | EclipseId | SpeedId;
 
 /** A position or direction as `[x, y, z]`. */
 type Vec3Tuple = readonly [number, number, number];
@@ -236,6 +239,7 @@ export type {
 	SpaceFamily,
 	SpaceId,
 	SpaceSpec,
+	SpeedId,
 	Vec3Tuple,
 	WaterSpec,
 };

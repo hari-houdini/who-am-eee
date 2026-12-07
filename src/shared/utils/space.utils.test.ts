@@ -45,6 +45,13 @@ describe("families", () => {
 	});
 });
 
+describe("light speed", () => {
+	test("is reached by its letter", () => {
+		expect(familyForKey("l")).toBe("nebula");
+		expect(familyOf("nebula")).toBe("speed");
+	});
+});
+
 describe("drop pool", () => {
 	test("starts dead", () => {
 		const pool = createDropPool(3);

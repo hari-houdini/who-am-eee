@@ -10,8 +10,9 @@ type Sky = {
 	 * Retunes the dome for a space.
 	 *
 	 * @param spec - Sky settings.
+	 * @param open - `true` for open space: no horizon, stars all round.
 	 */
-	apply: (spec: SkySpec) => void;
+	apply: (spec: SkySpec, open: boolean) => void;
 	/**
 	 * Advances the star twinkle.
 	 *
@@ -38,6 +39,7 @@ function createSky(): Sky {
 			uStars: { value: 1 },
 			uNeb: { value: 1 },
 			uBand: { value: 1 },
+			uVoid: { value: 0 },
 		},
 		vertexShader: SKY_VERT,
 		fragmentShader: SKY_FRAG,
@@ -51,7 +53,8 @@ function createSky(): Sky {
 	const u = material.uniforms as Record<string, { value: unknown }>;
 	return {
 		mesh,
-		apply(spec) {
+		apply(spec, open) {
+			if (u.uVoid) u.uVoid.value = open ? 1 : 0;
 			(u.uZenith?.value as Color).set(spec.zenith);
 			(u.uHorizon?.value as Color).set(spec.horizon);
 			(u.uNebA?.value as Color).set(spec.nebula[0]);
