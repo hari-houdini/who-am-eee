@@ -73,6 +73,17 @@ function createHeroElement(
 					document.fonts.load(font),
 				),
 			);
+			// Building the scene can hold script up for a while: let whatever is on
+			// screen be painted first. A hidden page paints nothing, hence the timer.
+			await new Promise<void>((done) => {
+				const timer = setTimeout(done, 200);
+				requestAnimationFrame(() =>
+					requestAnimationFrame(() => {
+						clearTimeout(timer);
+						done();
+					}),
+				);
+			});
 			if (generation !== this.#generation) return;
 
 			const canvas = shadow.querySelector<HTMLCanvasElement>(".hero__canvas");

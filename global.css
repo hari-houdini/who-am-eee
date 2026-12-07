@@ -40,6 +40,14 @@
 		--hero-floor: clamp(1.5rem, 6vh, 3.5rem);
 		--fab: clamp(5.5rem, 14vmin, 7.5rem);
 		--veil: 8 5 15;
+		/* The loading screen: system type, and light borrowed from the spaces. */
+		--font-system:
+			-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+		--boot-d: #b84a12;
+		--boot-wash: 110 60 240;
+		--boot-cyan: 40 190 255;
+		--boot-rose: 230 50 170;
+		--boot-gold: 255 170 70;
 		/* How far the foot of /base is veiled, and how soon. */
 		--footing: 0.4;
 		--footing-at: 70%;
@@ -108,6 +116,7 @@
 		--cyan: #005a6e;
 		--acid: #3c4f00;
 		--veil: 230 229 234;
+		--boot-d: #ffc6a0;
 		--footing: 0.9;
 		--footing-at: 32%;
 		--quiet: #332f3e;
@@ -135,6 +144,26 @@
 }
 
 @layer layout {
+	/* Covers the page until its own script has defined it. */
+	boot-veil:not(:defined) {
+		position: fixed;
+		z-index: 10;
+		inset: 0;
+		background: var(--ink);
+	}
+
+	/* The cube comes forward as the loading screen gives way to it. */
+	@media (prefers-reduced-motion: no-preference) {
+		:root[data-boot="loading"] .stage--base {
+			transform: scale(1.08);
+		}
+
+		/* Waits for the dot, then settles as the dark lifts. */
+		:root[data-boot="leaving"] .stage--base {
+			transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.25s;
+		}
+	}
+
 	.stage {
 		position: fixed;
 		inset: 0;

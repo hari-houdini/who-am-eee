@@ -1,3 +1,5 @@
+import { BOOT_STEP_EVENT } from "../../shared/const/boot.const";
+import type { BootStep } from "../../shared/types/boot.types";
 import type { Worlds, WorldsFactory } from "../../shared/types/passage.types";
 import type {
 	Pointer,
@@ -138,6 +140,15 @@ function uploadSmoke(gl: WebGL2RenderingContext): WebGLTexture {
 }
 
 /**
+ * Tells the page that something is ready to be shown.
+ *
+ * @param step - What.
+ */
+function report(step: BootStep): void {
+	dispatchEvent(new CustomEvent(BOOT_STEP_EVENT, { detail: step }));
+}
+
+/**
  * The cube with a different space behind each side, traced with real
  * reflections.
  *
@@ -170,6 +181,10 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	let pixel = 2;
 	/** How awake the door under the cursor is, 0 to 1. */
 	let wake = 0;
+	/** Spaces that have been built and drawn once. */
+	const warmed = new Set<number>();
+	/** Set once a frame holding all four spaces has been traced. */
+	let traced = false;
 
 	return {
 		resize(width, height) {
@@ -186,7 +201,9 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			worlds?.resize(...size);
 		},
 		frame(time: number, dt: number, pointer: Pointer) {
-			surface.adapt(dt);
+			// Behind the loading screen the frames are heavy and nobody's to judge by.
+			const veiled = document.documentElement.dataset.boot === "loading";
+			if (!veiled) surface.adapt(dt);
 			const pose = turning.step(time, dt);
 			const { pitch, enter, inside, dive } = pose;
 			count++;
@@ -225,7 +242,17 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				held: pose.held,
 				frozen,
 			};
-			if (worlds) {
+			const cold = [pose.face, 0, 1, 2, 3].find((face) => !warmed.has(face));
+			if (worlds && cold !== undefined) {
+				// Built one at a time, a few frames apart, so the loading screen can
+				// paint between them. A first draw is what compiles a space's shaders.
+				if (count % 4 === 0) {
+					const view = viewOf(cold);
+					worlds.draw(cold, dt, { ...input, active: false, view });
+					warmed.add(cold);
+					report(`face${cold}` as BootStep);
+				}
+			} else if (worlds) {
 				const seen = inside ? [] : facesSeen(pose.yaw, pitch, pose.dist);
 				// The space ahead moves every frame; one seen aslant, every other at rest.
 				worlds.draw(pose.face, dt, { ...input, view: viewOf(pose.face) });
@@ -236,12 +263,18 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 						worlds.draw(face, dt * 2, { ...input, active: false, view });
 					}
 				}
-				// The rest are built one at a time, before they are walked round to.
-				const unbuilt = [0, 1, 2, 3].find((face) => !worlds?.texture(face));
-				if (unbuilt !== undefined && count % 20 === 0) {
-					const view = viewOf(unbuilt);
-					worlds.draw(unbuilt, dt, { ...input, active: false, view });
+				// A resize empties the pictures; those out of sight are redrawn in turn.
+				const empty = [0, 1, 2, 3].find((face) => !worlds?.texture(face));
+				if (empty !== undefined && count % 20 === 0) {
+					const view = viewOf(empty);
+					worlds.draw(empty, dt, { ...input, active: false, view });
 				}
+			}
+			// Nothing of this is seen yet, and tracing it every frame would starve the
+			// loading screen. Draw the first frame, and one with every space in it.
+			if (veiled && count > 1) {
+				if (traced || warmed.size < 4) return;
+				traced = true;
 			}
 			if (inside) {
 				// The screen is the space: nothing of the cube is traced.
@@ -253,6 +286,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 					bindTexture(gl, blit.at("uSource"), 0, picture);
 					gl.drawArrays(gl.TRIANGLES, 0, 3);
 				}
+				if (count === 1) report("cube");
 				return;
 			}
 			turning.look({ ...lens, rise });
@@ -372,6 +406,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.drawArrays(gl.POINTS, 0, stars.count);
 			gl.disable(gl.BLEND);
 			gl.bindVertexArray(null);
+			if (count === 1) report("cube");
 		},
 		destroy() {
 			turning.destroy();

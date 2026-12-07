@@ -72,3 +72,21 @@ slide the view to keep it in frame. Arrow keys pan an eighth of a turn.
 seed: none (unavailable)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Loading screen
+
+The owner chose Horizon, a line of light with an aurora over it and a count under
+it, and had the other four looks removed. The owner wants the progress smooth and
+clean, one seamless motion, never in chunks. So it is a paced sweep rather than a
+step count: it slows toward 94% while anything is still to come, and once the
+fonts, the cube, the spaces' code and all four spaces are ready it carries on at
+the same speed to 100%. It takes about 3.2 s when loading is quick. No step names
+are shown. The sweep and the count are compositor animations laid down in advance,
+and the cube is not traced behind the screen, so loading does not stutter it.
+Without WebGL, or if the spaces' code cannot be had, it lifts at once; after 25 s
+it lifts anyway.
+
+Into the scene the owner chose Seam, then replaced its swinging doors: the line
+stands upright, shrinks to a tiny dot, and the dark fades to the cube. The other
+four ways in are removed. Aesthetic asked for: rich, very abstract, Apple-like;
+hence the system typeface here and nowhere else on the page.

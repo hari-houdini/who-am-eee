@@ -1,5 +1,12 @@
+// First, so it is listening before anything reports.
+import "./components/boot-veil/boot-veil.element";
 import "./components/base/base.element";
 import "./components/freeze/freeze.element";
+import {
+	BOOT_DONE_EVENT,
+	BOOT_SKIP_EVENT,
+	BOOT_STEP_EVENT,
+} from "./shared/const/boot.const";
 import {
 	PASSAGE_RETURN_EVENT,
 	PASSAGE_SPACES,
@@ -10,6 +17,7 @@ import {
 	SPACE_SHOWN_EVENT,
 } from "./shared/const/space.const";
 import { REDRAW_EVENT } from "./shared/const/stage.const";
+import type { BootStep } from "./shared/types/boot.types";
 import type { WorldsFactory } from "./shared/types/passage.types";
 import type { SpaceId } from "./shared/types/space.types";
 import { parseSpaceHash } from "./shared/utils/space.utils";
@@ -150,12 +158,43 @@ window.addEventListener("keydown", (e) => {
 });
 if (linked) void welcome(linked);
 
+/**
+ * @param step - What the page itself has made ready.
+ */
+function ready(step: BootStep): void {
+	dispatchEvent(new CustomEvent(BOOT_STEP_EVENT, { detail: step }));
+}
+
+// A stilled or hidden stage draws only when asked, and still has to load.
+const nudge = setInterval(() => dispatchEvent(new Event(REDRAW_EVENT)), 40);
+addEventListener(BOOT_DONE_EVENT, () => clearInterval(nudge), { once: true });
+
+// Without WebGL the cube shows plain text, and there is nothing to wait for.
+if (cube) {
+	new MutationObserver(() => {
+		if (cube.hasAttribute("data-fallback")) {
+			dispatchEvent(new Event(BOOT_SKIP_EVENT));
+		}
+	}).observe(cube, { attributeFilter: ["data-fallback"] });
+}
+
+const faces: Promise<unknown>[] = [];
+document.fonts.forEach((face) => {
+	faces.push(face.load());
+});
+Promise.allSettled(faces).then(() => ready("fonts"));
+loadSpaceMono();
+
 // The spaces, Three.js included, follow once the cube is on screen.
-import("./components/space-stage/space-stage.worlds.animation")
-	.then(({ createWorlds }) => {
+Promise.all([
+	import("./components/space-stage/space-stage.worlds.animation"),
+	import("./components/space-picker/space-picker.element"),
+])
+	.then(([{ createWorlds }]) => {
 		if (cube) cube.worlds = createWorlds;
-		dispatchEvent(new Event(REDRAW_EVENT));
+		ready("code");
 	})
 	.catch(() => {
 		lost = true;
+		dispatchEvent(new Event(BOOT_SKIP_EVENT));
 	});
