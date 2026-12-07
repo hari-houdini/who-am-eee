@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { PASSAGE_SPAN } from "../../shared/const/passage.const";
 import { BASE, FACE_TILT } from "./base.const";
+import type { Ray } from "./ground.types";
 import {
 	AFAR,
+	faceHit,
 	PASSAGE_SECONDS,
 	passagePose,
 	SKIN,
@@ -109,5 +111,34 @@ describe("spaceView", () => {
 		const view = spaceView(1, { ...lens, yaw: squareYaw(1, 0) + 0.8 });
 		expect(view.right).toBeLessThan(0);
 		expect(view.yaw).toBeLessThan(0);
+	});
+});
+
+describe("faceHit", () => {
+	/**
+	 * A level ray at the cube's centre from a quarter of the way round it, so
+	 * that quarter 0 looks square at the front face.
+	 */
+	const toward = (quarter: number, aside = 0): Ray => {
+		const angle = (quarter * Math.PI) / 2 + FACE_TILT;
+		const [s, c] = [Math.sin(angle), Math.cos(angle)];
+		return { from: [s * 2 + c * aside, 0, c * 2 - s * aside], to: [-s, 0, -c] };
+	};
+
+	test("names the face the ray strikes", () => {
+		const hits = [0, 1, 2, 3].map((quarter) => faceHit(toward(quarter), 0));
+		expect(hits).toEqual([0, 1, 2, 3]);
+	});
+
+	test("takes a face seen aslant, not the one most in view", () => {
+		// From where the visitor starts, the left face shows beside the front.
+		expect(faceHit({ from: [0, 0, 2], to: [0, 0, -1] }, 0)).toBe(0);
+		expect(faceHit({ from: [0, 0, 2], to: [-0.19, 0, -0.98] }, 0)).toBe(3);
+	});
+
+	test("tells the lids from the doors and a miss from both", () => {
+		expect(faceHit({ from: [0, 2, 0.01], to: [0, -1, 0] }, 0)).toBe(-1);
+		expect(faceHit({ from: [0, 0, 2], to: [0, 0, 1] }, 0)).toBeNull();
+		expect(faceHit({ from: [2, 0, 2], to: [0, 0, -1] }, 0)).toBeNull();
 	});
 });

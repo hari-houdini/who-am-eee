@@ -5,6 +5,7 @@ import {
 } from "../../shared/const/passage.const";
 import { SPACE_PICK_EVENT } from "../../shared/const/space.const";
 import { REDRAW_EVENT } from "../../shared/const/stage.const";
+import { toWorld } from "../../shared/utils/math.utils";
 import {
 	bindTarget,
 	bindTexture,
@@ -15,6 +16,8 @@ import {
 } from "../../shared/utils/webgl.utils";
 import { FACE_TILT } from "./base.const";
 import type { BaseConfig, Orbit, Tilt } from "./base.types";
+import { eyeRay } from "./ground.animation";
+import type { Sight } from "./ground.types";
 import {
 	faceYaw,
 	facingFace,
@@ -23,6 +26,7 @@ import {
 	stepYaw,
 } from "./orbit.animation";
 import {
+	faceHit,
 	type Passage,
 	type Pose,
 	passagePose,
@@ -32,29 +36,15 @@ import {
 import { BLIT_FS } from "./room.const";
 
 /**
- * @param canvas - The stage's canvas.
- * @param x - A point of the window, across.
- * @param y - The same point, down.
- * @returns Whether it is on the cube, where a press is the way in.
- */
-function onCube(canvas: HTMLCanvasElement, x: number, y: number): boolean {
-	const box = canvas.getBoundingClientRect();
-	const reach = Math.min(box.height, box.width) * 0.27;
-	return (
-		Math.abs(x - box.left - box.width / 2) < reach &&
-		Math.abs(y - box.top - box.height / 2) < reach
-	);
-}
-
-/**
  * Drag, arrow keys and face buttons that turn and tilt the cube, and the ways
- * through a face: pressing the cube, the button naming the space, the Enter key,
- * or pressing the name of the face already shown.
+ * through a face: pressing that face of the cube, the button naming the space,
+ * the Enter key, or pressing the name of the face already shown.
  *
  * @param canvas - Receives drags.
  * @param root - Shadow root holding the face buttons.
  * @param config - Face names, resting tilt and tilt range.
- * @returns `step`, called once a frame, `awake` and `destroy`.
+ * @returns `step` and `look`, called once a frame, `faceAt` and `faceUnder`
+ * to ask what face a point is on, `awake` and `destroy`.
  */
 function createTurning(
 	canvas: HTMLCanvasElement,
@@ -91,6 +81,24 @@ function createTurning(
 		passage = { face: start, progress: 1, way: 0 };
 		orbit = { ...orbit, yaw: faceYaw(start, orbit.yaw) };
 	}
+
+	/** The camera of the last picture drawn, which a press is judged against. */
+	let seen: (Sight & { fit: number; shift: number; lift: number }) | undefined;
+
+	/**
+	 * The face at a point of the picture, in the stage pointer's measure: the one
+	 * a press there goes into. The top and bottom stand for the face most toward
+	 * the camera; `null` is off the cube.
+	 */
+	const faceAt = (x: number, y: number): number | null => {
+		if (!seen) return null;
+		const ray = eyeRay(seen, x / seen.fit + seen.shift, y / seen.fit);
+		const face = faceHit(ray, seen.lift);
+		return face === -1 ? facingFace(orbit.yaw) : face;
+	};
+	/** {@link faceAt} for a point of the window. */
+	const faceUnder = (x: number, y: number): number | null =>
+		faceAt(...toWorld(x, y, canvas.getBoundingClientRect()));
 
 	/** Whether the cube, not a space, is what the visitor is steering. */
 	const awake = (): boolean => passage.progress === 0;
@@ -180,9 +188,8 @@ function createTurning(
 			if (!from || event.timeStamp - from.at > 450) return;
 			if (Math.hypot(event.clientX - from.x, event.clientY - from.y) > 8)
 				return;
-			if (onCube(canvas, event.clientX, event.clientY)) {
-				enter(facingFace(orbit.yaw));
-			}
+			const face = faceUnder(event.clientX, event.clientY);
+			if (face !== null) enter(face);
 		},
 		{ signal },
 	);
@@ -294,6 +301,11 @@ function createTurning(
 
 	return {
 		awake,
+		faceAt,
+		faceUnder,
+		look(view: Sight & { fit: number; shift: number; lift: number }): void {
+			seen = view;
+		},
 		step(
 			time: number,
 			dt: number,
@@ -400,4 +412,4 @@ function createSurface(gl: WebGL2RenderingContext, start = 0.85) {
 	};
 }
 
-export { createSurface, createTurning, onCube };
+export { createSurface, createTurning };

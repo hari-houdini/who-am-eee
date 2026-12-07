@@ -32,7 +32,7 @@ uniform vec2 uLamp;
 uniform highp int uPale;
 uniform float uSmoke, uHorizon, uShift;
 uniform float uDist, uRise, uHover, uDive;
-uniform int uChosen;
+uniform int uChosen, uHot;
 uniform vec3 uDeep, uShade, uGlow, uGlowDir;
 uniform highp sampler3D uNoise;
 ${NOISE_GLSL}
@@ -298,7 +298,7 @@ void main() {
 
 			/* A perfect mirror: every bit of light handed on. Only the lamps lie on it. */
 			if (abs(normal.y) < 0.5) {
-				float charge = face == uChosen && bounce == 0 ? uHover : 0.0;
+				float charge = face == uHot && bounce == 0 ? uHover : 0.0;
 				shafts += carry * doorFace(face, from, charge);
 			}
 			o = p + n * 0.001;

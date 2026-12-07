@@ -38,7 +38,8 @@ floating in the air.
 Chosen scenery: Nerve. Filaments of light run in the creases of the velvet in to
 the cube, and the same web hangs faintly in the sky. Hover wakes the filaments and
 draws a gold thread from the cursor to the cube; a press on the floor fires a pulse
-that the cube's doors answer, and a press on the cube still goes in. The other
+that the cube's doors answer, and a press on the cube goes into the very face
+pressed, which wakes under the cursor, even one seen at a thin angle. The other
 sceneries tried (Harp, Arches, Spires, Aurora) are gone.
 
 ## Direction contract

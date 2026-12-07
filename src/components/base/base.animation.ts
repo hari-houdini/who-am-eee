@@ -19,7 +19,7 @@ import { spaceView } from "./passage.animation";
 import { lightRig, SPREAD } from "./rig.animation";
 import { BLIT_FS, MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
 import { smokeNoise } from "./smoke.animation";
-import { createSurface, createTurning, onCube } from "./view.animation";
+import { createSurface, createTurning } from "./view.animation";
 import { SWARM_FS, SWARM_VS } from "./words.const";
 
 /** Particles in the air; each is drawn again in every mirror. */
@@ -146,7 +146,10 @@ function uploadSmoke(gl: WebGL2RenderingContext): WebGLTexture {
  */
 function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	const room = createProgram(gl, FULLSCREEN_VS, ROOM_FS);
-	const ground = createGround(canvas, (x, y) => onCube(canvas, x, y));
+	const ground = createGround(
+		canvas,
+		(x, y) => turning.faceUnder(x, y) !== null,
+	);
 	const motes = createProgram(gl, MOTE_VS, MOTE_FS);
 	const empty = gl.createVertexArray();
 	const surface = createSurface(gl, 0.85);
@@ -165,6 +168,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	let aspect = 1;
 	let fit = 1;
 	let pixel = 2;
+	/** How awake the door under the cursor is, 0 to 1. */
+	let wake = 0;
 
 	return {
 		resize(width, height) {
@@ -250,6 +255,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				}
 				return;
 			}
+			turning.look({ ...lens, rise });
 			ground.step(
 				time,
 				dt,
@@ -275,10 +281,16 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				pointer.x / frame + shift,
 				pointer.y / frame,
 			];
-			// A portal wakes as the cursor comes to it.
-			const charge = pointer.auto
-				? 0
-				: Math.exp(-3 * (cursor[0] ** 2 + cursor[1] ** 2));
+			// The door a press would go into wakes under the cursor.
+			const over =
+				pointer.auto || pose.enter > 0
+					? null
+					: turning.faceAt(pointer.x, pointer.y);
+			wake += ((over === null ? 0 : 1) - wake) * (1 - Math.exp(-dt * 10));
+			// A still cursor keeps its hand; only a moving or passing one changes it.
+			if (!pointer.auto || pose.enter > 0) {
+				canvas.style.cursor = over === null ? "" : "pointer";
+			}
 			const shared = (program: Program): void => {
 				gl.uniform1f(program.at("uShift"), shift);
 				gl.uniform1f(program.at("uAspect"), aspect);
@@ -325,7 +337,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform3f(room.at("uShade"), ...colours.shade);
 			gl.uniform3f(room.at("uGlow"), ...colours.glow);
 			gl.uniform2f(room.at("uLamp"), ...cursor);
-			gl.uniform1f(room.at("uHover"), charge + ground.flare * 1.6);
+			gl.uniform1f(room.at("uHover"), wake + ground.flare * 1.6);
+			gl.uniform1i(room.at("uHot"), over ?? pose.face);
 			gl.uniform1i(room.at("uChosen"), pose.face);
 			gl.uniform3f(room.at("uTint"), ...(SPILL[pose.face] as Triple));
 			ground.upload(gl, room);

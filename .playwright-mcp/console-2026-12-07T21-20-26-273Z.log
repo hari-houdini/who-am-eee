@@ -1,0 +1,123 @@
+[    3287ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000099efe357.js:17063
+[    3590ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000099efe357.js:21
+[  557028ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/base?base=shroud:1
+[  557054ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/favicon.ico:1
+[  557066ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/base?base=shroud:18
+[  645290ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/base?base=shroud:18
+[  646306ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/base?base=shroud:18
+[  648809ms] [INFO] [Bun] Reconnected @ http://localhost:3100/base?base=shroud:18
+[  648888ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.shroud.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:24
+[  648981ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:21
+[  649255ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:17063
+[  671541ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.harp.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:24
+[  671622ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:21
+[  671828ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:17063
+[  699495ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.arches.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000653ba575.js:24
+[  699577ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000653ba575.js:21
+[  699765ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000653ba575.js:17063
+[  736325ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.const.ts" is not accepted by src/components/base/ground.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:24
+[  736704ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:17063
+[  736776ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:21
+[  766435ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:24
+[  766522ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:21
+[  766733ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:17063
+[  792173ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.aurora.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:24
+[  792461ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:17063
+[  792790ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:21
+[  810233ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.aurora.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000418378ec.js:24
+[  810511ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000418378ec.js:17063
+[  810585ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000418378ec.js:21
+[  850062ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000a20be320.js:24
+[  850149ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000a20be320.js:21
+[  850363ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000a20be320.js:17063
+[  862067ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24
+[  862382ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:17063
+[  862453ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21
+[  921267ms] [ERROR] ReferenceError: import_base_module is not defined
+    at self.<computed>.src/components/base/base.element.ts (blob:http://localhost:3100/f484de6c-9bb1-4fca-a064-54ce5e7ab595:15:22)
+    at CZ (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24:3745)
+    at blob:http://localhost:3100/f484de6c-9bb1-4fca-a064-54ce5e7ab595:1:28 @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24
+[  921432ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/base.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24
+[  921434ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24
+[  921437ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[  921484ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[  922501ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[  922825ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000081b6d607.js:17063
+[  922897ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000081b6d607.js:21

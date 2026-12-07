@@ -1,6 +1,8 @@
 import { PASSAGE_SPAN } from "../../shared/const/passage.const";
 import type { WorldView } from "../../shared/types/passage.types";
 import { BASE, FACE_TILT, LENS } from "./base.const";
+import { walk } from "./ground.animation";
+import type { Ray } from "./ground.types";
 import { faceYaw } from "./orbit.animation";
 
 /** How long the flight through a face takes, in seconds. */
@@ -69,6 +71,37 @@ type Lens = {
 	/** Sideways slide of the picture, in screen units. */
 	shift: number;
 };
+
+/**
+ * Which face of the cube a line of sight strikes first, by the same geometry as
+ * the room shader, so that a press goes into the face the visitor sees there.
+ *
+ * @param ray - Line of sight.
+ * @param lift - Height of the cube's centre.
+ * @returns 0 front, 1 right, 2 back, 3 left; -1 for the top or bottom, which
+ * have no door; `null` if the ray misses the cube.
+ */
+function faceHit(ray: Ray, lift: number): number | null {
+	const [fx, fy, fz] = ray.from;
+	const from = walk([fx, fy - lift, fz], FACE_TILT);
+	const to = walk(ray.to, FACE_TILT);
+	let enter = -Infinity;
+	let leave = Infinity;
+	let axis = 0;
+	for (const i of [0, 1, 2] as const) {
+		const near = (-Math.sign(to[i] || 1) * BASE.half - from[i]) / to[i];
+		const far = (Math.sign(to[i] || 1) * BASE.half - from[i]) / to[i];
+		if (near > enter) {
+			enter = near;
+			axis = i;
+		}
+		leave = Math.min(leave, far);
+	}
+	if (enter > leave || enter <= 0) return null;
+	if (axis === 1) return -1;
+	if (axis === 2) return (to[2] ?? 0) < 0 ? 0 : 2;
+	return (to[0] ?? 0) < 0 ? 1 : 3;
+}
 
 /**
  * Moves a passage on by one frame.
@@ -170,6 +203,7 @@ function spaceView(face: number, lens: Lens, dive?: number): WorldView {
 export type { Lens, Passage, Pose };
 export {
 	AFAR,
+	faceHit,
 	PASSAGE_SECONDS,
 	passagePose,
 	SKIN,
