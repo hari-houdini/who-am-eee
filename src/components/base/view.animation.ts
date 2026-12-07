@@ -32,6 +32,21 @@ import {
 import { BLIT_FS } from "./room.const";
 
 /**
+ * @param canvas - The stage's canvas.
+ * @param x - A point of the window, across.
+ * @param y - The same point, down.
+ * @returns Whether it is on the cube, where a press is the way in.
+ */
+function onCube(canvas: HTMLCanvasElement, x: number, y: number): boolean {
+	const box = canvas.getBoundingClientRect();
+	const reach = Math.min(box.height, box.width) * 0.27;
+	return (
+		Math.abs(x - box.left - box.width / 2) < reach &&
+		Math.abs(y - box.top - box.height / 2) < reach
+	);
+}
+
+/**
  * Drag, arrow keys and face buttons that turn and tilt the cube, and the ways
  * through a face: pressing the cube, the button naming the space, the Enter key,
  * or pressing the name of the face already shown.
@@ -165,12 +180,7 @@ function createTurning(
 			if (!from || event.timeStamp - from.at > 450) return;
 			if (Math.hypot(event.clientX - from.x, event.clientY - from.y) > 8)
 				return;
-			const box = canvas.getBoundingClientRect();
-			const reach = Math.min(box.height, box.width) * 0.27;
-			if (
-				Math.abs(event.clientX - box.left - box.width / 2) < reach &&
-				Math.abs(event.clientY - box.top - box.height / 2) < reach
-			) {
+			if (onCube(canvas, event.clientX, event.clientY)) {
 				enter(facingFace(orbit.yaw));
 			}
 		},
@@ -390,4 +400,4 @@ function createSurface(gl: WebGL2RenderingContext, start = 0.85) {
 	};
 }
 
-export { createSurface, createTurning };
+export { createSurface, createTurning, onCube };

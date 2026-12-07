@@ -48,6 +48,16 @@
 	color: var(--bone);
 }
 
+.hero__play {
+	max-width: 34rem;
+	margin: 0;
+	font: 400 0.95rem / 1.3 var(--font-poster);
+	text-align: center;
+	text-wrap: balance;
+	color: var(--loud);
+	text-shadow: 0 1px 8px var(--halo);
+}
+
 .hero__faces {
 	position: absolute;
 	right: 0;
@@ -57,7 +67,10 @@
 	justify-items: center;
 	gap: 0.4rem;
 	padding: 2.5rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
-	background: linear-gradient(transparent, rgb(var(--veil) / 0.78) 55%);
+	background: linear-gradient(
+		transparent,
+		rgb(var(--veil) / var(--footing)) var(--footing-at)
+	);
 	pointer-events: none;
 }
 
@@ -147,7 +160,8 @@
 
 /* Short windows keep the face names and drop the hint. */
 @media (max-height: 30rem) {
-	.hero__hint {
+	.hero__hint,
+	.hero__play {
 		display: none;
 	}
 

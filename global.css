@@ -40,6 +40,9 @@
 		--hero-floor: clamp(1.5rem, 6vh, 3.5rem);
 		--fab: clamp(5.5rem, 14vmin, 7.5rem);
 		--veil: 8 5 15;
+		/* How far the foot of /base is veiled, and how soon. */
+		--footing: 0.4;
+		--footing-at: 70%;
 		--quiet: #b4b8c4;
 		--loud: #fff;
 		--halo: #000;
@@ -105,6 +108,8 @@
 		--cyan: #005a6e;
 		--acid: #3c4f00;
 		--veil: 230 229 234;
+		--footing: 0.9;
+		--footing-at: 32%;
 		--quiet: #332f3e;
 		--loud: #08050f;
 		--halo: #f4f3f7;

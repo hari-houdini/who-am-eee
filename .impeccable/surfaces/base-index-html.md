@@ -29,13 +29,25 @@ by a bar of light opening into two conic fans, a spotlight and a lit line under
 the sill, in the space's colours. The light never outlines the door, which would
 frame it. Undecided: how the hero joins the base.
 
+Chosen floor: Shroud, black velvet in slow folds that runs to the horizon with no
+end. Nothing above the horizon is mirrored below it (the owner saw the ring of
+fire "reflected on some other plane"); only a hair of haze joins floor and sky.
+The still water and the other trial floors are gone. The owner rejected things
+floating in the air.
+
+Chosen scenery: Nerve. Filaments of light run in the creases of the velvet in to
+the cube, and the same web hangs faintly in the sky. Hover wakes the filaments and
+draws a gold thread from the cursor to the cube; a press on the floor fires a pulse
+that the cube's doors answer, and a press on the cube still goes in. The other
+sceneries tried (Harp, Arches, Spires, Aurora) are gone.
+
 ## Direction contract
 
 THESIS: One cube that is bigger inside than out, four times over. Refuses a
 navigation menu or card grid as the way into the work.
 
 OWN-WORLD: A mysterious box in the middle of nowhere: frameless mirror cube over
-still water, smoke running to infinity, searching cyan and gold beams, a ring of
+black velvet, smoke running to infinity, searching cyan and gold beams, a ring of
 fire to every quarter. Colour lives in the portals, the beams and the rings.
 
 STORY: Walk round the cube; each face is a different impossible place, and the

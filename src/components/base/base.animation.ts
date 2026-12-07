@@ -9,15 +9,17 @@ import {
 	bindTexture,
 	createProgram,
 	FULLSCREEN_VS,
+	type Program,
 } from "../../shared/utils/webgl.utils";
 import { BASE, FACE_TILT } from "./base.const";
-import type { Light, Sky, Theme } from "./base.types";
+import type { Light, Sky, Theme, Triple } from "./base.types";
+import { createGround } from "./ground.animation";
 import { constellation, stanceOf } from "./lettering.animation";
 import { spaceView } from "./passage.animation";
 import { lightRig, SPREAD } from "./rig.animation";
 import { BLIT_FS, MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
 import { smokeNoise } from "./smoke.animation";
-import { createSurface, createTurning } from "./view.animation";
+import { createSurface, createTurning, onCube } from "./view.animation";
 import { SWARM_FS, SWARM_VS } from "./words.const";
 
 /** Particles in the air; each is drawn again in every mirror. */
@@ -31,9 +33,17 @@ const LAMPS = 8;
 
 /**
  * Which images of the particles to draw: 0 direct, 1 top face, 2 bottom face,
- * 4 to 7 the side faces, 3 the water.
+ * 4 to 7 the side faces. The velvet floor gives none back.
  */
-const PASSES = [0, 1, 2, 4, 5, 6, 7, 3] as const;
+const PASSES = [0, 1, 2, 4, 5, 6, 7] as const;
+
+/** The colour each space throws out of its face, as in the portal shader. */
+const SPILL: readonly Triple[] = [
+	[0.25, 0.65, 1],
+	[1, 0.55, 0.12],
+	[0.3, 1, 0.7],
+	[0.85, 0.2, 0.85],
+];
 
 /**
  * Puts the constellation's particles on the GPU.
@@ -136,6 +146,7 @@ function uploadSmoke(gl: WebGL2RenderingContext): WebGLTexture {
  */
 function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	const room = createProgram(gl, FULLSCREEN_VS, ROOM_FS);
+	const ground = createGround(canvas, (x, y) => onCube(canvas, x, y));
 	const motes = createProgram(gl, MOTE_VS, MOTE_FS);
 	const empty = gl.createVertexArray();
 	const surface = createSurface(gl, 0.85);
@@ -239,6 +250,20 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				}
 				return;
 			}
+			ground.step(
+				time,
+				dt,
+				pointer,
+				{
+					yaw: pose.yaw,
+					pitch,
+					dist: pose.dist,
+					rise,
+					fit: frame,
+					shift,
+				},
+				BASE.floor,
+			);
 			const lights = lightRig(time);
 			const lamps = packLights(lights);
 			const theme: Theme =
@@ -254,7 +279,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			const charge = pointer.auto
 				? 0
 				: Math.exp(-3 * (cursor[0] ** 2 + cursor[1] ** 2));
-			const shared = (program: typeof room): void => {
+			const shared = (program: Program): void => {
 				gl.uniform1f(program.at("uShift"), shift);
 				gl.uniform1f(program.at("uAspect"), aspect);
 				gl.uniform1f(program.at("uFit"), frame);
@@ -300,8 +325,10 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform3f(room.at("uShade"), ...colours.shade);
 			gl.uniform3f(room.at("uGlow"), ...colours.glow);
 			gl.uniform2f(room.at("uLamp"), ...cursor);
-			gl.uniform1f(room.at("uHover"), charge);
+			gl.uniform1f(room.at("uHover"), charge + ground.flare * 1.6);
 			gl.uniform1i(room.at("uChosen"), pose.face);
+			gl.uniform3f(room.at("uTint"), ...(SPILL[pose.face] as Triple));
+			ground.upload(gl, room);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 			surface.present();
 
@@ -335,6 +362,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 		},
 		destroy() {
 			turning.destroy();
+			ground.destroy();
 			worlds?.dispose();
 		},
 	};

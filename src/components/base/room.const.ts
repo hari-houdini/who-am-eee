@@ -1,5 +1,8 @@
 import { NOISE_GLSL } from "../../shared/utils/webgl.utils";
 import { FACE_TILT, LENS } from "./base.const";
+import { NERVE_GLSL } from "./ground.nerve.const";
+import { GROUND_HEAD_GLSL, GROUND_MARCH_GLSL } from "./ground.shader.const";
+import { SHROUD_GLSL } from "./ground.shroud.const";
 import { DOORLIGHT_GLSL } from "./lamp.const";
 import { DOOR_GLSL, PORTAL_GLSL } from "./portal.const";
 
@@ -17,7 +20,8 @@ uniform float uSpread;
 /**
  * The world, traced with real mirrors. Each ray reflects about the surface
  * normal (angle out equals angle in). The cube's mirrors hand on all of the
- * light; the water keeps a little. A ray ends in a portal or in the smoke.
+ * light; the velvet floor swallows nearly all of it and runs to the horizon. A
+ * ray ends in a portal, in the velvet or in the smoke.
  */
 const ROOM_FS = `#version 300 es
 precision highp float;
@@ -191,7 +195,7 @@ vec4 wisps(vec3 o, vec3 d, float tmax, vec3 centre, vec2 away) {
 		vec3 q = p;
 		q.xy -= away * stir * 0.55;
 		float n = n3(q * 0.26 + flow * 1.6) + n3(q * 0.85 - flow * 3.0) * 0.45;
-		float thick = smoothstep(0.64, 1.02, n) * (0.22 + low * 2.8) * uSmoke;
+		float thick = smoothstep(0.64, 1.02, n) * (0.22 + low * 0.35) * uSmoke;
 		/* Kept off the cube, so nothing dulls the mirrors. */
 		thick *= smoothstep(uHalf * 1.1, uHalf * 2.3, length(p - centre));
 		thick *= 1.0 - stir * 0.75;
@@ -205,6 +209,11 @@ vec4 wisps(vec3 o, vec3 d, float tmax, vec3 centre, vec2 away) {
 	}
 	return sum;
 }
+
+${GROUND_HEAD_GLSL}
+${NERVE_GLSL}
+${SHROUD_GLSL}
+${GROUND_MARCH_GLSL}
 
 /* Where on screen a point of the world is seen directly. */
 vec2 seenAt(vec3 p) {
@@ -248,18 +257,18 @@ void main() {
 		vec3 lo = toLocal(o - centre), ld = toLocal(d), normal;
 		vec2 hit = box(lo, ld, normal);
 		float tb = hit.x > 0.0005 && hit.x < hit.y ? hit.x : NONE;
-		float tf = d.y < -0.0005 ? (uFloor - o.y) / d.y : NONE;
-		if (tf <= 0.0) tf = NONE;
+		float tf = floorHit(o, d, bounce == 0 ? 36 : 12);
 		float t = min(tb, tf);
 		float far = min(t, 30.0);
+		shafts += carry * airGlow(o, d, far);
 		if (bounce == 0) reachFirst = far;
 
 		shafts += carry * air(o, d, far);
 		shafts += carry * doorAir(lo / uHalf, ld, far / uHalf);
 
 		if (t >= 30.0) {
-			/* Rays too long to reach the water mirror the sky as it would. */
-			result += carry * sky(vec3(d.x, abs(d.y), d.z));
+			/* Below the horizon there is only floor, however far. */
+			result += carry * (d.y < 0.0 ? haze(d) : sky(d) * mix(0.45, 1.0, smoothstep(0.0, 0.09, d.y)));
 			break;
 		}
 
@@ -297,44 +306,18 @@ void main() {
 			continue;
 		}
 
-		/* Still water. */
-		vec2 g = p.xz;
-		vec2 swell = vec2(noise(g * 3.0 + uTime * 0.12), noise(g * 3.0 - uTime * 0.1 + 9.0)) - 0.5;
-		vec3 n = normalize(vec3(swell.x * 0.006, 1.0, swell.y * 0.006));
-		float glance = pow(1.0 - abs(d.y), 3.0);
-		vec3 lit = pools(p);
-		/* It runs on until the smoke swallows it: no edge, no horizon line. */
-		float gone = 1.0 - exp(-max(travelled - 2.6, 0.0) * 0.07);
-		/* Whole before the ray's reach runs out, or the cut shows as a line. */
-		gone = max(gone, 1.0 - smoothstep(0.048, 0.15, -d.y));
-		float mottle = n3(vec3(g * 0.55, 0.35));
-		float pit = n3(vec3(g * 2.6, 0.8));
-		float mist = smoothstep(0.42, 0.75, n3(vec3(g * 0.2, uTime * 0.012) + drift())) * uSmoke;
-		/* Water takes up the sky above its horizon, completing what sits on it. */
-		result += carry * gone * sky(vec3(d.x, abs(d.y), d.z));
-		carry *= 1.0 - gone;
-		vec3 stone = pale
-			? mix(uShade, uDeep, 0.35 + mottle * 0.55) * (0.93 + pit * 0.1)
-			: uShade * (0.1 + mottle * 0.5) * (0.5 + pit);
-		float keep = 0.9 * (0.55 + glance * 0.45);
-		if (pale) keep *= 0.7;
-		vec3 under = stone * (1.0 - keep);
-		vec3 back = vec3(g.x - 0.1, 0.0, g.y + 1.6);
-		/* The great light lies along the water in front of itself. */
-		under += uGlow * exp(-dot(back, back) * 0.5) * (pale ? 0.1 : 0.12 + pit * 0.1);
-		under += lit * (pale ? 0.0 : 0.3 + pit * 0.3);
-		under = mix(under, mix(uShade, uGlow, 0.18), mist * 0.5);
-		result += carry * under;
-		carry *= keep * (1.0 - mist * 0.45);
-		/* The doorways light the water before them. */
+		/* The velvet takes nearly everything. */
+		vec3 n = normalize(mix(slope(p.xz), vec3(0.0, 1.0, 0.0), smoothstep(4.0, 12.0, travelled)));
+		vec4 tone = floorTone(p, n, d);
+		result += carry * (tone.rgb * exp(-max(travelled - 3.2, 0.0) * 0.38) + haze(d));
+		shafts += carry * pools(p) * 0.035;
+		/* The doorways light what lies before them. */
 		for (int i = 0; i < 4; i++) {
 			vec2 f = i == 0 ? vec2(0, 1) : i == 1 ? vec2(1, 0) : i == 2 ? vec2(0, -1) : vec2(-1, 0);
 			vec2 local = toLocal(p - centre).xz / uHalf;
-			shafts += carry * doorWater(i, dot(local, vec2(f.y, -f.x)), dot(local, f) - 1.0);
+			shafts += carry * doorWater(i, dot(local, vec2(f.y, -f.x)), dot(local, f) - 1.0) * 0.3;
 		}
-		o = p + vec3(0.0, 0.001, 0.0);
-		d = reflect(d, n);
-		if (max(carry.r, max(carry.g, carry.b)) < 0.03) break;
+		break;
 	}
 
 	float most = max(shafts.r, max(shafts.g, shafts.b));

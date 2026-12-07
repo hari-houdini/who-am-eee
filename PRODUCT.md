@@ -29,7 +29,7 @@ Bun runtime, no framework.
   page holds only the chosen hero (the Scribble variation of Splat).
   The base of the site is at `/base`: a cube whose four side faces are portals
   into non-Euclidean spaces. The chosen version is "Corona": a frameless cube of
-  perfectly clean mirrors over still water, in smoke, with searching lights and a
+  perfectly clean mirrors over a black velvet floor, in smoke, with searching lights and a
   ring of fire to every quarter, in a dark and a light background. The four faces
   are the way into the four settled spaces (Gate, Eclipse, Prism, Lightspeed):
   each shows the real, live space (not a likeness), and pressing the cube flies
@@ -40,9 +40,14 @@ Bun runtime, no framework.
   while entering. The
   portal is settled as Lamp: a frameless, tall door on each face, lit by a bar of
   light, conic fans, a spotlight and a lit sill line in the space's colours.
+  The floor is "Shroud": black velvet folds running to the horizon,
+  with nothing mirrored below it, rippling to the cursor. No objects float in the
+  air. The chosen
+  scenery is "Nerve": filaments of light in the folds and a web in the sky; hover
+  joins the cursor to the cube, and a press fires a pulse its doors answer.
   How the hero joins the base is the owner's to define.
   "Hari Houdini, Senior Web Engineer" stands in the landscape as constellation
-  lettering: upright on the water behind the cube, just short of the far lamps and
+  lettering: upright on the floor behind the cube, just short of the far lamps and
   ring of fire. It is unseen on arrival and found by panning round the cube, with
   no intro animation and no shadow or reflection.
   Abstract space (`/space`) is the second destination being designed. The deep
