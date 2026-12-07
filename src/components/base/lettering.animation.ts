@@ -1,11 +1,11 @@
-import { BASE, FACE_TILT } from "./base.const";
+import { BASE, FACE_TILT, LENS } from "./base.const";
 import type { Triple } from "./base.types";
 import { pointsAlong, strokesOf } from "./glyphs.animation";
 import { BLOCKS, DEPTH, HEIGHT, WIDTH } from "./lettering.const";
 import type { Stance } from "./lettering.types";
 
 /** Distance from the camera to the point it circles. */
-const FOCUS = 3.2;
+const FOCUS = LENS;
 
 /** Particles strung along the strokes. */
 const STRUNG = 9000;

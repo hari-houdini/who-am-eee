@@ -1,4 +1,4 @@
-import { FACE_TILT } from "./base.const";
+import { FACE_TILT, LENS } from "./base.const";
 
 /**
  * The constellation: particles strung along the strokes of the words, with a
@@ -12,7 +12,7 @@ layout(location = 0) in vec4 aHome;
 uniform float uTime, uPitch, uYaw, uHalf, uLift, uAspect, uFit, uPixel, uStir;
 uniform vec4 uPointer;
 uniform vec3 uAnchor;
-uniform float uShow, uShift;
+uniform float uShow, uShift, uDist, uRise;
 uniform highp int uPale;
 out vec3 vColor;
 out float vStar;
@@ -46,7 +46,7 @@ void main() {
 	float i = float(gl_VertexID);
 	float a = rand(i), b = rand(i + 0.17);
 	float cp = cos(uPitch), sp = sin(uPitch);
-	vec3 eye = walk(vec3(0.0, sp * 3.2, cp * 3.2));
+	vec3 eye = walk(vec3(0.0, sp * uDist + uRise, cp * uDist));
 	bool star = aHome.w < 0.0;
 	vec3 p = uAnchor + aHome.xyz;
 	p += vec3(sin(uTime * 0.5 + a * 6.283), cos(uTime * 0.4 + b * 6.283), 0.0) * 0.0022;
@@ -62,20 +62,20 @@ void main() {
 		size = 1.25 + b * 0.75 + lit * 1.6;
 	}
 
-	vec3 seen = unwalk(p);
+	vec3 seen = unwalk(p - vec3(0.0, uRise, 0.0));
 	vec3 view = vec3(seen.x, cp * seen.y - sp * seen.z, sp * seen.y + cp * seen.z);
-	float w = (3.2 - view.z) / 3.2;
+	float w = (uDist - view.z) / ${LENS.toFixed(2)};
 	float stirred = 0.0;
 	if (w > 0.1) {
 		vec2 off = view.xy / w - uPointer.xy;
 		stirred = exp(-dot(off, off) * 38.0) * uStir;
 		vec2 push = normalize(off + 1e-4) * stirred * (0.07 + 0.16 * b) + uPointer.zw * stirred * 0.05;
 		p += walk(vec3(push.x, cp * push.y, -sp * push.y) * w);
-		seen = unwalk(p);
+		seen = unwalk(p - vec3(0.0, uRise, 0.0));
 		view = vec3(seen.x, cp * seen.y - sp * seen.z, sp * seen.y + cp * seen.z);
 	}
 
-	float depth = (3.2 - view.z) / 3.2;
+	float depth = (uDist - view.z) / ${LENS.toFixed(2)};
 	if (uShow <= 0.0 || blocked(eye, p) || depth < 0.15) {
 		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
 		gl_PointSize = 0.0;

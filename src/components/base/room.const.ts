@@ -1,6 +1,7 @@
 import { NOISE_GLSL } from "../../shared/utils/webgl.utils";
-import { FACE_TILT } from "./base.const";
-import { SPACE_GLSL } from "./space.const";
+import { FACE_TILT, LENS } from "./base.const";
+import { DOORLIGHT_GLSL } from "./lamp.const";
+import { DOOR_GLSL, PORTAL_GLSL } from "./portal.const";
 
 /**
  * The searching lamps: lens position, aim (with the beam's length in `w`) and
@@ -26,16 +27,20 @@ uniform float uAspect, uFit, uTime, uPitch, uYaw, uHalf, uFloor, uLift;
 uniform vec2 uLamp;
 uniform highp int uPale;
 uniform float uSmoke, uHorizon, uShift;
+uniform float uDist, uRise, uHover, uDive;
+uniform int uChosen;
 uniform vec3 uDeep, uShade, uGlow, uGlowDir;
 uniform highp sampler3D uNoise;
 ${NOISE_GLSL}
-${SPACE_GLSL}
+${DOOR_GLSL}
+${PORTAL_GLSL}
 ${LAMPS_GLSL}
 
 const float NONE = 1e5;
 
 float n3(vec3 p) { return textureLod(uNoise, p, 0.0).r; }
 vec3 drift() { return vec3(uTime * 0.007, uTime * 0.0028, uTime * 0.0045); }
+${DOORLIGHT_GLSL}
 
 /* From what the walking camera sees into the world, and back. */
 vec3 walk(vec3 v) {
@@ -201,13 +206,31 @@ vec4 wisps(vec3 o, vec3 d, float tmax, vec3 centre, vec2 away) {
 	return sum;
 }
 
+/* Where on screen a point of the world is seen directly. */
+vec2 seenAt(vec3 p) {
+	vec3 c = unwalk(p - vec3(0.0, uRise, 0.0));
+	float cp = cos(uPitch), sp = sin(uPitch);
+	vec3 s = vec3(c.x, cp * c.y - sp * c.z, sp * c.y + cp * c.z);
+	vec2 screen = s.xy * ${LENS.toFixed(2)} / max(uDist - s.z, 0.004);
+	return vec2((screen.x - uShift) * uFit / uAspect, screen.y * uFit) * 0.5 + 0.5;
+}
+
 void main() {
 	vec2 screen = (vUv * 2.0 - 1.0) * vec2(uAspect, 1.0) / uFit;
 	screen.x += uShift;
+	/* A level ray from a level eye divides nothing by nothing. */
+	screen.y += 1e-5;
+	/* Past the face there is no cube left to trace. */
+	if (uDive >= -0.012) {
+		color = vec4(worldAt(uChosen, vUv), 1.0);
+		return;
+	}
+	/* How much of the cube's own air is left between the eye and the face. */
+	float near = smoothstep(0.0, 1.5, -uDive);
 	float cp = cos(uPitch), sp = sin(uPitch);
-	vec3 v = normalize(vec3(screen, -3.2));
+	vec3 v = normalize(vec3(screen, -${LENS.toFixed(2)}));
 	vec3 d = vec3(v.x, cp * v.y + sp * v.z, -sp * v.y + cp * v.z);
-	vec3 o = vec3(0.0, sp * 3.2, cp * 3.2);
+	vec3 o = vec3(0.0, sp * uDist + uRise, cp * uDist);
 	vec3 centre = vec3(0.0, uLift, 0.0);
 	o = walk(o);
 	d = walk(d);
@@ -232,6 +255,7 @@ void main() {
 		if (bounce == 0) reachFirst = far;
 
 		shafts += carry * air(o, d, far);
+		shafts += carry * doorAir(lo / uHalf, ld, far / uHalf);
 
 		if (t >= 30.0) {
 			/* Rays too long to reach the water mirror the sky as it would. */
@@ -248,21 +272,26 @@ void main() {
 			/* Face 0 front, 1 right, 2 back, 3 left; also the space behind it. */
 			int face = normal.z > 0.5 ? 0 : normal.x > 0.5 ? 1 : normal.z < -0.5 ? 2 : 3;
 			vec3 right = vec3(normal.z, 0.0, -normal.x);
-			vec2 from = vec2(dot(q, right), q.y + 0.14);
-			/* Signed distance to the doorway cut into a side face. */
-			float door = abs(normal.y) > 0.5 ? 1.0 : max(abs(from.x) - 0.44, abs(from.y) - 0.76);
+			vec2 from = vec2(dot(q, right), q.y);
+			float door = abs(normal.y) > 0.5 ? 1.0 : doorway(from);
 
 			if (door < 0.0) {
-				vec3 inward = vec3(dot(ld, right), ld.y, max(-dot(ld, normal), 0.12));
-				inward.xy += from * 0.75;
-				gSteps = bounce == 0 ? 52 : 22;
-				vec3 seen = space(face, vec3(from / 0.76, 0.0), normalize(inward));
-				float lip = smoothstep(-0.09, 0.0, door);
-				result += carry * seen * (1.0 - lip * 0.5);
+				/* In a reflection, the picture is that of the point reflected. */
+				vec3 on = toWorld((lo + ld * t)) + centre;
+				vec3 seen = worldAt(face, seenAt(on));
+				/* A door with no frame: only the sky it catches at a slant. */
+				float slant = pow(1.0 - clamp(-dot(ld, normal), 0.0, 1.0), 5.0);
+				vec3 shine = reflect(d, n);
+				shine.y = abs(shine.y);
+				result += carry * mix(seen, sky(shine), (0.03 + 0.85 * slant) * near);
 				break;
 			}
 
-			/* A perfect mirror: every bit of light handed on, nothing added. */
+			/* A perfect mirror: every bit of light handed on. Only the lamps lie on it. */
+			if (abs(normal.y) < 0.5) {
+				float charge = face == uChosen && bounce == 0 ? uHover : 0.0;
+				shafts += carry * doorFace(face, from, charge);
+			}
 			o = p + n * 0.001;
 			d = reflect(d, n);
 			continue;
@@ -301,10 +330,7 @@ void main() {
 		for (int i = 0; i < 4; i++) {
 			vec2 f = i == 0 ? vec2(0, 1) : i == 1 ? vec2(1, 0) : i == 2 ? vec2(0, -1) : vec2(-1, 0);
 			vec2 local = toLocal(p - centre).xz / uHalf;
-			float ahead = dot(local, f) - 1.0;
-			float side = abs(dot(local, vec2(f.y, -f.x)));
-			float fan = smoothstep(0.0, 0.15, ahead) * exp(-max(ahead, 0.0) * 1.1) * (1.0 - smoothstep(-0.1, 0.5, side - 0.44 - ahead * 0.35));
-			result += carry * spill(i) * fan * 0.12;
+			shafts += carry * doorWater(i, dot(local, vec2(f.y, -f.x)), dot(local, f) - 1.0);
 		}
 		o = p + vec3(0.0, 0.001, 0.0);
 		d = reflect(d, n);
@@ -319,13 +345,13 @@ void main() {
 		result += shafts;
 	}
 	vec4 smoke = wisps(eye, first, reachFirst, centre, screen - uLamp);
-	result = smoke.rgb + (1.0 - smoke.a) * result;
+	result = mix(result, smoke.rgb + (1.0 - smoke.a) * result, near);
 
-	result += (pale ? vec3(0.0) : vec3(0.55, 0.5, 0.75)) * exp(-dot(screen - uLamp, screen - uLamp) * 11.0) * 0.035;
+	result += (pale ? vec3(0.0) : vec3(0.55, 0.5, 0.75)) * exp(-dot(screen - uLamp, screen - uLamp) * 11.0) * 0.035 * near;
 	/* Only the brightest parts are rolled off, so colour stays saturated. */
-	result /= 1.0 + max(0.0, max(result.r, max(result.g, result.b)) - 0.85) * 0.8;
-	result *= 1.0 - (pale ? 0.14 : 0.45) * pow(length(vUv - 0.5) * 1.3, 3.0);
-	result += (hash(gl_FragCoord.xy + fract(uTime) * 31.0) - 0.5) * 0.022;
+	result /= 1.0 + max(0.0, max(result.r, max(result.g, result.b)) - 0.85) * 0.8 * near;
+	result *= 1.0 - (pale ? 0.14 : 0.45) * near * pow(length(vUv - 0.5) * 1.3, 3.0);
+	result += (hash(gl_FragCoord.xy + fract(uTime) * 31.0) - 0.5) * 0.022 * near;
 	color = vec4(result, 1.0);
 }`;
 
@@ -339,10 +365,11 @@ precision highp float;
 uniform float uTime, uPitch, uYaw, uHalf, uLift, uFloor, uAspect, uFit, uPixel, uStir;
 uniform vec4 uPointer;
 uniform int uMirror;
-uniform float uShift;
+uniform float uShift, uDist, uRise;
 uniform highp int uPale;
 out vec3 vColor;
 ${LAMPS_GLSL}
+${DOOR_GLSL}
 
 float rand(float n) { return fract(sin(n * 91.345) * 47453.5453); }
 
@@ -401,13 +428,13 @@ vec3 caught(vec3 p) {
 void main() {
 	float i = float(gl_VertexID);
 	float cp = cos(uPitch), sp = sin(uPitch);
-	vec3 eye = walk(vec3(0.0, sp * 3.2, cp * 3.2));
+	vec3 eye = walk(vec3(0.0, sp * uDist + uRise, cp * uDist));
 	vec3 p = place(i);
 
 	/* The cursor stirs the real particle; its reflections follow. */
-	vec3 near = unwalk(p);
+	vec3 near = unwalk(p - vec3(0.0, uRise, 0.0));
 	vec3 view = vec3(near.x, cp * near.y - sp * near.z, sp * near.y + cp * near.z);
-	float w = (3.2 - view.z) / 3.2;
+	float w = (uDist - view.z) / ${LENS.toFixed(2)};
 	float stirred = 0.0;
 	if (w > 0.1) {
 		vec2 from = view.xy / w - uPointer.xy;
@@ -442,16 +469,16 @@ void main() {
 				dim = 0.35;
 			} else {
 				vec2 on = vec2(dot(q, vec3(face.z, 0.0, -face.x)), q.y) / uHalf;
-				seen = max(abs(on.x), abs(on.y)) < 0.96 && max(abs(on.x) - 0.44, abs(on.y + 0.14) - 0.76) > 0.075;
+				seen = max(abs(on.x), abs(on.y)) < 0.96 && doorway(on) > 0.075;
 				if (uPale == 1) seen = false;
 				dim = 0.8;
 			}
 		}
 	}
 
-	vec3 turned = unwalk(shown);
+	vec3 turned = unwalk(shown - vec3(0.0, uRise, 0.0));
 	vec3 s = vec3(turned.x, cp * turned.y - sp * turned.z, sp * turned.y + cp * turned.z);
-	float depth = (3.2 - s.z) / 3.2;
+	float depth = (uDist - s.z) / ${LENS.toFixed(2)};
 	if (!seen || depth < 0.15) {
 		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
 		gl_PointSize = 0.0;

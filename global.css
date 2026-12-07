@@ -256,6 +256,23 @@
 		color: var(--bone);
 	}
 
+	/* A space's name and caption come up softly once the visitor is inside. */
+	.beyond {
+		animation: beyond-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	@keyframes beyond-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.beyond {
+			animation: none;
+		}
+	}
+
 	.masthead__mark {
 		font: 400 1.6rem / 1.4 var(--font-scrawl);
 		color: var(--bone);

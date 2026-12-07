@@ -103,6 +103,27 @@
 	color: var(--loud);
 }
 
+.hero__enter {
+	min-height: 2.75rem;
+	padding: 0.4rem 1.4rem;
+	border: 1px solid var(--quiet);
+	border-radius: 999px;
+	background: rgb(var(--veil) / 0.6);
+	font: 400 1.1rem / 1.3 var(--font-poster);
+	color: var(--loud);
+	cursor: pointer;
+	pointer-events: auto;
+	transition:
+		border-color 0.2s ease-out,
+		transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero__enter:hover {
+	border-color: var(--loud);
+	transform: translateY(-2px);
+}
+
+.hero__enter:focus-visible,
 .hero__face:focus-visible {
 	outline: 2px solid var(--loud);
 	outline-offset: 2px;
@@ -110,6 +131,18 @@
 
 :host([data-fallback]) .hero__faces {
 	display: none;
+}
+
+/* The cube's own controls stand aside on the way in. */
+.hero__faces {
+	transition:
+		opacity 0.35s ease-out,
+		visibility 0.35s;
+}
+
+:host([data-passing]) .hero__faces {
+	opacity: 0;
+	visibility: hidden;
 }
 
 /* Short windows keep the face names and drop the hint. */
@@ -124,7 +157,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero__face {
+	.hero__enter,
+	.hero__face,
+	.hero__faces {
 		transition: none;
 	}
 }

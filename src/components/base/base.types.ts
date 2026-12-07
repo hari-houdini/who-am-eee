@@ -32,7 +32,7 @@ type Light = {
  */
 type BaseConfig = {
 	/** Names of the spaces behind the front, right, back and left faces. */
-	spaces: readonly [string, string, string, string];
+	spaces: readonly string[];
 	/** Camera tilt in radians; positive looks down. */
 	pitch: number;
 	/** Height of the cube's centre. */

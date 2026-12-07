@@ -86,7 +86,10 @@ class SpaceStage extends HTMLElement {
 			}
 			return;
 		}
-		if (reduced) this.#stage.freeze(true);
+		// A stage made after the visitor stilled the motion starts out stilled.
+		if (reduced || document.documentElement.hasAttribute("data-frozen")) {
+			this.#stage.freeze(true);
+		}
 
 		const box = this.getBoundingClientRect();
 		this.#stage.resize(box.width || innerWidth, box.height || innerHeight);

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { packLights } from "./base.animation";
-import { BASE } from "./base.const";
+import { BASE, LENS } from "./base.const";
 import {
 	faceYaw,
 	facingFace,
@@ -60,10 +60,10 @@ describe("stepTilt", () => {
 describe("tilt", () => {
 	test("shows both mirrored faces and stays above the water", () => {
 		const [low, high] = BASE.tilt;
-		expect(Math.sin(low) * 3.2).toBeGreaterThan(BASE.floor);
+		expect(Math.sin(low) * LENS).toBeGreaterThan(BASE.floor);
 		// Low enough to see the underside, high enough to see the top.
-		expect(Math.sin(low) * 3.2).toBeLessThan(BASE.lift - BASE.half);
-		expect(Math.sin(high) * 3.2).toBeGreaterThan(BASE.lift + BASE.half);
+		expect(Math.sin(low) * LENS).toBeLessThan(BASE.lift - BASE.half);
+		expect(Math.sin(high) * LENS).toBeGreaterThan(BASE.lift + BASE.half);
 	});
 });
 

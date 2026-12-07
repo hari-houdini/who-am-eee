@@ -155,6 +155,14 @@ function createBlackHole(
 	});
 	const mesh = new Mesh(new PlaneGeometry(HOLE_SIZE, HOLE_SIZE / 2), material);
 	mesh.position.set(...HOLE_POSITION);
+	// The picture turns to whoever looks, so it is never seen as a flat card.
+	mesh.onBeforeRender = (_renderer, _scene, camera) => {
+		mesh.rotation.y = Math.atan2(
+			camera.position.x - mesh.position.x,
+			camera.position.z - mesh.position.z,
+		);
+		mesh.updateMatrixWorld();
+	};
 	const u = material.uniforms as Record<string, { value: number }>;
 
 	return {

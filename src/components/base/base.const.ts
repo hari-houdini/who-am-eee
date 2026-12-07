@@ -1,11 +1,18 @@
+import { PASSAGE_SPACES } from "../../shared/const/passage.const";
 import type { BaseConfig } from "./base.types";
+
+/**
+ * Focal length of the cube's camera, and its distance from the cube at rest.
+ * The spaces are seen with the same lens, so flying into one changes no lens.
+ */
+const LENS = 2.2;
 
 /**
  * "Corona": a perfect mirror cube over still water, with a ring of fire in every
  * direction. The spaces are listed in the shader's face order.
  */
 const BASE = {
-	spaces: ["Vortex", "Coral deep", "Sponge", "Arcade"],
+	spaces: PASSAGE_SPACES.map((space) => space.name),
 	pitch: 0.18,
 	lift: 0.03,
 	half: 0.42,
@@ -35,4 +42,4 @@ const BASE = {
 /** Angle a chosen face is turned past head-on, so its depth shows. */
 const FACE_TILT = 0.3;
 
-export { BASE, FACE_TILT };
+export { BASE, FACE_TILT, LENS };

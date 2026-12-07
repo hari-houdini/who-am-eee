@@ -30,8 +30,17 @@ Bun runtime, no framework.
   The base of the site is at `/base`: a cube whose four side faces are portals
   into non-Euclidean spaces. The chosen version is "Corona": a frameless cube of
   perfectly clean mirrors over still water, in smoke, with searching lights and a
-  ring of fire to every quarter, in a dark and a light background. How portals
-  work and how the hero joins the base are the owner's to define.
+  ring of fire to every quarter, in a dark and a light background. The four faces
+  are the way into the four settled spaces (Gate, Eclipse, Prism, Lightspeed):
+  each shows the real, live space (not a likeness), and pressing the cube flies
+  the visitor into it with no cut, fade or loading step, so that the four spaces
+  feel as if they live inside the cube. The perspective travels into the portal (the
+  portal never grows to fill the screen), each portal shows its scene in true
+  depth, no space is mirrored or repeated to fill a face, and nothing is added
+  while entering. The
+  portal is settled as Lamp: a frameless, tall door on each face, lit by a bar of
+  light, conic fans, a spotlight and a lit sill line in the space's colours.
+  How the hero joins the base is the owner's to define.
   "Hari Houdini, Senior Web Engineer" stands in the landscape as constellation
   lettering: upright on the water behind the cube, just short of the far lamps and
   ring of fire. It is unseen on arrival and found by panning round the cube, with
@@ -52,7 +61,7 @@ Bun runtime, no framework.
   The viewpoint flies the road: it banks into bends, the stars swing and the
   picture smears toward the edges. Pressing and holding jumps to full speed and
   the cursor bends the run. The owner likes the cursor stirring the water in
-  the other three spaces. How the cube leads into it is the owner's to define.
+  the other three spaces.
   Cards (`/cards`) is a design page, in the same spirit as `/space`: a holographic
   card engraved across its whole face, with a picture of one of the settled spaces
   at its centre, that turns to pearlescent foil under the pointer (after the

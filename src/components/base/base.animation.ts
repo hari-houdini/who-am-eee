@@ -1,14 +1,21 @@
+import type { Worlds, WorldsFactory } from "../../shared/types/passage.types";
 import type {
 	Pointer,
 	Scene,
 	SceneContext,
 } from "../../shared/types/stage.types";
-import { createProgram, FULLSCREEN_VS } from "../../shared/utils/webgl.utils";
+import {
+	bindTarget,
+	bindTexture,
+	createProgram,
+	FULLSCREEN_VS,
+} from "../../shared/utils/webgl.utils";
 import { BASE, FACE_TILT } from "./base.const";
 import type { Light, Sky, Theme } from "./base.types";
 import { constellation, stanceOf } from "./lettering.animation";
+import { spaceView } from "./passage.animation";
 import { lightRig, SPREAD } from "./rig.animation";
-import { MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
+import { BLIT_FS, MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
 import { smokeNoise } from "./smoke.animation";
 import { createSurface, createTurning } from "./view.animation";
 import { SWARM_FS, SWARM_VS } from "./words.const";
@@ -71,13 +78,29 @@ function packLights(lights: readonly Light[]): {
 }
 
 /**
+ * @param yaw - The walking camera's turn.
+ * @param pitch - Tilt of the view.
+ * @param dist - Distance from the cube's centre.
+ * @returns The side faces the camera can see.
+ */
+function facesSeen(yaw: number, pitch: number, dist: number): number[] {
+	// The camera in the cube's own frame, which stands turned by FACE_TILT.
+	const flat = Math.cos(pitch) * dist;
+	const angle = yaw + FACE_TILT;
+	const x = -Math.sin(angle) * flat;
+	const z = Math.cos(angle) * flat;
+	return [z, x, -z, -x].flatMap((out, face) => (out > BASE.half ? [face] : []));
+}
+
+/**
  * Uploads the smoke's noise to texture unit 1, repeating in all directions.
  *
  * @param gl - Context.
  */
-function uploadSmoke(gl: WebGL2RenderingContext): void {
+function uploadSmoke(gl: WebGL2RenderingContext): WebGLTexture {
+	const smoke = gl.createTexture();
 	gl.activeTexture(gl.TEXTURE1);
-	gl.bindTexture(gl.TEXTURE_3D, gl.createTexture());
+	gl.bindTexture(gl.TEXTURE_3D, smoke);
 	gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
 	gl.texImage3D(
 		gl.TEXTURE_3D,
@@ -101,6 +124,7 @@ function uploadSmoke(gl: WebGL2RenderingContext): void {
 	gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 	gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 	gl.activeTexture(gl.TEXTURE0);
+	return smoke;
 }
 
 /**
@@ -120,7 +144,13 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	const turning = createTurning(canvas, root, BASE);
 	const length = Math.hypot(...BASE.glow) || 1;
 	const glow = BASE.glow.map((v) => v / length) as [number, number, number];
-	uploadSmoke(gl);
+	const smoke = uploadSmoke(gl);
+	const blit = createProgram(gl, FULLSCREEN_VS, BLIT_FS);
+	const host = root.host as HTMLElement & { worlds?: WorldsFactory };
+	let worlds: Worlds | null = null;
+	let size: readonly [number, number] = [2, 2];
+	let count = 0;
+	let lastEye = 0;
 	let aspect = 1;
 	let fit = 1;
 	let pixel = 2;
@@ -135,27 +165,101 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			);
 			pixel = Math.max(1.1, Math.min(width, height * 1.6) / 950);
 			surface.resize(width, height);
+			// The spaces are drawn at the same fineness as the room around them.
+			size = [width * 0.85, height * 0.85];
+			worlds?.resize(...size);
 		},
 		frame(time: number, dt: number, pointer: Pointer) {
 			surface.adapt(dt);
-			const { yaw, pitch } = turning.step(time, dt);
+			const pose = turning.step(time, dt);
+			const { pitch, enter, inside, dive } = pose;
+			count++;
+			if (!worlds && host.worlds) {
+				worlds = host.worlds(canvas, gl);
+				worlds.resize(...size);
+			}
+			const yaw = pose.yaw + FACE_TILT;
+			// Passing through, the picture settles square on the face.
+			const frame = fit + (1 - fit) * enter;
 			const lift = BASE.lift + Math.sin(time * 0.7) * BASE.bob;
+			const rise = lift * pose.turn;
+			const stance = stanceOf(yaw, pitch, aspect / fit);
+			const shift = stance.shift * (1 - enter);
+			const lens = {
+				yaw: pose.yaw,
+				pitch,
+				dist: pose.dist,
+				rise,
+				lift,
+				fit: frame,
+				shift,
+			};
+			const viewOf = (face: number) =>
+				spaceView(face, lens, face === pose.face ? dive : undefined);
+			// While the eye moves, every picture in sight must move with it. The
+			// slow sway at rest is too little for a frame's delay to show.
+			const eye = pose.yaw + pitch + pose.dist;
+			const moving = Math.abs(eye - lastEye) > 0.0015;
+			lastEye = eye;
+			const frozen = document.documentElement.hasAttribute("data-frozen");
+			const input = {
+				x: pointer.x / aspect,
+				y: pointer.y,
+				active: !pointer.auto,
+				held: pose.held,
+				frozen,
+			};
+			if (worlds) {
+				const seen = inside ? [] : facesSeen(pose.yaw, pitch, pose.dist);
+				// The space ahead moves every frame; one seen aslant, every other at rest.
+				worlds.draw(pose.face, dt, { ...input, view: viewOf(pose.face) });
+				for (const face of seen) {
+					if (face === pose.face) continue;
+					if (moving || !worlds.texture(face) || (count + face) % 2 === 0) {
+						const view = viewOf(face);
+						worlds.draw(face, dt * 2, { ...input, active: false, view });
+					}
+				}
+				// The rest are built one at a time, before they are walked round to.
+				const unbuilt = [0, 1, 2, 3].find((face) => !worlds?.texture(face));
+				if (unbuilt !== undefined && count % 20 === 0) {
+					const view = viewOf(unbuilt);
+					worlds.draw(unbuilt, dt, { ...input, active: false, view });
+				}
+			}
+			if (inside) {
+				// The screen is the space: nothing of the cube is traced.
+				const picture = worlds?.texture(pose.face);
+				if (picture) {
+					bindTarget(gl, null);
+					gl.disable(gl.BLEND);
+					blit.use();
+					bindTexture(gl, blit.at("uSource"), 0, picture);
+					gl.drawArrays(gl.TRIANGLES, 0, 3);
+				}
+				return;
+			}
 			const lights = lightRig(time);
 			const lamps = packLights(lights);
 			const theme: Theme =
 				document.documentElement.dataset.theme === "light" ? "light" : "dark";
 			const pale = theme === "light" ? 1 : 0;
 			const colours: Sky = BASE.sky[theme];
-			const stance = stanceOf(yaw, pitch, aspect / fit);
 			// The cursor, where it falls in the slid picture.
 			const cursor: readonly [number, number] = [
-				pointer.x / fit + stance.shift,
-				pointer.y / fit,
+				pointer.x / frame + shift,
+				pointer.y / frame,
 			];
+			// A portal wakes as the cursor comes to it.
+			const charge = pointer.auto
+				? 0
+				: Math.exp(-3 * (cursor[0] ** 2 + cursor[1] ** 2));
 			const shared = (program: typeof room): void => {
-				gl.uniform1f(program.at("uShift"), stance.shift);
+				gl.uniform1f(program.at("uShift"), shift);
 				gl.uniform1f(program.at("uAspect"), aspect);
-				gl.uniform1f(program.at("uFit"), fit);
+				gl.uniform1f(program.at("uFit"), frame);
+				gl.uniform1f(program.at("uDist"), pose.dist);
+				gl.uniform1f(program.at("uRise"), rise);
 				gl.uniform1f(program.at("uTime"), time);
 				gl.uniform1f(program.at("uPitch"), pitch);
 				// The camera walks; at rest it has walked nowhere.
@@ -174,6 +278,20 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			surface.begin();
 			room.use();
 			shared(room);
+			gl.activeTexture(gl.TEXTURE1);
+			gl.bindTexture(gl.TEXTURE_3D, smoke);
+			const ready = [0, 0, 0, 0];
+			for (let face = 0; face < 4; face++) {
+				const picture = worlds?.texture(face);
+				if (picture) {
+					ready[face] = 1;
+					bindTexture(gl, room.at(`uWorld${face}`), 2 + face, picture);
+				} else {
+					gl.uniform1i(room.at(`uWorld${face}`), 2 + face);
+				}
+			}
+			gl.uniform4fv(room.at("uReady"), ready);
+			gl.uniform1f(room.at("uDive"), dive);
 			gl.uniform1i(room.at("uNoise"), 1);
 			gl.uniform1f(room.at("uSmoke"), BASE.smoke);
 			gl.uniform1f(room.at("uHorizon"), BASE.horizon);
@@ -182,6 +300,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform3f(room.at("uShade"), ...colours.shade);
 			gl.uniform3f(room.at("uGlow"), ...colours.glow);
 			gl.uniform2f(room.at("uLamp"), ...cursor);
+			gl.uniform1f(room.at("uHover"), charge);
+			gl.uniform1i(room.at("uChosen"), pose.face);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 			surface.present();
 
@@ -195,7 +315,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			// Light adds to a dark sky; ash covers a pale one.
 			if (pale) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 			else gl.blendFunc(gl.ONE, gl.ONE);
-			for (const pass of PASSES) {
+			// Past the face there is no dust of the cube's to pass.
+			for (const pass of dive < -0.012 ? PASSES : []) {
 				gl.uniform1i(motes.at("uMirror"), pass);
 				gl.drawArrays(gl.POINTS, 0, MOTES);
 			}
@@ -204,7 +325,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform1f(swarm.at("uPixel"), pixel);
 			gl.uniform1f(swarm.at("uStir"), pointer.auto ? 0 : 1);
 			gl.uniform3f(swarm.at("uAnchor"), ...stance.anchor);
-			gl.uniform1f(swarm.at("uShow"), stance.show);
+			// The lettering stands behind the cube, which hides it on the way in.
+			gl.uniform1f(swarm.at("uShow"), dive < -0.012 ? stance.show : 0);
 			gl.uniform4f(swarm.at("uPointer"), ...cursor, pointer.vx, pointer.vy);
 			gl.bindVertexArray(stars.array);
 			gl.drawArrays(gl.POINTS, 0, stars.count);
@@ -213,6 +335,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 		},
 		destroy() {
 			turning.destroy();
+			worlds?.dispose();
 		},
 	};
 }

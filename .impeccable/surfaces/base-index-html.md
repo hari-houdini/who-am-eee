@@ -10,8 +10,24 @@ related_targets: []
 Mode: Experience. Audience: studio and creative-team visitors. Job: feel that the
 site bends space, and want to go through one of the faces. Constraints: the four side
 faces carry portals into non-Euclidean spaces. Every face is a clean, fully
-reflective mirror, and each side holds a door-sized rectangular portal. Undecided, and to be set by the owner: how a portal works, how the
-hero joins the base, what lives behind each face.
+reflective mirror, and each side holds a portal: Gate, Eclipse, Prism and
+Lightspeed, in face order. Pressing the cube, the "Step into" button, Enter, or the
+name of the face already shown walks through it into the full space on this same
+page; "Back to the cube", Escape or the browser's Back returns. The owner's rules:
+the passage must feel like no transition at all, with the spaces living within
+the cube; the perspective travels into the portal, which never grows to fill the
+screen; each portal shows its scene in true depth; a space is never mirrored or
+repeated to fill a face; and nothing is added while entering, only travel. So the
+real spaces are rendered in the cube's own WebGL context, each seen from where the
+visitor's eye is relative to its face, through the same lens as the cube, and cut
+off at the face until the eye passes it: no veil, fade, flash, streaks or reload
+may be added. The view's turn about the cube is eased on its way into a space so
+that each window keeps its subject in frame. Inspiration only,
+nothing copied: Portal 2's portals and a doorway standing between two places. The owner settled on the Lamp portal and had the others
+removed: a frameless, door-shaped opening standing on the face's lower edge, lit
+by a bar of light opening into two conic fans, a spotlight and a lit line under
+the sill, in the space's colours. The light never outlines the door, which would
+frame it. Undecided: how the hero joins the base.
 
 ## Direction contract
 

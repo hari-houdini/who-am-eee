@@ -1,3 +1,9 @@
+import {
+	PASSAGE_RETURN_EVENT,
+	PASSAGE_SPACES,
+	PASSAGE_THROUGH_EVENT,
+} from "../../shared/const/passage.const";
+import { SPACE_PICK_EVENT } from "../../shared/const/space.const";
 import { REDRAW_EVENT } from "../../shared/const/stage.const";
 import {
 	bindTarget,
@@ -16,15 +22,24 @@ import {
 	stepTilt,
 	stepYaw,
 } from "./orbit.animation";
+import {
+	type Passage,
+	type Pose,
+	passagePose,
+	squareYaw,
+	stepPassage,
+} from "./passage.animation";
 import { BLIT_FS } from "./room.const";
 
 /**
- * Drag, arrow keys and face buttons that turn and tilt the cube.
+ * Drag, arrow keys and face buttons that turn and tilt the cube, and the ways
+ * through a face: pressing the cube, the button naming the space, the Enter key,
+ * or pressing the name of the face already shown.
  *
  * @param canvas - Receives drags.
  * @param root - Shadow root holding the face buttons.
  * @param config - Face names, resting tilt and tilt range.
- * @returns `step`, called once a frame, and `destroy`.
+ * @returns `step`, called once a frame, `awake` and `destroy`.
  */
 function createTurning(
 	canvas: HTMLCanvasElement,
@@ -40,12 +55,32 @@ function createTurning(
 		button.textContent = config.spaces[index] ?? "";
 	}
 	const hint = root.querySelector(".hero__hint");
-	if (hint) hint.textContent = "Drag to walk around the cube";
+	if (hint) hint.textContent = "Drag to walk round. Press the cube to go in.";
+	const door = root.querySelector<HTMLButtonElement>(".hero__enter");
 
 	let orbit: Orbit = { yaw: FACE_TILT, spin: 0, goal: null, idle: 0 };
 	let tilt: Tilt = { pitch: config.pitch, idle: 0 };
 	let grab: { id: number; x: number; y: number; at: number } | null = null;
+	let press: { x: number; y: number; at: number } | null = null;
 	let shown = -1;
+	let passage: Passage = { face: 0, progress: 0, way: 0 };
+	/** A face asked for from elsewhere, walked to once the visitor is outside. */
+	let wanted: number | null = null;
+	let held = false;
+
+	/** The page names a space here when the address asks to start inside it. */
+	const start = PASSAGE_SPACES.findIndex(
+		(space) => space.id === (root.host as HTMLElement).dataset.inside,
+	);
+	if (start >= 0) {
+		passage = { face: start, progress: 1, way: 0 };
+		orbit = { ...orbit, yaw: faceYaw(start, orbit.yaw) };
+	}
+
+	/** Whether the cube, not a space, is what the visitor is steering. */
+	const awake = (): boolean => passage.progress === 0;
+	const still = (): boolean =>
+		reduced.matches || document.documentElement.hasAttribute("data-frozen");
 
 	const redraw = (): void => {
 		dispatchEvent(new Event(REDRAW_EVENT));
@@ -58,6 +93,27 @@ function createTurning(
 			: { ...orbit, spin: 0, goal, idle: 0 };
 		redraw();
 	};
+	const arrive = (): void => {
+		const space = PASSAGE_SPACES[passage.face];
+		if (space) {
+			dispatchEvent(
+				new CustomEvent(PASSAGE_THROUGH_EVENT, { detail: space.id }),
+			);
+		}
+	};
+	const enter = (face: number): void => {
+		if (passage.progress > 0) return;
+		orbit = { ...orbit, spin: 0, goal: null, idle: 0 };
+		// A stilled stage cannot walk there, so it is simply there.
+		if (still()) {
+			passage = { face, progress: 1, way: 0 };
+			orbit = { ...orbit, yaw: faceYaw(face, orbit.yaw) };
+			arrive();
+			redraw();
+			return;
+		}
+		passage = { face, progress: 0, way: 1 };
+	};
 	const lean = (by: number): void => {
 		tilt = { pitch: clamp(tilt.pitch + by), idle: 0 };
 		redraw();
@@ -68,7 +124,8 @@ function createTurning(
 	canvas.addEventListener(
 		"pointerdown",
 		(event) => {
-			if (event.button !== 0) return;
+			if (event.button !== 0 || passage.progress > 0) return;
+			press = { x: event.clientX, y: event.clientY, at: event.timeStamp };
 			canvas.setPointerCapture(event.pointerId);
 			const { pointerId: id, clientX: x, clientY: y, timeStamp: at } = event;
 			grab = { id, x, y, at };
@@ -99,11 +156,36 @@ function createTurning(
 		grab = null;
 		if (reduced.matches) orbit = { ...orbit, spin: 0 };
 	};
-	canvas.addEventListener("pointerup", release, { signal });
+	canvas.addEventListener(
+		"pointerup",
+		(event) => {
+			release();
+			const from = press;
+			press = null;
+			if (!from || event.timeStamp - from.at > 450) return;
+			if (Math.hypot(event.clientX - from.x, event.clientY - from.y) > 8)
+				return;
+			const box = canvas.getBoundingClientRect();
+			const reach = Math.min(box.height, box.width) * 0.27;
+			if (
+				Math.abs(event.clientX - box.left - box.width / 2) < reach &&
+				Math.abs(event.clientY - box.top - box.height / 2) < reach
+			) {
+				enter(facingFace(orbit.yaw));
+			}
+		},
+		{ signal },
+	);
 	canvas.addEventListener("pointercancel", release, { signal });
 	window.addEventListener(
 		"keydown",
 		(event) => {
+			if (!awake() || passage.progress > 0) return;
+			// A focused button or link keeps the Enter key for itself.
+			if (event.key === "Enter" && event.composedPath()[0] === document.body) {
+				enter(facingFace(orbit.yaw));
+				return;
+			}
 			if (event.key === "ArrowUp" || event.key === "ArrowDown") {
 				event.preventDefault();
 				lean(event.key === "ArrowUp" ? 0.18 : -0.18);
@@ -117,26 +199,133 @@ function createTurning(
 		{ signal },
 	);
 	for (const [index, button] of buttons.entries()) {
-		button.addEventListener("click", () => turnTo(faceYaw(index, orbit.yaw)), {
-			signal,
-		});
+		button.addEventListener(
+			"click",
+			() => {
+				const goal = faceYaw(index, orbit.yaw);
+				if (Math.abs(goal - orbit.yaw) < 0.25) enter(index);
+				else turnTo(goal);
+			},
+			{ signal },
+		);
+	}
+	door?.addEventListener("click", () => enter(facingFace(orbit.yaw)), {
+		signal,
+	});
+	const retreat = (): void => {
+		if (passage.progress === 0) return;
+		passage = still()
+			? { ...passage, progress: 0, way: 0 }
+			: { ...passage, way: -1 };
+		redraw();
+	};
+	window.addEventListener(
+		PASSAGE_RETURN_EVENT,
+		() => {
+			wanted = null;
+			retreat();
+		},
+		{ signal },
+	);
+	window.addEventListener(
+		SPACE_PICK_EVENT,
+		(event) => {
+			const id = (event as CustomEvent<string>).detail;
+			const face = PASSAGE_SPACES.findIndex((space) => space.id === id);
+			if (face < 0) return;
+			if (passage.progress > 0 && passage.face === face && passage.way >= 0) {
+				return;
+			}
+			if (still()) {
+				// Nothing moves, so one space is simply exchanged for the other.
+				passage = { face: passage.face, progress: 0, way: 0 };
+				enter(face);
+				return;
+			}
+			wanted = face;
+			retreat();
+			redraw();
+		},
+		{ signal },
+	);
+	// Inside, holding the space or the space bar is the jump.
+	canvas.addEventListener(
+		"pointerdown",
+		() => {
+			held = passage.progress === 1;
+		},
+		{ signal },
+	);
+	for (const type of ["pointerup", "pointercancel", "blur"] as const) {
+		window.addEventListener(
+			type,
+			() => {
+				held = false;
+			},
+			{ signal },
+		);
+	}
+	for (const [type, down] of [
+		["keydown", true],
+		["keyup", false],
+	] as const) {
+		window.addEventListener(
+			type,
+			(event) => {
+				if (event.code !== "Space" || passage.progress < 1) return;
+				// A focused button or link keeps the space bar for itself.
+				if (event.composedPath()[0] !== document.body) return;
+				event.preventDefault();
+				held = down;
+			},
+			{ signal },
+		);
 	}
 
 	return {
-		step(time: number, dt: number): { yaw: number; pitch: number } {
-			const moving = reduced.matches ? 0 : dt;
+		awake,
+		step(
+			time: number,
+			dt: number,
+		): Pose & { face: number; inside: boolean; held: boolean } {
+			const moving = reduced.matches || passage.progress > 0 ? 0 : dt;
 			if (!grab) {
 				orbit = stepOrbit(orbit, moving, config.drift);
 				tilt = stepTilt(tilt, moving, time, range, config.pitch, config.sway);
 			}
-			const face = facingFace(orbit.yaw);
+			const walked = stepPassage(passage, dt);
+			passage = walked.passage;
+			if (walked.through) arrive();
+			if (wanted !== null && passage.progress === 0) {
+				// First round to the face, then in.
+				const goal = faceYaw(wanted, orbit.yaw);
+				if (Math.abs(goal - orbit.yaw) < 0.06) {
+					const next = wanted;
+					wanted = null;
+					enter(next);
+				} else if (orbit.goal === null) {
+					turnTo(goal);
+				}
+			}
+			root.host.toggleAttribute("data-passing", passage.progress > 0);
+			const face = passage.progress > 0 ? passage.face : facingFace(orbit.yaw);
 			if (face !== shown) {
 				shown = face;
+				if (door) {
+					door.textContent = `Step into ${config.spaces[face] ?? ""}`;
+				}
 				for (const [index, button] of buttons.entries()) {
 					button.setAttribute("aria-pressed", String(index === face));
 				}
 			}
-			return { yaw: orbit.yaw, pitch: tilt.pitch };
+			const square = squareYaw(face, orbit.yaw);
+			// `yaw` here is the walking camera's turn, zero where it started.
+			const pose = passagePose(
+				passage.progress,
+				{ yaw: orbit.yaw - FACE_TILT, pitch: tilt.pitch },
+				square,
+			);
+			return { ...pose, face, inside: passage.progress === 1, held };
 		},
 		destroy(): void {
 			controller.abort();
