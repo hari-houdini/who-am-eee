@@ -25,7 +25,7 @@ describe("parseSpaceHash", () => {
 
 describe("getSpace", () => {
 	test("returns the spec for an id", () => {
-		expect(getSpace("gargantua").name).toBe("Gargantua");
+		expect(getSpace("infall").name).toBe("Infall");
 	});
 	test("throws on an unknown id", () => {
 		expect(() => getSpace("nope" as never)).toThrow();
@@ -39,7 +39,7 @@ describe("families", () => {
 	});
 	test("letters jump to a space", () => {
 		expect(familyForKey("g")).toBe("mosaic");
-		expect(familyForKey("E")).toBe("gargantua");
+		expect(familyForKey("E")).toBe("infall");
 		expect(familyForKey("p")).toBe("shards");
 		expect(familyForKey("x")).toBeNull();
 	});

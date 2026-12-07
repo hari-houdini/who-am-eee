@@ -11,6 +11,7 @@ import {
 	Vector4,
 	type WebGLRenderer,
 } from "three";
+import { HOLE_POSITION } from "../../shared/const/eclipse.const";
 import { PASSAGE_SCALE, PASSAGE_SPAN } from "../../shared/const/passage.const";
 import { PRISM_Z } from "../../shared/const/prism.const";
 import { DROP_SLOTS } from "../../shared/const/space.const";
@@ -49,8 +50,8 @@ import {
 import { buildPrism } from "./space-stage.prism.animation";
 import { createSky } from "./space-stage.sky.animation";
 import { buildSpeed } from "./space-stage.speed.animation";
+import { AXIS_Y } from "./space-stage.streamer.animation";
 import type { BuildContext, Drive, World } from "./space-stage.types";
-import { AXIS_Y } from "./space-stage.voyage.animation";
 import { createWater } from "./space-stage.water.animation";
 
 /** What the visitor is doing to a space during one frame. */
@@ -158,7 +159,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	const builders: Record<SpaceId, (c: BuildContext) => World> = {
 		mosaic: (c) => buildGate(c, "mosaic"),
 		shards: buildPrism,
-		gargantua: (c) => buildEclipse(c, "gargantua"),
+		infall: buildEclipse,
 		nebula: buildSpeed,
 	};
 	const world = builders[id](context);
@@ -372,7 +373,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 				ahead.set(x, spec.camera.look[1] + y, -150).project(camera);
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
 			} else if (travels) {
-				ahead.set(0, AXIS_Y, PRISM_Z).project(camera);
+				if (spec.family === "eclipse") ahead.set(...HOLE_POSITION);
+				else ahead.set(0, AXIS_Y, PRISM_Z);
+				ahead.project(camera);
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
 			}
 			return time;

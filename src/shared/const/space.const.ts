@@ -92,42 +92,38 @@ const SPEED_SCENE = {
 	},
 } as const satisfies Pick<SpaceSpec, "fog" | "camera" | "water">;
 
+/** Sky, viewpoint and grade of the flight toward the black hole. */
+const INFALL_SCENE = {
+	sky: {
+		zenith: "#030203",
+		horizon: "#1c0a06",
+		nebula: ["#6a1c08", "#b8501a", "#10324a"],
+		nebulaAmount: 0.4,
+		stars: 0.95,
+		band: 0.35,
+	},
+	fog: 0.0055,
+	camera: {
+		eye: [0, 5.4, 12],
+		look: [0, 3.8, -36],
+		fov: 54,
+		drift: [1.3, 0.4, 2],
+	},
+	water: {
+		deep: "#070304",
+		reflect: 0.82,
+		ripple: 0.9,
+		source: [0, -24, 7],
+	},
+	grade: { bloom: 0.55, radius: 0.8, threshold: 0.9, exposure: 1 },
+	dust: "#ffb04a",
+} as const;
+
 /**
  * The chosen spaces, one each. Colours drive the shared sky, fog,
  * water and grade; each space's own geometry lives in its builder.
  */
 const SPACES = [
-	{
-		id: "gargantua",
-		family: "eclipse",
-		name: "Gargantua",
-		caption:
-			"Edge-on and warm, brighter on the side coming at you. Do not feed it.",
-		alt: "A black hole seen edge-on: a warm white and amber disk arcs over and under a black shadow, over still dark water under stars.",
-		sky: {
-			zenith: "#030203",
-			horizon: "#2a0f08",
-			nebula: ["#6a1c08", "#b8501a", "#10324a"],
-			nebulaAmount: 0.35,
-			stars: 0.9,
-			band: 0.3,
-		},
-		fog: 0.006,
-		camera: {
-			eye: [0, 1.6, 10],
-			look: [0, 5.2, -36],
-			fov: 50,
-			drift: [1.4, 0.35, 1.6],
-		},
-		water: {
-			deep: "#070304",
-			reflect: 0.82,
-			ripple: 0.9,
-			source: [0, -26, 7],
-		},
-		grade: { bloom: 0.55, radius: 0.8, threshold: 0.9, exposure: 1 },
-		dust: "#ffb04a",
-	},
 	{
 		id: "mosaic",
 		family: "gate",
@@ -135,6 +131,15 @@ const SPACES = [
 		caption: "Diamond mosaic blocks and a door thin as a blade of light.",
 		alt: "A canyon of blocks with a diamond mosaic pattern leads to a tall, narrow polished slit of white and cyan light over black water.",
 		...GATE_SCENE,
+	},
+	{
+		id: "infall",
+		family: "eclipse",
+		name: "Infall",
+		caption: "Black rock, split and glowing, going where you are going.",
+		alt: "Tumbling black boulders veined with molten light, and embers, fly past toward a black hole that stays ahead.",
+		...INFALL_SCENE,
+		travel: true,
 	},
 	{
 		id: "shards",
@@ -178,7 +183,7 @@ const SPACE_FAMILIES = [
 }[];
 
 /** Space shown when the URL names none. */
-const DEFAULT_SPACE: SpaceId = "gargantua";
+const DEFAULT_SPACE: SpaceId = "infall";
 
 /** Ids in picker order. */
 const SPACE_IDS: readonly SpaceId[] = SPACES.map((space) => space.id);

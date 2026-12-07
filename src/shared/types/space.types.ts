@@ -4,8 +4,8 @@ type SpaceFamily = "gate" | "eclipse" | "prism" | "speed";
 /** The one light speed: a flight through banks of lit gas. */
 type SpeedId = "nebula";
 
-/** The black hole of Eclipse. */
-type EclipseId = "gargantua";
+/** The one Eclipse: a flight through burning rock toward the black hole. */
+type EclipseId = "infall";
 
 /** The one Gate: a canyon of diamond-mosaic blocks and a slit door. */
 type GateId = "mosaic";
@@ -197,8 +197,6 @@ type BlackHoleLook = {
 	speed: number;
 	/** Brightness of the thin ring of light at the shadow's edge. */
 	photon: number;
-	/** Obsidian shards drifting in the scene. */
-	shards: number;
 	/** Warm point light on the shards, in candela. */
 	light: number;
 };

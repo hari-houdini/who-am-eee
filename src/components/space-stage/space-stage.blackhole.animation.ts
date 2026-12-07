@@ -23,6 +23,7 @@ import {
 	BAKE_DISTANCE,
 	BAKE_SIZE,
 	HOLE_POSITION,
+	HOLE_SCALE,
 	HOLE_SIZE,
 } from "../../shared/const/eclipse.const";
 import type { BlackHoleLook } from "../../shared/types/space.types";
@@ -155,6 +156,7 @@ function createBlackHole(
 	});
 	const mesh = new Mesh(new PlaneGeometry(HOLE_SIZE, HOLE_SIZE / 2), material);
 	mesh.position.set(...HOLE_POSITION);
+	mesh.scale.setScalar(HOLE_SCALE);
 	// The picture turns to whoever looks, so it is never seen as a flat card.
 	mesh.onBeforeRender = (_renderer, _scene, camera) => {
 		mesh.rotation.y = Math.atan2(

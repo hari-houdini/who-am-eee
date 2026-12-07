@@ -50,8 +50,9 @@ Bun runtime, no framework.
   Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one
   variation and all others were removed: Gate is Mosaic (a canyon of
   damascus-pattern diamond-mosaic blocks and a polished slit door), Eclipse is
-  Gargantua (a ray-traced black hole after the optimized black hole at vgpu.sh),
-  and Prism is Shards: an endless flight through a storm of cut crystal toward a
+  Infall: an endless flight through black rock split by molten seams, toward a
+  ray-traced black hole (after the optimized black hole at vgpu.sh) that stays
+  dead ahead, with no water. Prism is Shards: an endless flight through a storm of cut crystal toward a
   thin hyper-real glass blade wrung through several turns and tumbling (after the
   glass sculpture example at vgpu.sh), which stays ahead and is never reached, in
   cold cyan and lime light, with no water. The fourth
