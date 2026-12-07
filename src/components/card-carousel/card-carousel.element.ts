@@ -1,19 +1,48 @@
 import {
 	CARDS_SHOWN_EVENT,
+	DEFAULT_MOTION,
 	DEFAULT_THEME,
+	MOTIONS,
 } from "../../shared/const/cards.const";
-import type { CardData, CardThemeId } from "../../shared/types/cards.types";
+import {
+	DRAG_PER_CARD,
+	DRAG_START_PX,
+	MAX_FRAME,
+	SETTLE_MS,
+	SMOOTH_TIME,
+} from "../../shared/const/scroll.const";
+import type {
+	CardData,
+	CardsShown,
+	CardThemeId,
+	MotionId,
+	MotionSpec,
+} from "../../shared/types/cards.types";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
 	buildCards,
+	parseMotionHash,
 	parseThemeHash,
 	poseFor,
 } from "../../shared/utils/cards.utils";
+import {
+	cardProgress,
+	revealPose,
+	revealRank,
+	shapeProgress,
+} from "../../shared/utils/reveal.utils";
+import type { Spring } from "../../shared/utils/scroll.utils";
+import {
+	atEdge,
+	clampPosition,
+	flingTo,
+	rubberBand,
+	settleOn,
+	smoothDamp,
+	wheelCards,
+} from "../../shared/utils/scroll.utils";
 import styles from "./card-carousel.module.css" with { type: "text" };
 import template from "./card-carousel.template.html" with { type: "text" };
-
-/** Fewest pixels a drag must travel to count as a swipe. */
-const SWIPE_PX = 44;
 
 /**
  * Makes a slotted line of text for a card.
@@ -67,30 +96,99 @@ function createItem(
 	return item;
 }
 
+/** Share of the view that must show before the cards come in, and below which they leave. */
+const VIEW_SHARE = 0.3;
+
+/**
+ * Looks up an intro and outro.
+ *
+ * @param id - Which one.
+ * @returns Its spec; the first when the id is unknown.
+ */
+function motionSpec(id: MotionId): MotionSpec {
+	return MOTIONS.find((spec) => spec.id === id) ?? (MOTIONS[0] as MotionSpec);
+}
+
 /**
  * `<card-carousel>` a fan of holographic cards in one of three designs, set by
  * the `theme` attribute: `gargantua`, `mosaic` or `ribbon`.
- * Arrow keys, the buttons, a swipe or a click on a card all move it.
+ *
+ * The cards sit at a place that need not be whole. The wheel, a drag, the keys
+ * and the buttons all move a target, and the place chases it through a damped
+ * spring, so every way of moving glides. When the cards scroll into view they
+ * play an intro, and an outro when they scroll out; the `motion` attribute picks
+ * which of five.
  *
  * @customElement card-carousel
  */
 class CardCarousel extends HTMLElement {
 	/** Attributes that change the look. */
-	static observedAttributes = ["theme"];
+	static observedAttributes = ["theme", "motion"];
 
 	/** Removes every listener at once. */
 	#controller: AbortController | null = null;
 
+	/** Watches the carousel enter and leave the view. */
+	#watcher: IntersectionObserver | null = null;
+
 	/** The cards, in order. */
 	#cards: CardData[] = [];
 
-	/** Index of the chosen card. */
-	#active = 0;
+	/** Where the cards are, in cards, and how fast they are going. */
+	#spring: Spring = { value: 0, velocity: 0 };
 
-	/** Where the pointer went down, or `null`. */
-	#dragFrom: number | null = null;
+	/** Where the cards are heading, in cards. */
+	#target = 0;
 
-	/** `true` once a drag has gone far enough to be a swipe. */
+	/** Card the chosen look is on, so work is done only when it changes. */
+	#active = -1;
+
+	/** Design and motion last reported, so the picker hears only changes. */
+	#look = "";
+
+	/** Design the cards were last dressed in. */
+	#dressed = "";
+
+	/** How far in the intro is: `0` away, `1` at rest. */
+	#reveal = 0;
+
+	/** `1` while coming in, `-1` while leaving. */
+	#direction: 1 | -1 = 1;
+
+	/** `true` once the cards are wanted on screen. */
+	#wanted = false;
+
+	/** `true` while the carousel is in view. */
+	#inView = false;
+
+	/** `true` for a replay that waits for the outro to end. */
+	#replaying = false;
+
+	/** Frame request, or `0` when the loop is asleep. */
+	#frame = 0;
+
+	/** Time of the last frame in ms, or `0`. */
+	#last = 0;
+
+	/** Timer that settles the cards when the wheel goes quiet. */
+	#settle = 0;
+
+	/** The card a wheel gesture began on, or `-1` between gestures. */
+	#origin = -1;
+
+	/** Where a press began, or `null`. */
+	#press: { x: number; from: number } | null = null;
+
+	/** `true` once a press has gone far enough to be a drag. */
+	#dragging = false;
+
+	/** Speed of the drag in cards per second. */
+	#flick = 0;
+
+	/** Last drag sample, for the speed. */
+	#sample: { x: number; t: number } | null = null;
+
+	/** `true` once a drag has ended, so the click that follows is ignored. */
 	#swiped = false;
 
 	constructor() {
@@ -110,6 +208,11 @@ class CardCarousel extends HTMLElement {
 	/** The card design showing now. */
 	get theme(): CardThemeId {
 		return parseThemeHash(this.getAttribute("theme") ?? "") ?? DEFAULT_THEME;
+	}
+
+	/** The intro and outro in use. */
+	get motion(): MotionId {
+		return parseMotionHash(this.getAttribute("motion") ?? "") ?? DEFAULT_MOTION;
 	}
 
 	/** Builds the cards and wires every way of moving. */
@@ -135,25 +238,27 @@ class CardCarousel extends HTMLElement {
 			?.addEventListener("click", () => this.step(1), { signal });
 		track.addEventListener(
 			"pointerdown",
-			(e) => {
-				if (!(e as PointerEvent).isPrimary) return;
-				this.#dragFrom = (e as PointerEvent).clientX;
-				this.#swiped = false;
+			(e) => this.#down(e as PointerEvent),
+			{
+				signal,
 			},
-			{ signal },
 		);
 		track.addEventListener(
-			"pointerup",
-			(e) => {
-				if (this.#dragFrom === null) return;
-				const dx = (e as PointerEvent).clientX - this.#dragFrom;
-				this.#dragFrom = null;
-				if (Math.abs(dx) >= SWIPE_PX) {
-					this.#swiped = true;
-					this.step(dx < 0 ? 1 : -1);
-				}
+			"pointermove",
+			(e) => this.#move(e as PointerEvent),
+			{
+				signal,
 			},
-			{ signal },
+		);
+		track.addEventListener("pointerup", (e) => this.#up(e as PointerEvent), {
+			signal,
+		});
+		track.addEventListener(
+			"pointercancel",
+			(e) => this.#up(e as PointerEvent),
+			{
+				signal,
+			},
 		);
 		track.addEventListener(
 			"click",
@@ -172,11 +277,12 @@ class CardCarousel extends HTMLElement {
 			"keydown",
 			(event) => {
 				const e = event as KeyboardEvent;
+				const at = Math.round(this.#target);
 				const next =
 					e.key === "ArrowRight" || e.key === "ArrowDown"
-						? this.#active + 1
+						? at + 1
 						: e.key === "ArrowLeft" || e.key === "ArrowUp"
-							? this.#active - 1
+							? at - 1
 							: e.key === "Home"
 								? 0
 								: e.key === "End"
@@ -196,31 +302,76 @@ class CardCarousel extends HTMLElement {
 			},
 			{ signal },
 		);
+		addEventListener("wheel", (e) => this.#wheel(e as WheelEvent), {
+			signal,
+			passive: false,
+		});
+		this.#watcher = new IntersectionObserver(
+			(entries) => {
+				const seen = entries.some((entry) => entry.isIntersecting);
+				if (seen === this.#inView) return;
+				this.#inView = seen;
+				if (seen) this.enter();
+				else this.leave();
+			},
+			{ threshold: VIEW_SHARE },
+		);
+		this.#watcher.observe(this);
 		this.#render();
 	}
 
-	/** Detaches every listener. */
+	/** Detaches every listener and stops the loop. */
 	disconnectedCallback(): void {
 		this.#controller?.abort();
 		this.#controller = null;
+		this.#watcher?.disconnect();
+		this.#watcher = null;
+		clearTimeout(this.#settle);
+		cancelAnimationFrame(this.#frame);
+		this.#frame = 0;
+		this.#last = 0;
 	}
 
 	/** Nothing to do: styles and listeners stay with the element. */
 	adoptedCallback(): void {}
 
 	/**
-	 * Redraws the cards when the design changes.
+	 * Redraws when the design changes, and plays the new motion when it does.
 	 *
-	 * @param _name - Attribute that changed.
-	 * @param _oldValue - Value before.
-	 * @param _newValue - Value now.
+	 * @param name - Attribute that changed.
+	 * @param oldValue - Value before.
+	 * @param newValue - Value now.
 	 */
 	attributeChangedCallback(
-		_name: string,
-		_oldValue: string | null,
-		_newValue: string | null,
+		name: string,
+		oldValue: string | null,
+		newValue: string | null,
 	): void {
+		if (name === "motion" && oldValue !== null && oldValue !== newValue) {
+			this.replay();
+			return;
+		}
 		this.#render();
+	}
+
+	/** Brings the cards in. */
+	enter(): void {
+		this.#wanted = true;
+		this.#direction = 1;
+		this.#wake();
+	}
+
+	/** Takes the cards out. */
+	leave(): void {
+		this.#wanted = false;
+		this.#direction = -1;
+		this.#wake();
+	}
+
+	/** Takes the cards out, then brings them in again. */
+	replay(): void {
+		this.#replaying = true;
+		this.leave();
 	}
 
 	/**
@@ -229,7 +380,7 @@ class CardCarousel extends HTMLElement {
 	 * @param by - `1` for the next, `-1` for the previous.
 	 */
 	step(by: 1 | -1): void {
-		this.select(this.#active + by, false);
+		this.select(Math.round(this.#target) + by, false);
 	}
 
 	/**
@@ -241,15 +392,174 @@ class CardCarousel extends HTMLElement {
 	select(index: number, focus: boolean): void {
 		const count = this.#cards.length;
 		if (count === 0) return;
-		this.#active = Math.max(0, Math.min(count - 1, index));
-		this.#render();
+		this.#target = clampPosition(index, count);
+		this.#wake();
 		if (focus) {
 			this.shadowRoot
 				?.querySelector<HTMLElement>(
-					`[data-index="${this.#active}"] .carousel__card`,
+					`[data-index="${Math.round(this.#target)}"] .carousel__card`,
 				)
 				?.focus();
 		}
+	}
+
+	/** `true` when motion should be skipped: asked for, or the page is frozen. */
+	#calm(): boolean {
+		return (
+			matchMedia("(prefers-reduced-motion: reduce)").matches ||
+			document.documentElement.hasAttribute("data-frozen")
+		);
+	}
+
+	/** Starts the loop if it is asleep. */
+	#wake(): void {
+		if (this.#frame !== 0) return;
+		this.#last = 0;
+		this.#frame = requestAnimationFrame((now) => this.#tick(now));
+	}
+
+	/**
+	 * Takes one frame: reads the time, then moves the place and the intro, then
+	 * writes every card. Sleeps once nothing is moving.
+	 *
+	 * @param now - Frame time in ms.
+	 */
+	#tick(now: number): void {
+		const dt =
+			this.#last === 0 ? 0 : Math.min(MAX_FRAME, (now - this.#last) / 1000);
+		this.#last = now;
+		const calm = this.#calm();
+		const count = this.#cards.length;
+		const spec = motionSpec(this.motion);
+		if (calm) {
+			this.#spring = { value: this.#target, velocity: 0 };
+			this.#reveal = this.#direction === 1 ? 1 : 0;
+		} else {
+			this.#spring = smoothDamp(this.#spring, this.#target, SMOOTH_TIME, dt);
+			const seconds = this.#direction === 1 ? spec.intro : spec.outro;
+			this.#reveal = Math.max(
+				0,
+				Math.min(1, this.#reveal + (this.#direction * dt) / seconds),
+			);
+		}
+		if (this.#reveal === 0 && this.#replaying) {
+			this.#replaying = false;
+			this.#wanted = true;
+			this.#direction = 1;
+		}
+		this.#render();
+		const settled =
+			Math.abs(this.#spring.value - this.#target) < 0.0005 &&
+			Math.abs(this.#spring.velocity) < 0.002;
+		const revealing =
+			this.#direction === 1 ? this.#reveal < 1 : this.#reveal > 0;
+		if (count > 0 && (!settled || revealing || this.#dragging)) {
+			this.#frame = requestAnimationFrame((t) => this.#tick(t));
+		} else {
+			this.#frame = 0;
+			this.#spring = { value: this.#target, velocity: 0 };
+			this.#render();
+			this.#willChange(false);
+		}
+	}
+
+	/**
+	 * Sets or clears the hint that the cards are about to move.
+	 *
+	 * @param on - `true` while the loop runs.
+	 */
+	#willChange(on: boolean): void {
+		const items =
+			this.shadowRoot?.querySelectorAll<HTMLElement>(".carousel__item");
+		for (const item of Array.from(items ?? [])) {
+			item.style.willChange = on ? "transform, opacity" : "";
+		}
+	}
+
+	/**
+	 * Moves the cards with the wheel or a trackpad.
+	 *
+	 * @param e - The wheel event.
+	 */
+	#wheel(e: WheelEvent): void {
+		const count = this.#cards.length;
+		if (e.ctrlKey || !this.#inView || count === 0) return;
+		const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+		const move = wheelCards(delta, e.deltaMode);
+		if (move === 0 || atEdge(this.#target, move, count)) return;
+		e.preventDefault();
+		if (this.#origin < 0) this.#origin = Math.round(this.#target);
+		this.#target = clampPosition(this.#target + move, count);
+		this.#willChange(true);
+		this.#wake();
+		clearTimeout(this.#settle);
+		this.#settle = window.setTimeout(() => {
+			this.#target = settleOn(this.#target, this.#origin, count);
+			this.#origin = -1;
+			this.#wake();
+		}, SETTLE_MS);
+	}
+
+	/**
+	 * Begins a press that may become a drag.
+	 *
+	 * @param e - The pointer event.
+	 */
+	#down(e: PointerEvent): void {
+		if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+		clearTimeout(this.#settle);
+		this.#origin = -1;
+		this.#press = { x: e.clientX, from: this.#target };
+		this.#dragging = false;
+		this.#flick = 0;
+		this.#sample = { x: e.clientX, t: performance.now() };
+	}
+
+	/**
+	 * Follows a drag, one to one, with the damping smoothing it.
+	 *
+	 * @param e - The pointer event.
+	 */
+	#move(e: PointerEvent): void {
+		if (!this.#press || !e.isPrimary) return;
+		const dx = e.clientX - this.#press.x;
+		if (!this.#dragging) {
+			if (Math.abs(dx) < DRAG_START_PX) return;
+			this.#dragging = true;
+			this.shadowRoot
+				?.querySelector(".carousel__track")
+				?.setPointerCapture(e.pointerId);
+			this.#willChange(true);
+		}
+		const count = this.#cards.length;
+		this.#target = rubberBand(this.#press.from - dx / DRAG_PER_CARD, count);
+		const now = performance.now();
+		const last = this.#sample;
+		if (last && now > last.t) {
+			const speed =
+				-(e.clientX - last.x) / DRAG_PER_CARD / ((now - last.t) / 1000);
+			this.#flick = this.#flick * 0.6 + speed * 0.4;
+		}
+		this.#sample = { x: e.clientX, t: now };
+		this.#wake();
+	}
+
+	/**
+	 * Ends a press: a drag lands on a card, carried on by its speed.
+	 *
+	 * @param e - The pointer event.
+	 */
+	#up(e: PointerEvent): void {
+		if (!this.#press || !e.isPrimary) return;
+		const dragged = this.#dragging;
+		this.#press = null;
+		this.#dragging = false;
+		this.#sample = null;
+		if (!dragged) return;
+		this.#swiped = true;
+		const count = this.#cards.length;
+		this.#target = flingTo(this.#target, this.#flick, count);
+		this.#wake();
 	}
 
 	/** Writes every card's place, its state and the counter. */
@@ -257,35 +567,71 @@ class CardCarousel extends HTMLElement {
 		const shadow = this.shadowRoot;
 		if (!shadow) return;
 		const theme = this.theme;
+		const spec = motionSpec(this.motion);
+		const count = this.#cards.length;
+		const place = clampPosition(this.#spring.value, count || 1);
+		const active = Math.round(place);
+		const entering = this.#direction === 1;
+		const span = Math.max(1, count - 1);
 		const root = shadow.querySelector(".carousel");
-		if (root) root.className = `carousel carousel--${theme}`;
+		if (root) {
+			root.className = `carousel carousel--${theme}`;
+			root.classList.toggle("carousel--reveal", this.#reveal < 1);
+			root.classList.toggle("carousel--drag", this.#dragging);
+		}
 		const items = Array.from(
 			shadow.querySelectorAll<HTMLElement>(".carousel__item"),
 		);
 		items.forEach((item, i) => {
-			const on = i === this.#active;
-			const pose = poseFor(i, this.#active, theme);
-			item.classList.toggle("carousel__item--on", on);
-			item.classList.toggle("carousel__item--gone", pose.opacity === 0);
-			item.style.setProperty("--x", String(pose.x));
-			item.style.setProperty("--y", String(pose.y));
-			item.style.setProperty("--z", String(pose.z));
-			item.style.setProperty("--ry", String(pose.ry));
-			item.style.setProperty("--rz", String(pose.rz));
-			item.style.setProperty("--sc", String(pose.scale));
-			item.style.setProperty("--o", String(pose.opacity));
+			const base = poseFor(i, this.#spring.value, theme);
+			const t =
+				this.#reveal >= 1
+					? 1
+					: shapeProgress(
+							cardProgress(
+								this.#reveal,
+								revealRank(i, active, count, spec.order),
+								span,
+								spec.stagger,
+							),
+							entering,
+						);
+			const pose =
+				t >= 1 ? base : revealPose(spec.id, base, t, i < active ? -1 : 1);
+			item.classList.toggle("carousel__item--gone", pose.opacity < 0.04);
+			item.style.setProperty("--x", pose.x.toFixed(4));
+			item.style.setProperty("--y", pose.y.toFixed(4));
+			item.style.setProperty("--z", pose.z.toFixed(4));
+			item.style.setProperty("--ry", pose.ry.toFixed(3));
+			item.style.setProperty("--rz", pose.rz.toFixed(3));
+			item.style.setProperty("--sc", pose.scale.toFixed(4));
+			item.style.setProperty("--o", pose.opacity.toFixed(3));
 			item.style.setProperty("--layer", String(pose.layer));
+		});
+		const look = `${theme}/${spec.id}`;
+		if (look !== this.#look) {
+			this.#look = look;
+			dispatchEvent(
+				new CustomEvent<CardsShown>(CARDS_SHOWN_EVENT, {
+					detail: { theme, motion: spec.id },
+				}),
+			);
+		}
+		if (active === this.#active && look === this.#dressed) return;
+		this.#dressed = look;
+		this.#active = active;
+		items.forEach((item, i) => {
+			const on = i === active;
+			item.classList.toggle("carousel__item--on", on);
 			const card = item.querySelector<HTMLElement>(".carousel__card");
 			if (!card) return;
 			card.setAttribute("theme", theme);
 			card.toggleAttribute("active", on);
 			card.setAttribute("tabindex", on ? "0" : "-1");
 			card.setAttribute("aria-current", String(on));
-			card.setAttribute("aria-hidden", String(pose.opacity === 0));
 		});
 		const now = shadow.querySelector(".carousel__now");
-		if (now) now.textContent = String(this.#active + 1).padStart(2, "0");
-		dispatchEvent(new CustomEvent(CARDS_SHOWN_EVENT, { detail: theme }));
+		if (now) now.textContent = String(active + 1).padStart(2, "0");
 	}
 }
 

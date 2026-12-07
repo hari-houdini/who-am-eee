@@ -184,13 +184,13 @@
 		align-items: center;
 		justify-content: center;
 		gap: 1.5rem;
-		padding: 5rem 0 13rem;
+		padding: 5rem 0 16rem;
 		outline: none;
 	}
 
 	@media (max-width: 40rem) {
 		.cards {
-			padding-bottom: 17rem;
+			padding-bottom: 17.5rem;
 		}
 	}
 

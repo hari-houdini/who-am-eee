@@ -3,16 +3,75 @@ import type {
 	CardThemeId,
 	CardThemeSpec,
 	FanTune,
+	MotionId,
+	MotionSpec,
 } from "../types/cards.types";
 
-/** Window event the picker sends to ask for a design; detail is a {@link CardThemeId}. */
+/** Window event the picker sends to ask for a design; detail is a {@link CardsPick}. */
 const CARDS_PICK_EVENT = "cards:pick";
 
-/** Window event the carousel sends once drawn; detail is the {@link CardThemeId} showing. */
+/** Window event the carousel sends once drawn; detail is a {@link CardsShown}. */
 const CARDS_SHOWN_EVENT = "cards:shown";
 
 /** Card design shown when the URL names none. */
 const DEFAULT_THEME: CardThemeId = "gargantua";
+
+/** Intro and outro played when the URL names none. */
+const DEFAULT_MOTION: MotionId = "rise";
+
+/**
+ * The five intros and outros, in picker order.
+ *
+ * @remarks The outro is the intro run backwards, so a card that came in last
+ * leaves first.
+ */
+const MOTIONS: readonly MotionSpec[] = [
+	{
+		id: "rise",
+		name: "Rise",
+		caption: "The cards climb into place from below, centre first.",
+		intro: 1.5,
+		outro: 0.9,
+		stagger: 0.09,
+		order: "centre",
+	},
+	{
+		id: "deal",
+		name: "Deal",
+		caption: "Dealt from the left one by one, each swinging up into the fan.",
+		intro: 1.7,
+		outro: 1,
+		stagger: 0.11,
+		order: "left",
+	},
+	{
+		id: "unfold",
+		name: "Unfold",
+		caption: "Held shut as a single card, then opened like a hand.",
+		intro: 1.4,
+		outro: 0.9,
+		stagger: 0.05,
+		order: "centre",
+	},
+	{
+		id: "drift",
+		name: "Drift",
+		caption: "Turned edge on and drifting in from both sides, settling flat.",
+		intro: 1.6,
+		outro: 1,
+		stagger: 0.08,
+		order: "centre",
+	},
+	{
+		id: "bloom",
+		name: "Bloom",
+		caption: "Out of the depth of the room, the far cards first.",
+		intro: 1.8,
+		outro: 1,
+		stagger: 0.07,
+		order: "right",
+	},
+];
 
 /** The three card designs, in picker order. */
 const CARD_THEMES: readonly CardThemeSpec[] = [
@@ -99,6 +158,8 @@ export {
 	CARDS_PICK_EVENT,
 	CARDS_SHOWN_EVENT,
 	CAREER,
+	DEFAULT_MOTION,
 	DEFAULT_THEME,
 	FAN_TUNE,
+	MOTIONS,
 };

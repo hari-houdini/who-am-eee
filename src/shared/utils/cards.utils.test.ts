@@ -1,6 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { CARD_THEMES } from "../const/cards.const";
-import { buildCards, parseThemeHash, poseFor } from "./cards.utils";
+import { CARD_THEMES, MOTIONS } from "../const/cards.const";
+import {
+	buildCards,
+	parseMotionHash,
+	parseThemeHash,
+	poseFor,
+	writeHash,
+} from "./cards.utils";
 
 describe("buildCards", () => {
 	test("makes seven cards with unique ids", () => {
@@ -46,6 +52,23 @@ describe("poseFor", () => {
 	test("cards far from the chosen one fade out", () => {
 		expect(poseFor(6, 0, "ribbon").opacity).toBe(0);
 		expect(poseFor(1, 0, "ribbon").opacity).toBe(1);
+		expect(poseFor(4, 0, "ribbon").opacity).toBeCloseTo(0.5);
+	});
+	test("between two cards the pose glides, both sharing the lift", () => {
+		const a = poseFor(3, 3.5, "mosaic");
+		const b = poseFor(4, 3.5, "mosaic");
+		expect(a.y).toBeCloseTo(b.y);
+		expect(a.scale).toBeCloseTo(b.scale);
+		expect(a.scale).toBeGreaterThan(1);
+		expect(a.scale).toBeLessThan(1.08);
+	});
+	test("a card is in front of the ones further from the place", () => {
+		expect(poseFor(3, 3.3, "mosaic").layer).toBeGreaterThan(
+			poseFor(4, 3.3, "mosaic").layer,
+		);
+		expect(poseFor(4, 3.7, "mosaic").layer).toBeGreaterThan(
+			poseFor(3, 3.7, "mosaic").layer,
+		);
 	});
 	test("each design bends the fan its own way", () => {
 		const steps = CARD_THEMES.map((t) => poseFor(4, 3, t.id).rz);
@@ -54,5 +77,30 @@ describe("poseFor", () => {
 	test("ribbon twists neighbours about the vertical, the others do not", () => {
 		expect(poseFor(4, 3, "ribbon").ry).toBeGreaterThan(0);
 		expect(poseFor(4, 3, "mosaic").ry).toBe(0);
+	});
+});
+
+describe("parseMotionHash", () => {
+	test("finds a motion after the design", () => {
+		expect(parseMotionHash("#mosaic/deal")).toBe("deal");
+		expect(parseMotionHash("#BLOOM")).toBe("bloom");
+	});
+	test("returns null for anything else", () => {
+		expect(parseMotionHash("#mosaic")).toBeNull();
+		expect(parseMotionHash("")).toBeNull();
+	});
+	test("every motion can be reached", () => {
+		for (const spec of MOTIONS) {
+			expect(parseMotionHash(spec.id)).toBe(spec.id);
+		}
+	});
+});
+
+describe("writeHash", () => {
+	test("joins design and motion, and reads back", () => {
+		const hash = writeHash("ribbon", "unfold");
+		expect(hash).toBe("ribbon/unfold");
+		expect(parseThemeHash(hash)).toBe("ribbon");
+		expect(parseMotionHash(hash)).toBe("unfold");
 	});
 });

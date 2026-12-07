@@ -55,7 +55,10 @@ Bun runtime, no framework.
   now: Gargantua (a black hole in amber foil under rings of pull), Mosaic (a slit
   door in a diamond lattice) and Ribbon (a wrung glass blade over waves of violet
   foil). Each bends the Fan its own way. More designs will follow, and the cards
-  are not yet placed in the space canvases.
+  are not yet placed in the space canvases. The cards move with the wheel, a
+  trackpad or a swipe, damped so they glide and settle on a card, and play an
+  intro when the carousel comes into view and an outro when it leaves. Five
+  intros are being compared (Rise, Deal, Unfold, Drift, Bloom); none is chosen.
   The seven cards are the owner's work, projects and study, using only the
   evidence on hand.
 
