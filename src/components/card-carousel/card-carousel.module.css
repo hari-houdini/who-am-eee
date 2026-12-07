@@ -94,6 +94,10 @@
 	--origin: 50% 175%;
 }
 
+.carousel--doppler {
+	--origin: 50% 150%;
+}
+
 .carousel .carousel__track {
 	height: calc(var(--card-h) * 1.5);
 	overflow: visible;

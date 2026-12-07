@@ -87,6 +87,14 @@
 		--holo-ribbon-c: #ff9ae0;
 		--holo-ribbon-d: #7af3ff;
 		--holo-ribbon-e: #c9b8ff;
+		--holo-doppler-hi: #160b14;
+		--holo-doppler-lo: #06040a;
+		--holo-doppler-line: #c8c0e0;
+		--holo-doppler-a: #ffffff;
+		--holo-doppler-b: #ff4a4a;
+		--holo-doppler-c: #ffb45a;
+		--holo-doppler-d: #7ac8ff;
+		--holo-doppler-e: #3a6bff;
 		color-scheme: dark;
 	}
 

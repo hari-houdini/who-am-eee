@@ -57,10 +57,12 @@ Bun runtime, no framework.
   card engraved across its whole face, with a picture of one of the settled spaces
   at its centre, that turns to pearlescent foil under the pointer (after the
   holographic card example at vgpu.sh). The owner settled on the Fan layout; the
-  other four layouts (Expand, Coverflow, Stack, Ring) were dropped. Three card designs for
-  now: Gargantua (a black hole in amber foil under rings of pull), Mosaic (a slit
+  other four layouts (Expand, Coverflow, Stack, Ring) were dropped. Four card designs, one
+  for each space: Gargantua (a black hole in amber foil under rings of pull), Mosaic (a slit
   door in a diamond lattice) and Ribbon (a wrung glass blade over waves of violet
-  foil). Each bends the Fan its own way. More designs will follow, and the cards
+  foil), and for Lightspeed, Doppler (light streaks painted behind wavefronts,
+  blue ahead and red behind, chosen from five tried). Each bends the Fan its
+  own way. More designs will follow, and the cards
   are not yet placed in the space canvases. The cards move with the wheel, a
   trackpad or a swipe, damped so they glide and settle on a card, and play an
   intro when the carousel comes into view and an outro when it leaves. The

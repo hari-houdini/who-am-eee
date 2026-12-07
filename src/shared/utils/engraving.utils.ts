@@ -279,11 +279,54 @@ function ribbonD(): Engraving {
 	};
 }
 
+/**
+ * Draws Doppler: wavefronts crowded ahead of a moving source and stretched
+ * behind it, with a row of spectrum lines shifted off their marks.
+ *
+ * @returns The strokes.
+ */
+function dopplerD(): Engraving {
+	const fronts: string[] = [];
+	for (let k = 1; k <= 34; k++) {
+		const r = k * 3.6;
+		fronts.push(ellipseD(50 + 13 - k * 1.5, 62 - 11 + k * 1.3, r, r, 0, 96));
+	}
+	const spectrum: string[] = [];
+	const marks: string[] = [];
+	for (const [i, x] of [18, 23, 26, 34, 47, 53, 56, 71, 82].entries()) {
+		spectrum.push(
+			polyline([
+				[x, 36],
+				[x, i % 3 === 0 ? 50 : 46],
+			]),
+		);
+		marks.push(
+			polyline([
+				[x - 2.4, 52],
+				[x - 2.4, 55],
+			]),
+		);
+	}
+	return {
+		field: fronts.join(""),
+		centre: [
+			diamondD(63, 28, 3),
+			polyline([
+				[14, 36],
+				[86, 36],
+			]),
+			...spectrum,
+		].join(""),
+		etch: marks.join(""),
+	};
+}
+
 /** The strokes of each card design, built once. */
 const ENGRAVINGS: Record<CardThemeId, Engraving> = {
 	gargantua: gargantuaD(),
 	mosaic: mosaicD(),
 	ribbon: ribbonD(),
+	doppler: dopplerD(),
 };
 
 /**

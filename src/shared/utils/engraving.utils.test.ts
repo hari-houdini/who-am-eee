@@ -8,7 +8,7 @@ import {
 	polyline,
 } from "./engraving.utils";
 
-const THEMES = ["gargantua", "mosaic", "ribbon"] as const;
+const THEMES = ["gargantua", "mosaic", "ribbon", "doppler"] as const;
 
 describe("path helpers", () => {
 	test("polyline writes M then L, and Z when closed", () => {
@@ -52,7 +52,7 @@ describe("engravingFor", () => {
 	});
 	test("no design draws the same picture as another", () => {
 		const centres = THEMES.map((t) => engravingFor(t).centre);
-		expect(new Set(centres).size).toBe(3);
+		expect(new Set(centres).size).toBe(THEMES.length);
 	});
 	test("drawings contain no NaN", () => {
 		for (const theme of THEMES) {

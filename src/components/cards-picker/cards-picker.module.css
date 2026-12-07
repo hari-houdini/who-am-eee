@@ -103,6 +103,15 @@
 }
 
 @media (max-width: 40rem) {
+	.picker__designs {
+		column-gap: 0.9rem;
+	}
+
+	.picker__design {
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+	}
+
 	.picker__hint {
 		display: none;
 	}

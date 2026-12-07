@@ -92,8 +92,8 @@ function createItem(
 const VIEW_SHARE = 0.3;
 
 /**
- * `<card-carousel>` a fan of holographic cards in one of three designs, set by
- * the `theme` attribute: `gargantua`, `mosaic` or `ribbon`.
+ * `<card-carousel>` a fan of holographic cards in one design, named by the
+ * `theme` attribute.
  *
  * The cards sit at a place that need not be whole. The wheel, a drag, the keys
  * and the buttons all move a target, and the place chases it through a damped

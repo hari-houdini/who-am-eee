@@ -26,8 +26,8 @@ type CardData = {
 	accent: CardAccent;
 };
 
-/** The three card designs, each drawn from one of the settled spaces. */
-type CardThemeId = "gargantua" | "mosaic" | "ribbon";
+/** The card designs, one drawn from each space. */
+type CardThemeId = "gargantua" | "mosaic" | "ribbon" | "doppler";
 
 /** One card design, as the picker lists it. */
 type CardThemeSpec = {

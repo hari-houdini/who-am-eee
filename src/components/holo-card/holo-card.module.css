@@ -43,6 +43,15 @@
 	outline-offset: 4px;
 }
 
+.holo__art {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-position: center;
+	background-size: cover;
+	transform: scale(1.08);
+}
+
 .holo__grain {
 	position: absolute;
 	inset: 0;
@@ -287,6 +296,56 @@
 	--holo-pearl-d: var(--holo-ribbon-d);
 	--holo-pearl-e: var(--holo-ribbon-e);
 	--holo-line: var(--holo-ribbon-line);
+}
+
+.holo--doppler {
+	--holo-face-hi: var(--holo-doppler-hi);
+	--holo-face-lo: var(--holo-doppler-lo);
+	--holo-pearl-a: var(--holo-doppler-a);
+	--holo-pearl-b: var(--holo-doppler-b);
+	--holo-pearl-c: var(--holo-doppler-c);
+	--holo-pearl-d: var(--holo-doppler-d);
+	--holo-pearl-e: var(--holo-doppler-e);
+	--holo-line: var(--holo-doppler-line);
+}
+
+/*
+ * Over a painting the engraving recedes until the light finds it, and the words
+ * get their own shade.
+ */
+.holo--art .holo__weave {
+	opacity: 0.16;
+}
+
+.holo--art .holo__foil {
+	filter: opacity(0.6);
+}
+
+.holo--art .holo__outline {
+	opacity: 0.5;
+}
+
+.holo--art .holo__etch {
+	opacity: 0.3;
+}
+
+.holo--art .holo__scrim {
+	height: 66%;
+	background: linear-gradient(
+		transparent,
+		rgb(var(--holo-shade) / 0.72) 40%,
+		rgb(var(--holo-shade) / 0.92)
+	);
+}
+
+.holo--art .holo__line,
+.holo--art .holo__facts,
+.holo--art .holo__tags {
+	color: var(--holo-ink);
+}
+
+.holo--art .holo__kicker {
+	text-shadow: 0 1px 6px rgb(var(--holo-shade));
 }
 
 .holo--pink {

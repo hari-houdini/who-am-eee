@@ -27,7 +27,7 @@ const REVEAL: RevealSpec = {
 	order: "centre",
 };
 
-/** The three card designs, in picker order. */
+/** The four card designs, in picker order. */
 const CARD_THEMES: readonly CardThemeSpec[] = [
 	{
 		id: "gargantua",
@@ -49,6 +49,12 @@ const CARD_THEMES: readonly CardThemeSpec[] = [
 		space: "Prism",
 		caption: "A glass blade wrung through the turn, over waves of violet foil.",
 	},
+	{
+		id: "doppler",
+		name: "Doppler",
+		space: "Lightspeed",
+		caption: "Blue where you are going, red where you have been.",
+	},
 ];
 
 /** How the Fan is bent for each design, so the cards hang the way their space moves. */
@@ -56,6 +62,7 @@ const FAN_TUNE: Record<CardThemeId, FanTune> = {
 	gargantua: { step: 6, twist: 0, stair: 0.012 },
 	mosaic: { step: 11, twist: 0, stair: 0.045 },
 	ribbon: { step: 12, twist: 9, stair: 0.03 },
+	doppler: { step: 13, twist: -8, stair: 0.02 },
 };
 
 /**

@@ -1,3 +1,4 @@
+import { CARD_THEMES } from "../../shared/const/cards.const";
 import {
 	EASE_RATE,
 	IDLE_HOVER,
@@ -15,11 +16,12 @@ import {
 	tiltFor,
 	wakefulness,
 } from "../../shared/utils/holo.utils";
+import { artUrlFor } from "./holo-card.art.animation";
 import styles from "./holo-card.module.css" with { type: "text" };
 import template from "./holo-card.template.html" with { type: "text" };
 
 /** The designs a card can wear. */
-const THEMES: readonly CardThemeId[] = ["gargantua", "mosaic", "ribbon"];
+const THEMES: readonly CardThemeId[] = CARD_THEMES.map((spec) => spec.id);
 
 /** The six pieces of state the animation chases. */
 type Motion = {
@@ -39,7 +41,8 @@ type Motion = {
  * Fill the `card-badge`, `card-kicker`, `card-lead`, `card-rest`, `card-line`,
  * `card-facts` and `card-tags` slots. Attributes: `active` keeps a slow light
  * drifting for a card nobody is pointing at; `accent` is `pink`, `cyan`,
- * `acid` or `violet`; `theme` is `gargantua`, `mosaic` or `ribbon`.
+ * `acid` or `violet`; `theme` names one of the card designs. The light-speed
+ * design also carries a painting that slides under the engraving.
  *
  * @customElement holo-card
  */
@@ -77,6 +80,9 @@ class HoloCard extends HTMLElement {
 	/** The element that tilts. */
 	#tilt: HTMLElement | null = null;
 
+	/** The painting behind the light-speed card. */
+	#art: HTMLElement | null = null;
+
 	/** The masked foil layer. */
 	#foil: HTMLElement | null = null;
 
@@ -99,6 +105,7 @@ class HoloCard extends HTMLElement {
 		const root = parsed.body.firstElementChild;
 		if (root) shadow.appendChild(document.importNode(root, true));
 		this.#tilt = shadow.querySelector(".holo__tilt");
+		this.#art = shadow.querySelector(".holo__art");
 		this.#foil = shadow.querySelector(".holo__foil");
 		this.#sheen = shadow.querySelector(".holo__sheen");
 		this.#glare = shadow.querySelector(".holo__glare");
@@ -194,6 +201,11 @@ class HoloCard extends HTMLElement {
 		const shadow = this.shadowRoot;
 		if (!shadow || this.#drawn === theme) return;
 		this.#drawn = theme;
+		const art = artUrlFor(theme);
+		if (this.#art) {
+			this.#art.style.backgroundImage = art ? `url("${art}")` : "";
+		}
+		shadow.querySelector(".holo")?.classList.toggle("holo--art", art !== null);
 		const { field, centre, etch } = engravingFor(theme);
 		shadow.querySelector(".holo__weave")?.setAttribute("d", field);
 		shadow.querySelector(".holo__outline")?.setAttribute("d", centre);
@@ -286,6 +298,12 @@ class HoloCard extends HTMLElement {
 		if (this.#tilt) {
 			this.#tilt.style.willChange = "transform";
 			this.#tilt.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+		}
+		if (this.#art) {
+			// Against the tilt, so the painting reads as lying deep in the card.
+			const dx = reduced ? 0 : -x * hover * 3.2;
+			const dy = reduced ? 0 : -y * hover * 2.4;
+			this.#art.style.transform = `translate3d(${dx.toFixed(2)}%, ${dy.toFixed(2)}%, 0) scale(1.08)`;
 		}
 		if (this.#foil) this.#foil.style.opacity = (hover * 0.92).toFixed(3);
 		if (this.#sheen) {
