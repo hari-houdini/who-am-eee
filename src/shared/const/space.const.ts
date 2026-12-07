@@ -25,12 +25,12 @@ const GATE_SCENE = {
 		stars: 1,
 		band: 0.5,
 	},
-	fog: 0.008,
+	fog: 0.0065,
 	camera: {
-		eye: [0, 1.7, 14],
-		look: [0, 5, -40],
-		fov: 56,
-		drift: [1.1, 0.4, 2.4],
+		eye: [0, 5.4, 12],
+		look: [0, 3.8, -36],
+		fov: 54,
+		drift: [1.3, 0.4, 2],
 	},
 	water: {
 		deep: "#02061c",
@@ -38,7 +38,7 @@ const GATE_SCENE = {
 		ripple: 0.8,
 		source: [0, -34, 5],
 	},
-	grade: { bloom: 0.45, radius: 0.5, threshold: 0.95, exposure: 1.05 },
+	grade: { bloom: 0.5, radius: 0.6, threshold: 0.95, exposure: 1.05 },
 	dust: "#7fc8ff",
 } as const satisfies Omit<
 	SpaceSpec,
@@ -125,12 +125,13 @@ const INFALL_SCENE = {
  */
 const SPACES = [
 	{
-		id: "mosaic",
+		id: "blades",
 		family: "gate",
-		name: "Mosaic",
-		caption: "Diamond mosaic blocks and a door thin as a blade of light.",
-		alt: "A canyon of blocks with a diamond mosaic pattern leads to a tall, narrow polished slit of white and cyan light over black water.",
+		name: "Blades",
+		caption: "Mind the edges. All several hundred of them.",
+		alt: "A forest of upright chrome slivers and bars of cold light streams past toward a thin glowing door that stays ahead.",
 		...GATE_SCENE,
+		travel: true,
 	},
 	{
 		id: "infall",

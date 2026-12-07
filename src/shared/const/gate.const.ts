@@ -1,10 +1,10 @@
-import type { GateId, GateLook } from "../types/space.types";
+import type { GateLook } from "../types/space.types";
 
-/** Inner half-width of the corridor between the block walls. */
-const CORRIDOR = 7;
+/** Depth of the doorway: beyond the far end of the run. */
+const DOOR_Z = -240;
 
-/** Depth of the doorway. */
-const DOOR_Z = -46;
+/** Growth of the door there, so that so far off it still stands tall. */
+const DOOR_SCALE = 4.2;
 
 /** Width of the opening before the slit narrows it. */
 const DOOR_WIDTH = 4.6;
@@ -15,17 +15,13 @@ const DOOR_HEIGHT = 10;
 /** Thickness of the polished frame around the opening. */
 const FRAME = 0.8;
 
-/** How the Gate looks. Colours are CSS hex. */
-const GATE_LOOKS: Record<GateId, GateLook> = {
-	mosaic: {
-		steelDark: "#03081a",
-		steelLight: "#7ab8d8",
-		frame: "#aadcf0",
-		portalLow: "#0a5a8a",
-		portalHigh: "#ffffff",
-		rimLeft: "#38c8ff",
-		rimRight: "#ffffff",
-	},
+/** The light of the Gate. Colours are CSS hex. */
+const GATE_LOOK: GateLook = {
+	frame: "#aadcf0",
+	portalLow: "#0a5a8a",
+	portalHigh: "#ffffff",
+	rimLeft: "#38c8ff",
+	rimRight: "#ffffff",
 };
 
-export { CORRIDOR, DOOR_HEIGHT, DOOR_WIDTH, DOOR_Z, FRAME, GATE_LOOKS };
+export { DOOR_HEIGHT, DOOR_SCALE, DOOR_WIDTH, DOOR_Z, FRAME, GATE_LOOK };

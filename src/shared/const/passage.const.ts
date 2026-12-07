@@ -8,7 +8,7 @@ const PASSAGE_RETURN_EVENT = "passage:return";
 
 /** What lies behind each face, in face order: front, right, back, left. */
 const PASSAGE_SPACES = [
-	{ id: "mosaic", name: "Gate" },
+	{ id: "blades", name: "Gate" },
 	{ id: "infall", name: "Eclipse" },
 	{ id: "shards", name: "Prism" },
 	{ id: "nebula", name: "Lightspeed" },

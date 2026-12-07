@@ -7,15 +7,11 @@ type SpeedId = "nebula";
 /** The one Eclipse: a flight through burning rock toward the black hole. */
 type EclipseId = "infall";
 
-/** The one Gate: a canyon of diamond-mosaic blocks and a slit door. */
-type GateId = "mosaic";
+/** The one Gate: a flight through upright blades toward a slit door. */
+type GateId = "blades";
 
-/** How the Gate is built: the steel of its blocks and the colours of its door. */
+/** The colours of the Gate: its door and the mirrors that fly past. */
 type GateLook = {
-	/** Steel colour in the etched, dark bands. */
-	steelDark: string;
-	/** Steel colour in the bright, polished bands. */
-	steelLight: string;
 	/** Colour of the polished door frame. */
 	frame: string;
 	/** Glow at the foot of the doorway. */

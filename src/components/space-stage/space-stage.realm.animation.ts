@@ -12,6 +12,7 @@ import {
 	type WebGLRenderer,
 } from "three";
 import { HOLE_POSITION } from "../../shared/const/eclipse.const";
+import { DOOR_Z } from "../../shared/const/gate.const";
 import { PASSAGE_SCALE, PASSAGE_SPAN } from "../../shared/const/passage.const";
 import { PRISM_Z } from "../../shared/const/prism.const";
 import { DROP_SLOTS } from "../../shared/const/space.const";
@@ -157,7 +158,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		drive,
 	};
 	const builders: Record<SpaceId, (c: BuildContext) => World> = {
-		mosaic: (c) => buildGate(c, "mosaic"),
+		blades: buildGate,
 		shards: buildPrism,
 		infall: buildEclipse,
 		nebula: buildSpeed,
@@ -374,6 +375,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
 			} else if (travels) {
 				if (spec.family === "eclipse") ahead.set(...HOLE_POSITION);
+				else if (spec.family === "gate") ahead.set(0, AXIS_Y, DOOR_Z);
 				else ahead.set(0, AXIS_Y, PRISM_Z);
 				ahead.project(camera);
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);

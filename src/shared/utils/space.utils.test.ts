@@ -14,7 +14,7 @@ import {
 
 describe("parseSpaceHash", () => {
 	test("reads a known id with or without the hash", () => {
-		expect(parseSpaceHash("#mosaic")).toBe("mosaic");
+		expect(parseSpaceHash("#blades")).toBe("blades");
 		expect(parseSpaceHash("SHARDS")).toBe("shards");
 	});
 	test("returns null for anything else", () => {
@@ -38,7 +38,7 @@ describe("families", () => {
 		expect(familyOf("shards")).toBe("prism");
 	});
 	test("letters jump to a space", () => {
-		expect(familyForKey("g")).toBe("mosaic");
+		expect(familyForKey("g")).toBe("blades");
 		expect(familyForKey("E")).toBe("infall");
 		expect(familyForKey("p")).toBe("shards");
 		expect(familyForKey("x")).toBeNull();

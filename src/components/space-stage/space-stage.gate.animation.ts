@@ -1,129 +1,73 @@
 import {
-	BoxGeometry,
 	Color,
-	DynamicDrawUsage,
+	DirectionalLight,
 	Group,
-	InstancedMesh,
-	Object3D,
+	type Mesh,
+	type MeshBasicMaterial,
 	PointLight,
 } from "three";
-import {
-	CORRIDOR,
-	DOOR_HEIGHT,
-	DOOR_WIDTH,
-	DOOR_Z,
-	GATE_LOOKS,
-} from "../../shared/const/gate.const";
-import type { GateId } from "../../shared/types/space.types";
-import { createDamascusMaterial } from "./space-stage.damascus.animation";
-import { createDoor } from "./space-stage.gate.door.animation";
+import { DOOR_SCALE, DOOR_Z, GATE_LOOK } from "../../shared/const/gate.const";
+import { buildBlades, createSoftboxes } from "./space-stage.blades.animation";
+import { createDoor, doorOutline } from "./space-stage.gate.door.animation";
 import { glowPlane, hdr } from "./space-stage.parts.animation";
+import { AXIS_Y } from "./space-stage.streamer.animation";
 import type { BuildContext, World } from "./space-stage.types";
 
 /**
- * Builds Gate: a neon doorway at the end of a canyon of stacked blocks.
+ * Builds Gate: an endless flight through a forest of upright blades toward a
+ * slit door of light, which stays dead ahead and is never reached.
  *
- * @param context - Seeded random source.
- * @param id - Which gate to build.
+ * @param context - Drive and seeded random source.
  * @returns The world.
  */
-function buildGate({ rand }: BuildContext, id: GateId): World {
-	const look = GATE_LOOKS[id];
+function buildGate(context: BuildContext): World {
+	const { drive } = context;
 	const group = new Group();
+	const flight = buildBlades(context, GATE_LOOK);
+	const studio = createSoftboxes();
 
-	const cells: {
-		x: number;
-		y: number;
-		z: number;
-		w: number;
-		h: number;
-		d: number;
-	}[] = [];
-	for (const side of [-1, 1]) {
-		for (let c = 0; c < 240; c++) {
-			const z = 12 - rand() ** 0.85 * (12 - DOOR_Z + 6);
-			const x = side * (CORRIDOR + rand() ** 1.6 * 22);
-			const w = 1.3 + rand() * 3.2;
-			const d = 1.3 + rand() * 3.4;
-			const ceiling =
-				6 + (Math.abs(x) - CORRIDOR) * 0.6 + rand() * 14 + (z < -10 ? 4 : 0);
-			let y = -2;
-			while (y < ceiling) {
-				const h = 0.8 + rand() * 4.2;
-				cells.push({
-					x: x + (rand() - 0.5) * 0.5,
-					y: y + h / 2,
-					z,
-					w: w * (0.8 + rand() * 0.4),
-					h,
-					d: d * (0.8 + rand() * 0.4),
-				});
-				y += h * (0.7 + rand() * 0.3);
-			}
+	const door = createDoor(GATE_LOOK);
+	// So far off, the fog would swallow it.
+	door.traverse((node) => {
+		const material = (node as Mesh).material;
+		if (material && !Array.isArray(material)) {
+			(material as MeshBasicMaterial).fog = false;
 		}
-		for (let c = 0; c < 30; c++) {
-			const x = side * (3.2 + c * 0.95);
-			const h = 9 + rand() * 7;
-			cells.push({
-				x,
-				y: h / 2 - 2,
-				z: DOOR_Z - 1 - rand() * 2.5,
-				w: 1.4 + rand() * 1.4,
-				h,
-				d: 2 + rand() * 3,
-			});
-		}
-	}
-
-	const walls = new InstancedMesh(
-		new BoxGeometry(1, 1, 1),
-		createDamascusMaterial(look),
-		cells.length,
-	);
-	walls.instanceMatrix.setUsage(DynamicDrawUsage);
-	const dummy = new Object3D();
-	const tint = new Color();
-	cells.forEach((cell, i) => {
-		dummy.position.set(cell.x, cell.y, cell.z);
-		dummy.scale.set(cell.w, cell.h, cell.d);
-		dummy.rotation.set(0, (rand() - 0.5) * 0.12, 0);
-		dummy.updateMatrix();
-		walls.setMatrixAt(i, dummy.matrix);
-		const base = rand();
-		tint.setHSL(0.6 + base * 0.06, 0.12, 0.8 + rand() * 0.2);
-		walls.setColorAt(i, tint);
 	});
-	walls.instanceMatrix.needsUpdate = true;
-	group.add(walls);
+	const halo = glowPlane(
+		hdr(GATE_LOOK.portalLow, 1.2),
+		34 * DOOR_SCALE,
+		0.16,
+		0,
+	);
+	halo.position.set(0, AXIS_Y, DOOR_Z - 3);
+	const stand = (scale: number): void => {
+		const height = (doorOutline().inner[1]?.y ?? 0) * scale;
+		door.scale.setScalar(scale);
+		door.position.set(0, AXIS_Y - height / 2, DOOR_Z);
+	};
+	stand(DOOR_SCALE);
+	group.add(flight.group, door, halo, studio);
 
-	const doorH = DOOR_HEIGHT;
-	const doorW = DOOR_WIDTH;
-	const door = createDoor(look);
-	door.position.set(0, -0.5, DOOR_Z);
-	group.add(door);
-
-	const halo = glowPlane(hdr(look.portalLow, 1.2), 34, 0.1, 0);
-	halo.position.set(0, doorH / 2, DOOR_Z - 0.5);
-	group.add(halo);
-	const lowGlow = glowPlane(hdr(look.rimLeft, 1), 14, 0.18, 0);
-	lowGlow.position.set(-doorW / 2, 1, DOOR_Z + 0.4);
-	group.add(lowGlow);
-
-	const cyan = new PointLight(new Color(look.rimRight), 420, 0, 2);
-	cyan.position.set(0, doorH * 0.6, DOOR_Z + 5);
-	const magenta = new PointLight(new Color(look.rimLeft), 380, 0, 2);
-	magenta.position.set(-doorW / 2 - 1, 1.5, DOOR_Z + 4);
-	const fill = new PointLight(new Color("#4a6bff"), 260, 0, 2);
-	fill.position.set(0, 6, 6);
-	group.add(cyan, magenta, fill);
+	// Lit from far ahead, with the door's light brought within reach.
+	const ahead = new PointLight(new Color(GATE_LOOK.rimLeft), 600, 0, 2);
+	ahead.position.set(0, AXIS_Y, -60);
+	const key = new DirectionalLight("#bfe4ff", 0.7);
+	key.position.set(-6, 7, 12);
+	const edge = new DirectionalLight("#7a4bff", 0.8);
+	edge.position.set(10, -3, 2);
+	group.add(ahead, key, edge);
 
 	return {
 		group,
-		update(time) {
-			const flick =
-				1 + Math.sin(time * 1.3) * 0.05 + Math.sin(time * 7.1) * 0.015;
-			cyan.intensity = 420 * flick;
-			magenta.intensity = 380 * (2 - flick);
+		onBake(baking) {
+			flight.group.visible = !baking;
+			studio.visible = baking;
+		},
+		update(time, dt) {
+			flight.update(time, dt);
+			// A jump swells the door a little, and still never arrives.
+			stand(DOOR_SCALE * (1 + drive.boost * 0.2));
 		},
 	};
 }

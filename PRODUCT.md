@@ -48,8 +48,9 @@ Bun runtime, no framework.
   Abstract space (`/space`) is the second destination being designed. The deep
   ocean (`/ocean`) was discarded. Of the first five spaces the owner kept Gate,
   Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one
-  variation and all others were removed: Gate is Mosaic (a canyon of
-  damascus-pattern diamond-mosaic blocks and a polished slit door), Eclipse is
+  variation and all others were removed: Gate is Blades (an endless flight
+  through a forest of upright chrome slivers and bars of cold light toward a
+  polished slit door that stays dead ahead, with no water), Eclipse is
   Infall: an endless flight through black rock split by molten seams, toward a
   ray-traced black hole (after the optimized black hole at vgpu.sh) that stays
   dead ahead, with no water. Prism is Shards: an endless flight through a storm of cut crystal toward a
@@ -61,8 +62,8 @@ Bun runtime, no framework.
   flaring inside it and abstract chrome and light flying past. It has no water.
   The viewpoint flies the road: it banks into bends, the stars swing and the
   picture smears toward the edges. Pressing and holding jumps to full speed and
-  the cursor bends the run. The owner likes the cursor stirring the water in
-  the other three spaces.
+  the cursor bends the run. The spaces have no water: each of the four is an
+  endless flight.
   Cards (`/cards`) is a design page, in the same spirit as `/space`: a holographic
   card engraved across its whole face, with a picture of one of the settled spaces
   at its centre, that turns to pearlescent foil under the pointer (after the
