@@ -1,10 +1,5 @@
 import { SPACE_FAMILIES, SPACE_IDS, SPACES } from "../const/space.const";
-import type {
-	DropPool,
-	SpaceFamily,
-	SpaceId,
-	SpaceSpec,
-} from "../types/space.types";
+import type { SpaceFamily, SpaceId, SpaceSpec } from "../types/space.types";
 
 /**
  * Turns a URL hash into a space id.
@@ -64,61 +59,6 @@ function familyForKey(key: string): SpaceId | null {
 }
 
 /**
- * Makes an empty ripple pool. Unused slots start long dead so they draw nothing.
- *
- * @param size - Number of slots, matching the shader's uniform array.
- * @returns A pool ready for {@link addDrop}.
- */
-function createDropPool(size: number): DropPool {
-	const data = new Float32Array(size * 4);
-	for (let i = 0; i < size; i++) data[i * 4 + 2] = -1000;
-	return { data, cursor: 0, size };
-}
-
-/**
- * Starts a ripple, overwriting the oldest when the pool is full.
- *
- * @param pool - Pool to write into.
- * @param x - World x of the centre.
- * @param z - World z of the centre.
- * @param time - Current scene time in seconds.
- * @param strength - Amplitude, about 0.3 to 1.5.
- */
-function addDrop(
-	pool: DropPool,
-	x: number,
-	z: number,
-	time: number,
-	strength: number,
-): void {
-	const at = pool.cursor * 4;
-	pool.data[at] = x;
-	pool.data[at + 1] = z;
-	pool.data[at + 2] = time;
-	pool.data[at + 3] = strength;
-	pool.cursor = (pool.cursor + 1) % pool.size;
-}
-
-/**
- * Finds where a ray meets a horizontal plane.
- *
- * @param origin - Ray origin as `[x, y, z]`.
- * @param dir - Ray direction as `[x, y, z]`; need not be unit length.
- * @param height - Plane height.
- * @returns The `[x, z]` hit, or `null` when the ray points away or runs parallel.
- */
-function rayHitsPlane(
-	origin: readonly [number, number, number],
-	dir: readonly [number, number, number],
-	height: number,
-): [number, number] | null {
-	if (Math.abs(dir[1]) < 1e-6) return null;
-	const t = (height - origin[1]) / dir[1];
-	if (t <= 0) return null;
-	return [origin[0] + dir[0] * t, origin[2] + dir[2] * t];
-}
-
-/**
  * Picks a render scale that keeps the frame rate up on weak GPUs.
  *
  * @param scale - Current pixel ratio.
@@ -158,13 +98,10 @@ function damp(
 
 export {
 	adaptScale,
-	addDrop,
-	createDropPool,
 	damp,
 	familyForKey,
 	familyOf,
 	getSpace,
 	parseSpaceHash,
-	rayHitsPlane,
 	variantsOf,
 };

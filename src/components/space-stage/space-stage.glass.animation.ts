@@ -18,7 +18,7 @@ type Sculpture = {
 	height: number;
 	/** The glass, which tumbles through every axis. */
 	tumbler: Mesh;
-	/** Lifts the whole sculpture clear of the water. */
+	/** Lifts the whole sculpture up to the line of flight. */
 	hover: number;
 };
 

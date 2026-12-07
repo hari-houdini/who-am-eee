@@ -14,7 +14,6 @@ import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
 	familyForKey,
 	familyOf,
-	getSpace,
 	parseSpaceHash,
 	variantsOf,
 } from "../../shared/utils/space.utils";
@@ -178,22 +177,16 @@ class SpacePicker extends HTMLElement {
 			}
 		}
 		this.#shown = id;
-		const travels = family === "speed" || getSpace(id).travel === true;
 		const spaces = shadow?.querySelectorAll<HTMLButtonElement>("[data-family]");
 		for (const button of Array.from(spaces ?? [])) {
 			const on = button.getAttribute("data-family") === family;
 			button.classList.toggle("picker__space--on", on);
 			button.setAttribute("aria-pressed", String(on));
 		}
-		const action = shadow?.querySelector<HTMLElement>(".picker__action");
-		if (action) action.hidden = !travels;
 		const hint = shadow?.querySelector(".picker__hint");
 		if (hint) {
-			const air = getSpace(id).travel === true;
-			const answer = family === "speed" ? "bend the run" : "stir the water";
-			hint.textContent = `G, E, P, L pick a space. Move the cursor to ${
-				air ? "look about" : answer
-			}.${variants.length > 1 ? " Numbers pick a variation." : ""}`;
+			const answer = family === "speed" ? "bend the run" : "look about";
+			hint.textContent = `G, E, P, L pick a space. Move the cursor to ${answer}.${variants.length > 1 ? " Numbers pick a variation." : ""}`;
 		}
 		const caption = shadow?.querySelector(".picker__caption");
 		const space = SPACES.find((s) => s.id === id);

@@ -13,9 +13,9 @@ import { createStage, type Stage } from "./space-stage.scene.animation";
 import template from "./space-stage.template.html" with { type: "text" };
 
 /**
- * `<space-stage>` the abstract-space scene: worlds of light, glass and stars
- * standing in rippling water, swapped by window events. Holding the pointer, or
- * the space bar, jumps the light-speed worlds to full speed.
+ * `<space-stage>` the abstract-space scene: endless flights through light, rock
+ * and glass, swapped by window events. Holding the pointer, or the space bar,
+ * jumps to full speed.
  *
  * @customElement space-stage
  */

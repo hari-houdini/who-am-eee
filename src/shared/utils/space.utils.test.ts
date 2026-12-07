@@ -1,14 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
 	adaptScale,
-	addDrop,
-	createDropPool,
 	damp,
 	familyForKey,
 	familyOf,
 	getSpace,
 	parseSpaceHash,
-	rayHitsPlane,
 	variantsOf,
 } from "./space.utils";
 
@@ -49,32 +46,6 @@ describe("light speed", () => {
 	test("is reached by its letter", () => {
 		expect(familyForKey("l")).toBe("nebula");
 		expect(familyOf("nebula")).toBe("speed");
-	});
-});
-
-describe("drop pool", () => {
-	test("starts dead", () => {
-		const pool = createDropPool(3);
-		expect(pool.data.length).toBe(12);
-		expect(pool.data[2]).toBe(-1000);
-	});
-	test("writes in order and wraps", () => {
-		const pool = createDropPool(2);
-		addDrop(pool, 1, 2, 3, 4);
-		addDrop(pool, 5, 6, 7, 8);
-		addDrop(pool, 9, 10, 11, 12);
-		expect(Array.from(pool.data)).toEqual([9, 10, 11, 12, 5, 6, 7, 8]);
-		expect(pool.cursor).toBe(1);
-	});
-});
-
-describe("rayHitsPlane", () => {
-	test("finds the hit", () => {
-		expect(rayHitsPlane([0, 2, 0], [0, -1, -1], 0)).toEqual([0, -2]);
-	});
-	test("rejects parallel and backward rays", () => {
-		expect(rayHitsPlane([0, 2, 0], [1, 0, 0], 0)).toBeNull();
-		expect(rayHitsPlane([0, 2, 0], [0, 1, 0], 0)).toBeNull();
 	});
 });
 

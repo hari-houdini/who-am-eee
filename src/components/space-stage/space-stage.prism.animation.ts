@@ -19,7 +19,7 @@ import { buildShards } from "./space-stage.voyage.animation";
  * Builds the softboxes the glass reflects: emissive panels around the origin.
  * They live in a scene of their own, baked into an environment map that only
  * the glass uses, so every facet picks up a crisp slice of them while the
- * slabs and the water keep the light they had.
+ * rest of the space keeps the light it had.
  *
  * @param rim - Hex colour of the rim panels.
  * @returns A group of panels all facing the origin.

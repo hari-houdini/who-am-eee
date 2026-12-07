@@ -42,7 +42,7 @@ type Vec3Tuple = readonly [number, number, number];
 type SkySpec = {
 	/** Colour straight overhead. */
 	zenith: string;
-	/** Colour at the horizon; also the fog colour, so water melts into it. */
+	/** Colour of the haze, which far things fade into. */
 	horizon: string;
 	/** Nebula colours, near to far. */
 	nebula: readonly [string, string, string];
@@ -64,18 +64,6 @@ type CameraSpec = {
 	fov: number;
 	/** Peak drift away from the resting eye on each axis. */
 	drift: Vec3Tuple;
-};
-
-/** Settings of the water floor. */
-type WaterSpec = {
-	/** Colour seen where nothing is reflected. */
-	deep: string;
-	/** Base mirror strength, 0 to 1. */
-	reflect: number;
-	/** Ripple height scale. */
-	ripple: number;
-	/** Where ambient drops fall, as `[x, z, spread]`. */
-	source: Vec3Tuple;
 };
 
 /** Bloom and finishing settings. */
@@ -108,14 +96,8 @@ type SpaceSpec = {
 	fog: number;
 	/** Camera settings. */
 	camera: CameraSpec;
-	/** Water settings. */
-	water: WaterSpec;
 	/** Bloom and exposure. */
 	grade: GradeSpec;
-	/** Mote colour. */
-	dust: string;
-	/** Set when the visitor flies through open air toward something ahead. */
-	travel?: boolean;
 };
 
 /** How the twisted prism is drawn out, in world units before {@link PrismLook.scale}. */
@@ -197,33 +179,9 @@ type BlackHoleLook = {
 	light: number;
 };
 
-/** One expanding ripple on the water. */
-type Drop = {
-	/** World x of the centre. */
-	x: number;
-	/** World z of the centre. */
-	z: number;
-	/** Scene time it was born. */
-	born: number;
-	/** Amplitude. */
-	strength: number;
-};
-
-/** Fixed ring of ripples, oldest overwritten first. */
-type DropPool = {
-	/** Slots, packed `x, z, born, strength` for the shader. */
-	data: Float32Array;
-	/** Next slot to write. */
-	cursor: number;
-	/** Number of slots. */
-	size: number;
-};
-
 export type {
 	BlackHoleLook,
 	CameraSpec,
-	Drop,
-	DropPool,
 	EclipseId,
 	GateId,
 	GateLook,
@@ -237,5 +195,4 @@ export type {
 	SpaceSpec,
 	SpeedId,
 	Vec3Tuple,
-	WaterSpec,
 };

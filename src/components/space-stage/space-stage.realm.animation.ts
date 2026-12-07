@@ -4,7 +4,6 @@ import {
 	PerspectiveCamera,
 	Plane,
 	PMREMGenerator,
-	Raycaster,
 	Scene,
 	Vector2,
 	Vector3,
@@ -15,7 +14,6 @@ import { HOLE_POSITION } from "../../shared/const/eclipse.const";
 import { DOOR_Z } from "../../shared/const/gate.const";
 import { PASSAGE_SCALE, PASSAGE_SPAN } from "../../shared/const/passage.const";
 import { PRISM_Z } from "../../shared/const/prism.const";
-import { DROP_SLOTS } from "../../shared/const/space.const";
 import {
 	BANK,
 	JUMP_FALL,
@@ -23,19 +21,9 @@ import {
 	JUMP_RISE,
 } from "../../shared/const/speed.const";
 import type { WorldView } from "../../shared/types/passage.types";
-import type {
-	DropPool,
-	SpaceId,
-	SpaceSpec,
-} from "../../shared/types/space.types";
+import type { SpaceId, SpaceSpec } from "../../shared/types/space.types";
 import { createRandom } from "../../shared/utils/math.utils";
-import {
-	addDrop,
-	createDropPool,
-	damp,
-	getSpace,
-	rayHitsPlane,
-} from "../../shared/utils/space.utils";
+import { damp, getSpace } from "../../shared/utils/space.utils";
 import {
 	trackHeading,
 	trackOffset,
@@ -43,17 +31,12 @@ import {
 } from "../../shared/utils/speed.utils";
 import { buildEclipse } from "./space-stage.eclipse.animation";
 import { buildGate } from "./space-stage.gate.animation";
-import {
-	createDust,
-	disposeTree,
-	stepDust,
-} from "./space-stage.parts.animation";
+import { disposeTree } from "./space-stage.parts.animation";
 import { buildPrism } from "./space-stage.prism.animation";
 import { createSky } from "./space-stage.sky.animation";
 import { buildSpeed } from "./space-stage.speed.animation";
 import { AXIS_Y } from "./space-stage.streamer.animation";
 import type { BuildContext, Drive, World } from "./space-stage.types";
-import { createWater } from "./space-stage.water.animation";
 
 /** What the visitor is doing to a space during one frame. */
 type RealmInput = {
@@ -61,7 +44,7 @@ type RealmInput = {
 	pointer: Vector2;
 	/** Whether the cursor is over the space. */
 	active: boolean;
-	/** Whether the visitor is holding, which the light-speed space answers. */
+	/** Whether the visitor is holding, which jumps the run to full speed. */
 	held: boolean;
 	/** Whether motion is stopped. */
 	frozen: boolean;
@@ -92,7 +75,7 @@ type Realm = {
 	 */
 	update: (dt: number, input: RealmInput) => number;
 	/**
-	 * Sizes the space's reflection and lens.
+	 * Sizes the space's lens.
 	 *
 	 * @param width - Drawing width in pixels.
 	 * @param height - Drawing height in pixels.
@@ -102,11 +85,11 @@ type Realm = {
 	dispose: () => void;
 };
 
-/** Share of the visitor's own turn taken by the view into an open-air space. */
+/** Share of the visitor's own turn taken by the view into a straight flight. */
 const OPEN_TURN = 0.15;
 
 /**
- * Builds one space: its objects, sky, water, light probe and the motion of its
+ * Builds one space: its objects, sky, light probe and the motion of its
  * viewpoint. It draws nothing itself, so the full-page stage and the portals of
  * the cube show exactly the same place.
  *
@@ -118,16 +101,11 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	const spec = getSpace(id);
 	// The run bends and banks; other flights go straight at their mark.
 	const flying = spec.family === "speed";
-	const travels = flying || spec.travel === true;
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(spec.camera.fov, 1, 0.1, 2400);
 	const sky = createSky();
-	const water = createWater();
-	scene.add(sky.mesh, water.mesh);
+	scene.add(sky.mesh);
 
-	const pool: DropPool = createDropPool(DROP_SLOTS);
-	for (let i = 0; i < DROP_SLOTS; i++) pool.data[i * 4 + 2] = -1000;
-	const raycaster = new Raycaster();
 	const eye = new Vector3();
 	const look = new Vector3();
 	const ahead = new Vector3();
@@ -146,10 +124,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		pixel: 0.001,
 	};
 	let time = 0;
-	let nextAmbient = 0.4;
 	let height = 2;
-	let lastDrop = new Vector2(Infinity, Infinity);
-	let lastDropTime = -1;
 
 	const context: BuildContext = {
 		rand: createRandom(id.length * 9973 + 17),
@@ -165,12 +140,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	};
 	const world = builders[id](context);
 	scene.add(world.group);
-	const dust = createDust(spec.dust, createRandom(4242));
 	scene.fog = new FogExp2(new Color(spec.sky.horizon), spec.fog);
-	sky.apply(spec.sky, travels);
-	water.apply(spec.water, spec.sky.horizon, spec.fog);
+	sky.apply(spec.sky);
 
-	water.mesh.visible = false;
 	world.onBake?.(true);
 	const pmrem = new PMREMGenerator(renderer);
 	const envTarget = pmrem.fromScene(scene, 0, 0.1, 1400, {
@@ -182,11 +154,6 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	pmrem.dispose();
 	scene.environment = envTarget.texture;
 	world.onBake?.(false);
-	// Open space has no floor.
-	water.mesh.visible = !travels;
-	// Hanging motes would give the lie to the speed.
-	dust.points.visible = !travels;
-	scene.add(dust.points);
 
 	/** Keeps the field of view and the streaks' pixel size in step with the jump. */
 	const applyLens = (): void => {
@@ -214,10 +181,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 			.addScaledVector(side, view.right * PASSAGE_SCALE)
 			.addScaledVector(up, view.up * PASSAGE_SCALE)
 			.addScaledVector(heading3, -view.back * PASSAGE_SCALE);
-		if (!flying) camera.position.y = Math.max(camera.position.y, 0.6);
-		// In open air the head turns less than the visitor's, so that what is
-		// flown toward stays in the opening however the cube is held.
-		const turned = spec.travel ? OPEN_TURN : 1;
+		// On a straight flight the head turns less than the visitor's, so that
+		// what is flown toward stays in the opening however the cube is held.
+		const turned = flying ? 1 : OPEN_TURN;
 		camera.rotation.set(
 			rise + view.pitch * turned,
 			Math.atan2(-heading3.x, -heading3.z) + view.yaw * turned,
@@ -295,36 +261,6 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		);
 	};
 
-	/** Rain from nowhere, and the cursor's own wake. */
-	const ripple = (input: RealmInput): void => {
-		if (time > nextAmbient) {
-			const [sx, sz, spread] = spec.water.source;
-			addDrop(
-				pool,
-				sx + (Math.random() - 0.5) * spread * 4,
-				sz + (Math.random() - 0.5) * spread * 2,
-				time,
-				0.5 + Math.random() * 0.6,
-			);
-			nextAmbient = time + 1.2 + Math.random() * 1.6;
-		}
-		if (!input.active) {
-			lastDrop = new Vector2(Infinity, Infinity);
-			return;
-		}
-		const moved = lastDrop.distanceTo(input.pointer);
-		if (moved <= 0.07 || time - lastDropTime <= 0.1) return;
-		raycaster.setFromCamera(input.pointer, camera);
-		const o = raycaster.ray.origin;
-		const d = raycaster.ray.direction;
-		const hit = rayHitsPlane([o.x, o.y, o.z], [d.x, d.y, d.z], 0);
-		if (hit) {
-			addDrop(pool, hit[0], hit[1], time, 0.55 + Math.min(moved * 2, 0.7));
-		}
-		lastDrop = input.pointer.clone();
-		lastDropTime = time;
-	};
-
 	return {
 		spec,
 		scene,
@@ -333,7 +269,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		vanish,
 		rush: () => {
 			if (flying) return 0.42 + drive.boost * 0.58;
-			return travels ? 0.14 + drive.boost * 0.6 : 0;
+			return 0.14 + drive.boost * 0.6;
 		},
 		update(dt, input) {
 			const moving = input.frozen ? 0 : dt;
@@ -342,14 +278,12 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 				damp(smooth.x, input.active ? input.pointer.x : 0, 2.2, dt),
 				damp(smooth.y, input.active ? input.pointer.y : 0, 2.2, dt),
 			);
-			if (!input.frozen && !travels) ripple(input);
 			if (!input.frozen) {
-				const rushing = input.held && travels;
 				const before = drive.boost;
 				drive.boost = damp(
 					drive.boost,
-					rushing ? 1 : 0,
-					rushing ? JUMP_RISE : JUMP_FALL,
+					input.held ? 1 : 0,
+					input.held ? JUMP_RISE : JUMP_FALL,
 					dt,
 				);
 				drive.travel += travelStep(drive.boost, dt);
@@ -358,22 +292,13 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 			drive.steer.copy(smooth);
 			placeCamera(input.view);
 			if (input.view) matchLens(input.view);
-			let ray: [number, number, number, number, number, number] | null = null;
-			if (input.active) {
-				raycaster.setFromCamera(input.pointer, camera);
-				const o = raycaster.ray.origin;
-				const d = raycaster.ray.direction;
-				ray = [o.x, o.y, o.z, d.x, d.y, d.z];
-			}
 			world.update(time, moving);
-			if (!input.frozen) stepDust(dust, dt, time, ray);
 			sky.tick(time);
-			water.tick(time, pool);
 			if (flying) {
 				const [x, y] = trackOffset(-150, drive.travel);
 				ahead.set(x, spec.camera.look[1] + y, -150).project(camera);
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
-			} else if (travels) {
+			} else {
 				if (spec.family === "eclipse") ahead.set(...HOLE_POSITION);
 				else if (spec.family === "gate") ahead.set(0, AXIS_Y, DOOR_Z);
 				else ahead.set(0, AXIS_Y, PRISM_Z);
@@ -384,16 +309,13 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		},
 		resize(width, next) {
 			height = next;
-			water.resize(width * 0.5, next * 0.5);
 			camera.aspect = width / next;
 			applyLens();
 		},
 		dispose() {
 			disposeTree(world.group);
 			world.dispose?.();
-			disposeTree(dust.points);
 			envTarget.dispose();
-			water.mesh.dispose();
 		},
 	};
 }

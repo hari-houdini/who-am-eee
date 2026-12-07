@@ -6,16 +6,10 @@ const SPACE_PICK_EVENT = "space:pick";
 /** Window event the stage sends once a space is showing; detail is a {@link SpaceId}. */
 const SPACE_SHOWN_EVENT = "space:shown";
 
-/** Ripples the water can hold at once; the shader declares the same number. */
-const DROP_SLOTS = 10;
-
-/** Dust motes per scene; the project budget caps background particles at 200. */
-const DUST_COUNT = 160;
-
 /** Seconds the fade between two spaces takes each way. */
 const FADE_SECONDS = 0.28;
 
-/** Sky, water, camera and grade shared by every Gate variation. */
+/** Sky, camera and grade of the Gate. */
 const GATE_SCENE = {
 	sky: {
 		zenith: "#020418",
@@ -32,20 +26,13 @@ const GATE_SCENE = {
 		fov: 54,
 		drift: [1.3, 0.4, 2],
 	},
-	water: {
-		deep: "#02061c",
-		reflect: 0.82,
-		ripple: 0.8,
-		source: [0, -34, 5],
-	},
 	grade: { bloom: 0.5, radius: 0.6, threshold: 0.95, exposure: 1.05 },
-	dust: "#7fc8ff",
 } as const satisfies Omit<
 	SpaceSpec,
 	"id" | "family" | "name" | "caption" | "alt"
 >;
 
-/** Sky, water, camera and grade shared by every Prism variation. */
+/** Sky, camera and grade of the Prism. */
 const PRISM_SCENE = {
 	sky: {
 		zenith: "#01030a",
@@ -62,20 +49,13 @@ const PRISM_SCENE = {
 		fov: 54,
 		drift: [1.3, 0.4, 2],
 	},
-	water: {
-		deep: "#02080e",
-		reflect: 0.8,
-		ripple: 0.85,
-		source: [0, -28, 6],
-	},
 	grade: { bloom: 0.5, radius: 0.6, threshold: 0.95, exposure: 1.05 },
-	dust: "#8bffe0",
 } as const satisfies Omit<
 	SpaceSpec,
 	"id" | "family" | "name" | "caption" | "alt"
 >;
 
-/** Camera and water shared by the light-speed space. */
+/** Camera and fog of the light-speed space. */
 const SPEED_SCENE = {
 	fog: 0.004,
 	camera: {
@@ -84,13 +64,7 @@ const SPEED_SCENE = {
 		fov: 72,
 		drift: [0.7, 0.25, 0.4],
 	},
-	water: {
-		deep: "#020208",
-		reflect: 0.86,
-		ripple: 0.6,
-		source: [0, -24, 7],
-	},
-} as const satisfies Pick<SpaceSpec, "fog" | "camera" | "water">;
+} as const satisfies Pick<SpaceSpec, "fog" | "camera">;
 
 /** Sky, viewpoint and grade of the flight toward the black hole. */
 const INFALL_SCENE = {
@@ -109,19 +83,12 @@ const INFALL_SCENE = {
 		fov: 54,
 		drift: [1.3, 0.4, 2],
 	},
-	water: {
-		deep: "#070304",
-		reflect: 0.82,
-		ripple: 0.9,
-		source: [0, -24, 7],
-	},
 	grade: { bloom: 0.55, radius: 0.8, threshold: 0.9, exposure: 1 },
-	dust: "#ffb04a",
 } as const;
 
 /**
- * The chosen spaces, one each. Colours drive the shared sky, fog,
- * water and grade; each space's own geometry lives in its builder.
+ * The chosen spaces, one each. Colours drive the shared sky, fog and
+ * grade; each space's own geometry lives in its builder.
  */
 const SPACES = [
 	{
@@ -131,7 +98,6 @@ const SPACES = [
 		caption: "Mind the edges. All several hundred of them.",
 		alt: "A forest of upright chrome slivers and bars of cold light streams past toward a thin glowing door that stays ahead.",
 		...GATE_SCENE,
-		travel: true,
 	},
 	{
 		id: "infall",
@@ -140,7 +106,6 @@ const SPACES = [
 		caption: "Black rock, split and glowing, going where you are going.",
 		alt: "Tumbling black boulders veined with molten light, and embers, fly past toward a black hole that stays ahead.",
 		...INFALL_SCENE,
-		travel: true,
 	},
 	{
 		id: "shards",
@@ -149,7 +114,6 @@ const SPACES = [
 		caption: "A storm of cut crystal, all of it leaving.",
 		alt: "Hundreds of tumbling iridescent crystals and slivers of light fly past toward a glass blade that stays ahead.",
 		...PRISM_SCENE,
-		travel: true,
 	},
 	{
 		id: "nebula",
@@ -167,7 +131,6 @@ const SPACES = [
 		},
 		...SPEED_SCENE,
 		grade: { bloom: 0.55, radius: 0.55, threshold: 0.9, exposure: 1 },
-		dust: "#ffffff",
 	},
 ] as const satisfies readonly SpaceSpec[];
 
@@ -191,8 +154,6 @@ const SPACE_IDS: readonly SpaceId[] = SPACES.map((space) => space.id);
 
 export {
 	DEFAULT_SPACE,
-	DROP_SLOTS,
-	DUST_COUNT,
 	FADE_SECONDS,
 	SPACE_FAMILIES,
 	SPACE_IDS,

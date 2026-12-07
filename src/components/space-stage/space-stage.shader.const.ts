@@ -1,5 +1,3 @@
-import { DROP_SLOTS } from "../../shared/const/space.const";
-
 /**
  * Value-noise helpers shared by the sky and the corona. Hash-based, so no
  * texture is fetched and nothing has to load.
@@ -43,14 +41,13 @@ void main() {
 `;
 
 /**
- * Sky dome fragment shader: horizon glow, fbm nebula, a milky band and three
- * layers of cell-hashed stars. Stars are never smaller than a pixel, so they
+ * Sky dome fragment shader: open space with no horizon, an fbm nebula, a milky
+ * band and four layers of cell-hashed stars. Stars are never smaller than a pixel, so they
  * dim instead of shimmering out when far.
  */
 const SKY_FRAG = /* glsl */ `
 precision highp float;
 uniform vec3 uZenith;
-uniform vec3 uHorizon;
 uniform vec3 uNebA;
 uniform vec3 uNebB;
 uniform vec3 uNebC;
@@ -58,7 +55,6 @@ uniform float uTime;
 uniform float uStars;
 uniform float uNeb;
 uniform float uBand;
-uniform float uVoid;
 varying vec3 vDir;
 ${NOISE_GLSL}
 vec3 starLayer(vec3 d, float scale, float density, float seed) {
@@ -79,10 +75,7 @@ vec3 starLayer(vec3 d, float scale, float density, float seed) {
 }
 void main() {
 	vec3 d = normalize(vDir);
-	float up = clamp(d.y, 0.0, 1.0);
-	vec3 col = mix(uHorizon, uZenith, pow(up, 0.45));
-	col += uHorizon * exp(-max(d.y, 0.0) * 9.0) * 0.9 * (1.0 - uVoid);
-	col = mix(col, uZenith, uVoid);
+	vec3 col = uZenith;
 
 	vec3 bn = normalize(vec3(0.3, 0.8, -0.5));
 	float band = exp(-pow(dot(d, bn) * 3.2, 2.0));
@@ -92,105 +85,13 @@ void main() {
 	float n1 = smoothstep(0.35, 0.85, w);
 	float n2 = smoothstep(0.45, 0.9, fbm(q * 3.1 + 7.0));
 	vec3 neb = (mix(uNebA, uNebB, w) * n1 + uNebC * n2 * 0.7) * uNeb * (0.3 + band * uBand * 1.5);
-	float above = max(smoothstep(-0.02, 0.22, d.y), uVoid);
-	col += neb * 0.6 * above;
+	col += neb * 0.6;
 
 	vec3 st = starLayer(d, 18.0, uStars * 0.04, 11.0) * 0.6
 		+ starLayer(d, 38.0, uStars * 0.3, 1.0)
 		+ starLayer(d, 70.0, uStars * 0.4, 2.0)
 		+ starLayer(d, 130.0, uStars * 0.5, 3.0) * 0.8;
-	col += st * (1.0 + band * uBand * 2.2) * max(smoothstep(-0.02, 0.12, d.y), uVoid) * 1.5;
-
-	col = mix(col, uHorizon * 0.4, smoothstep(0.0, -0.25, d.y) * (1.0 - uVoid));
-	gl_FragColor = vec4(col, 1.0);
-}
-`;
-
-/** Water vertex shader: Reflector's projective texture lookup plus world position. */
-const WATER_VERT = /* glsl */ `
-uniform mat4 textureMatrix;
-varying vec4 vUv;
-varying vec3 vWorld;
-void main() {
-	vUv = textureMatrix * vec4(position, 1.0);
-	vec4 wp = modelMatrix * vec4(position, 1.0);
-	vWorld = wp.xyz;
-	gl_Position = projectionMatrix * viewMatrix * wp;
-}
-`;
-
-/**
- * Water fragment shader. Eight travelling waves and {@link DROP_SLOTS} expanding
- * rings give a slope; the slope bends the mirror image, and Fresnel decides how
- * much of it shows.
- */
-const WATER_FRAG = /* glsl */ `
-precision highp float;
-uniform sampler2D tDiffuse;
-uniform vec3 color;
-uniform float uTime;
-uniform float uRipple;
-uniform float uReflect;
-uniform float uFogDensity;
-uniform vec3 uDeep;
-uniform vec3 uFog;
-uniform vec4 uDrops[${DROP_SLOTS}];
-varying vec4 vUv;
-varying vec3 vWorld;
-
-const vec4 WAVES[8] = vec4[8](
-	vec4(0.05, 1.0, 2.2, 0.040),
-	vec4(0.97, 0.24, 0.9, 0.045),
-	vec4(-0.6, 0.8, 1.7, 0.030),
-	vec4(0.2, 0.98, 3.4, 0.022),
-	vec4(-0.9, -0.43, 4.6, 0.011),
-	vec4(0.5, -0.86, 7.3, 0.007),
-	vec4(0.99, -0.1, 11.0, 0.0045),
-	vec4(-0.3, 0.95, 17.0, 0.003)
-);
-
-vec2 slope(vec2 p, float t) {
-	vec2 g = vec2(0.0);
-	for (int i = 0; i < 8; i++) {
-		vec4 w = WAVES[i];
-		vec2 dir = normalize(w.xy);
-		float omega = sqrt(9.8 * w.z) * 0.35;
-		g += dir * (w.w * w.z * cos(w.z * dot(dir, p) - omega * t));
-	}
-	for (int i = 0; i < ${DROP_SLOTS}; i++) {
-		vec4 dr = uDrops[i];
-		float age = t - dr.z;
-		if (age < 0.0 || age > 9.0) continue;
-		vec2 off = p - dr.xy;
-		float r = length(off) + 1e-4;
-		float front = 3.2 * age;
-		float env = exp(-pow((r - front) * 0.42, 2.0)) * exp(-age * 0.5) * dr.w;
-		g += (off / r) * (cos((r - front) * 6.5) * 6.5 * 0.05 * env);
-	}
-	return g;
-}
-
-void main() {
-	vec3 toEye = cameraPosition - vWorld;
-	float dist = length(toEye);
-	vec3 V = toEye / dist;
-	vec2 g = slope(vWorld.xz, uTime) * uRipple / (1.0 + dist * 0.012);
-	vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
-
-	vec2 uv = vUv.xy / vUv.w + g * 0.4;
-	float blur = 0.0008 + dist * 0.00004 + length(g) * 0.004;
-	vec3 refl = texture2D(tDiffuse, uv).rgb * 0.4
-		+ texture2D(tDiffuse, uv + vec2(blur, 0.0)).rgb * 0.15
-		+ texture2D(tDiffuse, uv - vec2(blur, 0.0)).rgb * 0.15
-		+ texture2D(tDiffuse, uv + vec2(0.0, blur)).rgb * 0.15
-		+ texture2D(tDiffuse, uv - vec2(0.0, blur)).rgb * 0.15;
-
-	float fres = pow(1.0 - max(dot(N, V), 0.0), 5.0);
-	float k = clamp(mix(0.14, 1.0, fres) * uReflect, 0.0, 1.0);
-	vec3 col = mix(uDeep, refl, k);
-
-	float fog = (1.0 - exp(-pow(uFogDensity * dist, 2.0))) * 0.6;
-	col = mix(col, uFog * 0.5, fog);
+	col += st * (1.0 + band * uBand * 2.2) * 1.5;
 	gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -285,6 +186,4 @@ export {
 	NOISE_GLSL,
 	SKY_FRAG,
 	SKY_VERT,
-	WATER_FRAG,
-	WATER_VERT,
 };
