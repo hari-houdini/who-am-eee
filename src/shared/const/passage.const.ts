@@ -10,7 +10,7 @@ const PASSAGE_RETURN_EVENT = "passage:return";
 const PASSAGE_SPACES = [
 	{ id: "mosaic", name: "Gate" },
 	{ id: "gargantua", name: "Eclipse" },
-	{ id: "ribbon", name: "Prism" },
+	{ id: "shards", name: "Prism" },
 	{ id: "nebula", name: "Lightspeed" },
 ] as const satisfies readonly { id: SpaceId; name: string }[];
 

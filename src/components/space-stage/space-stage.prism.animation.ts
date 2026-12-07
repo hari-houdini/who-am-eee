@@ -1,25 +1,19 @@
 import {
-	BoxGeometry,
 	Color,
 	DoubleSide,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
-	MeshPhysicalMaterial,
 	PlaneGeometry,
 	PMREMGenerator,
 	PointLight,
 	Scene,
 } from "three";
-import { PRISM_LOOKS, PRISM_Z } from "../../shared/const/prism.const";
-import type { PrismId } from "../../shared/types/space.types";
-import { createRandom } from "../../shared/utils/math.utils";
+import { PRISM_LOOK, PRISM_Z } from "../../shared/const/prism.const";
 import { createSculpture } from "./space-stage.glass.animation";
 import { disposeTree, glowPlane, hdr } from "./space-stage.parts.animation";
 import type { BuildContext, World } from "./space-stage.types";
-
-/** Seed of the slab avenue. */
-const SLAB_SEED = 5 * 9973 + 17;
+import { buildShards } from "./space-stage.voyage.animation";
 
 /**
  * Builds the softboxes the glass reflects: emissive panels around the origin.
@@ -55,15 +49,17 @@ function createStudio(rim: string): Group {
 }
 
 /**
- * Builds Prism: one glass sculpture at the end of an avenue of tall,
- * iridescent black slabs, in the cold cyan and lime light of the old triangles.
+ * Builds Prism: a flight through a storm of cut crystal toward one glass
+ * sculpture, which stays ahead and is never reached, in the cold cyan and lime
+ * light of the old triangles.
  *
- * @param context - Renderer, for baking the studio the glass reflects.
- * @param id - Which sculpture to build.
+ * @param context - Renderer, for baking the studio the glass reflects, and the
+ * drive of the flight.
  * @returns The world.
  */
-function buildPrism({ renderer }: BuildContext, id: PrismId): World {
-	const look = PRISM_LOOKS[id];
+function buildPrism(context: BuildContext): World {
+	const { renderer, drive } = context;
+	const look = PRISM_LOOK;
 	const group = new Group();
 	const pmrem = new PMREMGenerator(renderer);
 	const studioScene = new Scene();
@@ -74,7 +70,8 @@ function buildPrism({ renderer }: BuildContext, id: PrismId): World {
 	disposeTree(studioScene);
 	const sculpture = createSculpture(look, glassEnv.texture);
 	sculpture.group.position.set(0, sculpture.hover, PRISM_Z);
-	group.add(sculpture.group);
+	const scenery = buildShards(context, glassEnv.texture);
+	group.add(sculpture.group, scenery.group);
 	const centerY = 5.4;
 
 	const behind = glowPlane(hdr("#35e8d0", 1), 34, 0.2, 1);
@@ -85,24 +82,6 @@ function buildPrism({ renderer }: BuildContext, id: PrismId): World {
 	far.position.set(0, centerY, -62);
 	group.add(behind, inner, far);
 
-	const palette = [
-		"#7af3ff",
-		"#c6ff3a",
-		"#ffffff",
-		"#5ad8ff",
-		"#e6ff70",
-		"#7af3ff",
-	];
-	const bars = [-11, -6.5, -2.2, 2.6, 7, 11.5];
-	bars.forEach((x, i) => {
-		const bar = new Mesh(
-			new BoxGeometry(0.12, 12 + (i % 3) * 3, 0.12),
-			new MeshBasicMaterial({ color: hdr(palette[i] ?? "#ffffff", 1.15) }),
-		);
-		bar.position.set(x, 5.6 + (i % 3) * 1.5, PRISM_Z - 11 - (i % 2) * 5);
-		group.add(bar);
-	});
-
 	const cyan = new PointLight(new Color("#41e6ff"), 1000, 0, 2);
 	cyan.position.set(0, centerY, -10);
 	const lime = new PointLight(new Color("#b8ff3c"), 800, 0, 2);
@@ -111,37 +90,9 @@ function buildPrism({ renderer }: BuildContext, id: PrismId): World {
 	violet.position.set(0, 9, 4);
 	group.add(cyan, lime, violet);
 
-	const rand = createRandom(SLAB_SEED);
-	const slab = new MeshPhysicalMaterial({
-		color: new Color("#04060c"),
-		metalness: 1,
-		roughness: 0.07,
-		clearcoat: 1,
-		clearcoatRoughness: 0.03,
-		iridescence: 1,
-		iridescenceIOR: 1.9,
-		iridescenceThicknessRange: [180, 820],
-		envMapIntensity: 2.6,
-	});
-	for (let i = 0; i < 30; i++) {
-		const side = i % 2 === 0 ? -1 : 1;
-		const height = 9 + rand() ** 1.2 * 22;
-		const mesh = new Mesh(
-			new BoxGeometry(1.4 + rand() * 2.4, height, 0.3 + rand() * 0.5),
-			slab,
-		);
-		mesh.position.set(
-			side * (6.6 + rand() ** 1.4 * 14),
-			height / 2 - 1,
-			8 - rand() * 52,
-		);
-		mesh.rotation.set(0, side * (0.1 + rand() * 0.9), -side * rand() * 0.1);
-		group.add(mesh);
-	}
-
 	return {
 		group,
-		update(time) {
+		update(time, dt) {
 			const k = look.tumble;
 			sculpture.tumbler.rotation.set(
 				time * 0.31 * k + Math.sin(time * 0.17) * 0.9,
@@ -150,11 +101,16 @@ function buildPrism({ renderer }: BuildContext, id: PrismId): World {
 			);
 			sculpture.group.position.y =
 				sculpture.hover + Math.sin(time * 0.9) * 0.18;
+			// A jump draws it a little closer, against the widening lens.
+			sculpture.group.position.z = PRISM_Z + drive.boost * 5;
 			const pulse = 1 + Math.sin(time * 1.3) * 0.04;
 			cyan.intensity = 1000 * pulse;
+			scenery.update(time, dt);
 		},
 		onBake(baking) {
 			sculpture.group.visible = !baking;
+			// Things that move would be caught standing still in the reflections.
+			scenery.group.visible = !baking;
 		},
 		dispose() {
 			glassEnv.dispose();

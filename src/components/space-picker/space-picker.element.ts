@@ -5,11 +5,16 @@ import {
 	SPACE_SHOWN_EVENT,
 	SPACES,
 } from "../../shared/const/space.const";
-import type { SpaceFamily, SpaceId } from "../../shared/types/space.types";
+import type {
+	SpaceFamily,
+	SpaceId,
+	SpaceSpec,
+} from "../../shared/types/space.types";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
 	familyForKey,
 	familyOf,
+	getSpace,
 	parseSpaceHash,
 	variantsOf,
 } from "../../shared/utils/space.utils";
@@ -38,6 +43,27 @@ function createSpaceTab(family: { id: string; name: string }): HTMLLIElement {
 }
 
 /**
+ * Builds one variation button.
+ *
+ * @param space - The variation.
+ * @param key - Number key that picks it.
+ * @returns A list item holding the button.
+ */
+function createVariantTab(space: SpaceSpec, key: number): HTMLLIElement {
+	const item = document.createElement("li");
+	item.classList.add("picker__item");
+	const button = document.createElement("button");
+	button.type = "button";
+	button.classList.add("picker__variant");
+	button.setAttribute("data-variant", space.id);
+	button.setAttribute("aria-pressed", "false");
+	button.setAttribute("aria-keyshortcuts", String(key));
+	button.textContent = space.name;
+	item.appendChild(button);
+	return item;
+}
+
+/**
  * `<space-picker>` the switch under the scene: a tab per space, the caption of
  * what is showing and the keyboard shortcuts.
  *
@@ -46,6 +72,9 @@ function createSpaceTab(family: { id: string; name: string }): HTMLLIElement {
 class SpacePicker extends HTMLElement {
 	/** Removes every listener at once. */
 	#controller: AbortController | null = null;
+
+	/** The space showing. */
+	#shown: SpaceId = DEFAULT_SPACE;
 
 	constructor() {
 		super();
@@ -74,9 +103,13 @@ class SpacePicker extends HTMLElement {
 		this.shadowRoot?.addEventListener(
 			"click",
 			(e) => {
-				const tab = (e.target as Element).closest<HTMLElement>("[data-family]");
+				const tab = (e.target as Element).closest<HTMLElement>(
+					"[data-family], [data-variant]",
+				);
 				const family = tab?.getAttribute("data-family");
-				const id = family ? variantsOf(family as SpaceFamily)[0]?.id : null;
+				const id = family
+					? variantsOf(family as SpaceFamily)[0]?.id
+					: (tab?.getAttribute("data-variant") as SpaceId | null);
 				if (id)
 					dispatchEvent(new CustomEvent(SPACE_PICK_EVENT, { detail: id }));
 			},
@@ -92,7 +125,10 @@ class SpacePicker extends HTMLElement {
 			(event) => {
 				const e = event as KeyboardEvent;
 				if (e.metaKey || e.ctrlKey || e.altKey) return;
-				const id = familyForKey(e.key);
+				const variants = variantsOf(familyOf(this.#shown));
+				const id =
+					familyForKey(e.key) ??
+					(variants.length > 1 ? variants[Number(e.key) - 1]?.id : null);
 				if (id)
 					dispatchEvent(new CustomEvent(SPACE_PICK_EVENT, { detail: id }));
 			},
@@ -124,6 +160,25 @@ class SpacePicker extends HTMLElement {
 	#mark(id: SpaceId): void {
 		const shadow = this.shadowRoot;
 		const family = familyOf(id);
+		const variants = variantsOf(family);
+		const list = shadow?.querySelector<HTMLElement>(".picker__variants");
+		if (list) {
+			list.hidden = variants.length < 2;
+			// Rebuilt only on a change of space, so keyboard focus stays put.
+			if (familyOf(this.#shown) !== family || !list.childElementCount) {
+				list.replaceChildren(
+					...(variants.length > 1
+						? variants.map((one, i) => createVariantTab(one, i + 1))
+						: []),
+				);
+			}
+			for (const button of Array.from(list.querySelectorAll("button"))) {
+				const on = button.getAttribute("data-variant") === id;
+				button.setAttribute("aria-pressed", String(on));
+			}
+		}
+		this.#shown = id;
+		const travels = family === "speed" || getSpace(id).travel === true;
 		const spaces = shadow?.querySelectorAll<HTMLButtonElement>("[data-family]");
 		for (const button of Array.from(spaces ?? [])) {
 			const on = button.getAttribute("data-family") === family;
@@ -131,12 +186,14 @@ class SpacePicker extends HTMLElement {
 			button.setAttribute("aria-pressed", String(on));
 		}
 		const action = shadow?.querySelector<HTMLElement>(".picker__action");
-		if (action) action.hidden = family !== "speed";
+		if (action) action.hidden = !travels;
 		const hint = shadow?.querySelector(".picker__hint");
 		if (hint) {
+			const air = getSpace(id).travel === true;
+			const answer = family === "speed" ? "bend the run" : "stir the water";
 			hint.textContent = `G, E, P, L pick a space. Move the cursor to ${
-				family === "speed" ? "bend the run" : "stir the water"
-			}.`;
+				air ? "look about" : answer
+			}.${variants.length > 1 ? " Numbers pick a variation." : ""}`;
 		}
 		const caption = shadow?.querySelector(".picker__caption");
 		const space = SPACES.find((s) => s.id === id);

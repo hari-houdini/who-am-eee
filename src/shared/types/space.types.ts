@@ -28,8 +28,8 @@ type GateLook = {
 	rimRight: string;
 };
 
-/** The glass sculpture of Prism. */
-type PrismId = "ribbon";
+/** The one Prism: a flight through crystal toward a glass sculpture. */
+type PrismId = "shards";
 
 /** Identifier of one variation, also its URL hash. */
 type SpaceId = GateId | PrismId | EclipseId | SpeedId;
@@ -118,6 +118,8 @@ type SpaceSpec = {
 	grade: GradeSpec;
 	/** Mote colour. */
 	dust: string;
+	/** Set when the visitor flies through open air toward something ahead. */
+	travel?: boolean;
 };
 
 /** How the twisted prism is drawn out, in world units before {@link PrismLook.scale}. */

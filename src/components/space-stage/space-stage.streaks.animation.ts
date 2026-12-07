@@ -58,6 +58,8 @@ type StreakOptions = {
 	segments?: number;
 	/** How much longer a full jump draws them. */
 	stretch?: number;
+	/** Whether the run ignores the road's bends. */
+	straight?: boolean;
 };
 
 /**
@@ -73,6 +75,7 @@ function createStreaks({
 	drive,
 	segments = 40,
 	stretch = 3,
+	straight = false,
 }: StreakOptions): Streaks {
 	const strip = new PlaneGeometry(1, 2, segments, 1).translate(0.5, 0, 0);
 	const geometry = new InstancedBufferGeometry();
@@ -102,7 +105,7 @@ function createStreaks({
 	};
 	const material = new ShaderMaterial({
 		uniforms,
-		vertexShader: streakVertex(path),
+		vertexShader: streakVertex(path, straight),
 		fragmentShader: STREAK_FRAG,
 		transparent: true,
 		blending: AdditiveBlending,

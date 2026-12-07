@@ -137,13 +137,13 @@ const SPACES = [
 		...GATE_SCENE,
 	},
 	{
-		id: "ribbon",
+		id: "shards",
 		family: "prism",
-		name: "Ribbon",
-		caption:
-			"A thin glass blade wrung through three half turns, edge-on then flat.",
-		alt: "A thin twisted blade of glass tumbles above black water, violet-tinged, flashing from edge-on to flat.",
+		name: "Shards",
+		caption: "A storm of cut crystal, all of it leaving.",
+		alt: "Hundreds of tumbling iridescent crystals and slivers of light fly past toward a glass blade that stays ahead.",
 		...PRISM_SCENE,
+		travel: true,
 	},
 	{
 		id: "nebula",

@@ -12,6 +12,7 @@ import {
 	type WebGLRenderer,
 } from "three";
 import { PASSAGE_SCALE, PASSAGE_SPAN } from "../../shared/const/passage.const";
+import { PRISM_Z } from "../../shared/const/prism.const";
 import { DROP_SLOTS } from "../../shared/const/space.const";
 import {
 	BANK,
@@ -49,6 +50,7 @@ import { buildPrism } from "./space-stage.prism.animation";
 import { createSky } from "./space-stage.sky.animation";
 import { buildSpeed } from "./space-stage.speed.animation";
 import type { BuildContext, Drive, World } from "./space-stage.types";
+import { AXIS_Y } from "./space-stage.voyage.animation";
 import { createWater } from "./space-stage.water.animation";
 
 /** What the visitor is doing to a space during one frame. */
@@ -98,6 +100,9 @@ type Realm = {
 	dispose: () => void;
 };
 
+/** Share of the visitor's own turn taken by the view into an open-air space. */
+const OPEN_TURN = 0.15;
+
 /**
  * Builds one space: its objects, sky, water, light probe and the motion of its
  * viewpoint. It draws nothing itself, so the full-page stage and the portals of
@@ -109,7 +114,9 @@ type Realm = {
  */
 function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	const spec = getSpace(id);
+	// The run bends and banks; other flights go straight at their mark.
 	const flying = spec.family === "speed";
+	const travels = flying || spec.travel === true;
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(spec.camera.fov, 1, 0.1, 2400);
 	const sky = createSky();
@@ -150,7 +157,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	};
 	const builders: Record<SpaceId, (c: BuildContext) => World> = {
 		mosaic: (c) => buildGate(c, "mosaic"),
-		ribbon: (c) => buildPrism(c, "ribbon"),
+		shards: buildPrism,
 		gargantua: (c) => buildEclipse(c, "gargantua"),
 		nebula: buildSpeed,
 	};
@@ -158,7 +165,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	scene.add(world.group);
 	const dust = createDust(spec.dust, createRandom(4242));
 	scene.fog = new FogExp2(new Color(spec.sky.horizon), spec.fog);
-	sky.apply(spec.sky, flying);
+	sky.apply(spec.sky, travels);
 	water.apply(spec.water, spec.sky.horizon, spec.fog);
 
 	water.mesh.visible = false;
@@ -174,9 +181,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 	scene.environment = envTarget.texture;
 	world.onBake?.(false);
 	// Open space has no floor.
-	water.mesh.visible = !flying;
+	water.mesh.visible = !travels;
 	// Hanging motes would give the lie to the speed.
-	dust.points.visible = !flying;
+	dust.points.visible = !travels;
 	scene.add(dust.points);
 
 	/** Keeps the field of view and the streaks' pixel size in step with the jump. */
@@ -206,9 +213,12 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 			.addScaledVector(up, view.up * PASSAGE_SCALE)
 			.addScaledVector(heading3, -view.back * PASSAGE_SCALE);
 		if (!flying) camera.position.y = Math.max(camera.position.y, 0.6);
+		// In open air the head turns less than the visitor's, so that what is
+		// flown toward stays in the opening however the cube is held.
+		const turned = spec.travel ? OPEN_TURN : 1;
 		camera.rotation.set(
-			rise + view.pitch,
-			Math.atan2(-heading3.x, -heading3.z) + view.yaw,
+			rise + view.pitch * turned,
+			Math.atan2(-heading3.x, -heading3.z) + view.yaw * turned,
 			0,
 			"YXZ",
 		);
@@ -319,7 +329,10 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		camera,
 		drive,
 		vanish,
-		rush: () => (flying ? 0.42 + drive.boost * 0.58 : 0),
+		rush: () => {
+			if (flying) return 0.42 + drive.boost * 0.58;
+			return travels ? 0.14 + drive.boost * 0.6 : 0;
+		},
 		update(dt, input) {
 			const moving = input.frozen ? 0 : dt;
 			time += moving;
@@ -327,9 +340,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 				damp(smooth.x, input.active ? input.pointer.x : 0, 2.2, dt),
 				damp(smooth.y, input.active ? input.pointer.y : 0, 2.2, dt),
 			);
-			if (!input.frozen && !flying) ripple(input);
+			if (!input.frozen && !travels) ripple(input);
 			if (!input.frozen) {
-				const rushing = input.held && flying;
+				const rushing = input.held && travels;
 				const before = drive.boost;
 				drive.boost = damp(
 					drive.boost,
@@ -357,6 +370,9 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 			if (flying) {
 				const [x, y] = trackOffset(-150, drive.travel);
 				ahead.set(x, spec.camera.look[1] + y, -150).project(camera);
+				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
+			} else if (travels) {
+				ahead.set(0, AXIS_Y, PRISM_Z).project(camera);
 				vanish.set(ahead.x * 0.5 + 0.5, ahead.y * 0.5 + 0.5);
 			}
 			return time;

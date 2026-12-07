@@ -24,9 +24,10 @@ vec3 bend(vec3 p, float travel) {
  * @param path - GLSL defining `vec3 path(float z, vec4 shape, float s)`, the
  * place of a streak at depth `z` on a straight road, where `s` runs from head
  * (0) to tail (1). The road's bends are added afterwards.
+ * @param straight - Leaves the bends out, for a run with something dead ahead.
  * @returns Vertex shader source.
  */
-function streakVertex(path: string): string {
+function streakVertex(path: string, straight = false): string {
 	return /* glsl */ `
 uniform float uTime;
 uniform float uTravel;
@@ -43,7 +44,8 @@ varying float vFade;
 ${BEND_GLSL}
 ${path}
 vec3 place(float head, float len, float s) {
-	return bend(path(head - aStyle.z * len * s, aShape, s), uTravel);
+	vec3 at = path(head - aStyle.z * len * s, aShape, s);
+	return ${straight ? "at" : "bend(at, uTravel)"};
 }
 void main() {
 	float s = position.x;

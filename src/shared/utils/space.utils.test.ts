@@ -15,7 +15,7 @@ import {
 describe("parseSpaceHash", () => {
 	test("reads a known id with or without the hash", () => {
 		expect(parseSpaceHash("#mosaic")).toBe("mosaic");
-		expect(parseSpaceHash("RIBBON")).toBe("ribbon");
+		expect(parseSpaceHash("SHARDS")).toBe("shards");
 	});
 	test("returns null for anything else", () => {
 		expect(parseSpaceHash("#halo")).toBeNull();
@@ -35,12 +35,12 @@ describe("getSpace", () => {
 describe("families", () => {
 	test("variantsOf and familyOf agree", () => {
 		expect(variantsOf("eclipse")).toHaveLength(1);
-		expect(familyOf("ribbon")).toBe("prism");
+		expect(familyOf("shards")).toBe("prism");
 	});
 	test("letters jump to a space", () => {
 		expect(familyForKey("g")).toBe("mosaic");
 		expect(familyForKey("E")).toBe("gargantua");
-		expect(familyForKey("p")).toBe("ribbon");
+		expect(familyForKey("p")).toBe("shards");
 		expect(familyForKey("x")).toBeNull();
 	});
 });

@@ -51,10 +51,10 @@ Bun runtime, no framework.
   variation and all others were removed: Gate is Mosaic (a canyon of
   damascus-pattern diamond-mosaic blocks and a polished slit door), Eclipse is
   Gargantua (a ray-traced black hole after the optimized black hole at vgpu.sh),
-  and Prism is Ribbon (a thin hyper-real glass blade wrung through several turns
-  and tumbling, after the glass sculpture example at vgpu.sh, lit only by the
-  scene's own lights, with no beam and no rainbow on the water, at the end of an
-  avenue of iridescent slabs in cold cyan and lime light). The fourth
+  and Prism is Shards: an endless flight through a storm of cut crystal toward a
+  thin hyper-real glass blade wrung through several turns and tumbling (after the
+  glass sculpture example at vgpu.sh), which stays ahead and is never reached, in
+  cold cyan and lime light, with no water. The fourth
   space is Lightspeed (after the Inspira UI light speed highway).
   Lightspeed is Nebula: a flight through banks of lit gas, with young stars
   flaring inside it and abstract chrome and light flying past. It has no water.
