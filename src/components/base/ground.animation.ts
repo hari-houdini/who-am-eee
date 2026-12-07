@@ -34,7 +34,7 @@ function walk(v: Triple, yaw: number): Triple {
  * builds it.
  *
  * @param sight - The camera.
- * @param x - Across the picture, in screen half-heights, after fit and shift.
+ * @param x - Across the picture, in screen half-heights, after fit.
  * @param y - Up the picture, in the same measure.
  * @returns The ray into the world.
  */
@@ -172,12 +172,12 @@ function createGround(
 			time: number,
 			dt: number,
 			pointer: Pointer,
-			sight: Sight & { fit: number; shift: number },
+			sight: Sight & { fit: number },
 			floor: number,
 		): void {
 			now = time;
 			const rayAt = (x: number, y: number): Ray =>
-				eyeRay(sight, x / sight.fit + sight.shift, y / sight.fit);
+				eyeRay(sight, x / sight.fit, y / sight.fit);
 			const ease = 1 - Math.exp(-dt * 9);
 
 			const spot =

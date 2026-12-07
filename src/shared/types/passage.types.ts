@@ -22,8 +22,6 @@ type WorldView = {
 	lens: number;
 	/** Zoom that keeps the cube clear on small screens. */
 	fit: number;
-	/** Sideways slide of the picture, in screen units. */
-	shift: number;
 };
 
 /** What the visitor is doing to the space behind a face during one frame. */

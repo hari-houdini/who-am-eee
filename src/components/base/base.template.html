@@ -1,26 +1,11 @@
 <section class="hero" aria-labelledby="base-title">
-	<canvas class="hero__canvas" aria-hidden="true"></canvas>
+	<!-- biome-ignore lint/a11y/noInteractiveElementToNoninteractiveRole: the canvas is the control, steered by its own keys. -->
+	<canvas
+		class="hero__canvas"
+		tabindex="0"
+		role="application"
+		aria-label="The cube. Left and right arrows turn it, up and down tilt it, Enter walks into the space facing you."
+	></canvas>
 	<h1 class="hero__title" id="base-title">Hari Houdini, Senior Web Engineer</h1>
-	<nav class="hero__faces" aria-label="Spaces in the cube">
-		<p class="hero__play">
-			Hover to join yourself to the cube. Click the floor to fire a pulse its
-			doors will answer.
-		</p>
-		<p class="hero__hint">Drag to turn the cube</p>
-		<button class="hero__enter" type="button"></button>
-		<ul class="hero__list">
-			<li>
-				<button class="hero__face" type="button" aria-pressed="false"></button>
-			</li>
-			<li>
-				<button class="hero__face" type="button" aria-pressed="false"></button>
-			</li>
-			<li>
-				<button class="hero__face" type="button" aria-pressed="false"></button>
-			</li>
-			<li>
-				<button class="hero__face" type="button" aria-pressed="false"></button>
-			</li>
-		</ul>
-	</nav>
+	<p class="hero__facing" aria-live="polite"></p>
 </section>

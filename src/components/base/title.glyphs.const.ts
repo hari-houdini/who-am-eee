@@ -15,8 +15,8 @@ type Glyph = {
 };
 
 /**
- * Single-stroke capitals for the constellation: only the letters the name and
- * title use, so no font has to be loaded for them.
+ * Single-stroke capitals for the title: only the letters the name and
+ * designation use, so no font has to be loaded for them.
  */
 const GLYPHS: Readonly<Record<string, Glyph>> = {
 	" ": { width: 0.35, parts: [] },

@@ -88,7 +88,6 @@ describe("spaceView", () => {
 		rise: BASE.lift,
 		lift: BASE.lift,
 		fit: 1,
-		shift: 0,
 	};
 
 	test("stands the eye straight out from a squared face", () => {

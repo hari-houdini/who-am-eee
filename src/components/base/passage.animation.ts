@@ -68,8 +68,6 @@ type Lens = {
 	lift: number;
 	/** Zoom that keeps the cube clear on narrow screens. */
 	fit: number;
-	/** Sideways slide of the picture, in screen units. */
-	shift: number;
 };
 
 /**
@@ -196,7 +194,6 @@ function spaceView(face: number, lens: Lens, dive?: number): WorldView {
 		pitch: -tilted,
 		lens: LENS,
 		fit: lens.fit,
-		shift: lens.shift,
 	};
 }
 

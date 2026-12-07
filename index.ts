@@ -1,5 +1,4 @@
 import figlet from "figlet";
-import base from "./base/index.html";
 import cards from "./cards/index.html";
 import space from "./space/index.html";
 import index from "./index.html";
@@ -127,7 +126,6 @@ const server = Bun.serve({
 	port: Bun.env.PORT ? Number(Bun.env.PORT) : 3000,
 	routes: {
 		"/": index,
-		"/base": base,
 		"/space": space,
 		"/cards": cards,
 		"/favicon/*": serveFaviconFile,

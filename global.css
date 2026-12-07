@@ -37,7 +37,6 @@
 		--font-poster: "Passero One", system-ui, sans-serif;
 		--font-scrawl: "Sedgwick Ave Display", cursive;
 		--gutter: clamp(1.25rem, 4vw, 3.5rem);
-		--hero-floor: clamp(1.5rem, 6vh, 3.5rem);
 		--fab: clamp(5.5rem, 14vmin, 7.5rem);
 		--veil: 8 5 15;
 		/* The loading screen: system type, and light borrowed from the spaces. */
@@ -48,12 +47,7 @@
 		--boot-cyan: 40 190 255;
 		--boot-rose: 230 50 170;
 		--boot-gold: 255 170 70;
-		/* How far the foot of /base is veiled, and how soon. */
-		--footing: 0.4;
-		--footing-at: 70%;
-		--quiet: #b4b8c4;
 		--loud: #fff;
-		--halo: #000;
 		--font-mono: "Space Mono", ui-monospace, monospace;
 		--void: #05030d;
 		--void-shade: 5 3 13;
@@ -107,22 +101,6 @@
 		--holo-doppler-d: #7ac8ff;
 		--holo-doppler-e: #3a6bff;
 		color-scheme: dark;
-	}
-
-	:root[data-theme="light"] {
-		--ink: #e6e5ea;
-		--bone: #15101d;
-		--bone-dim: #362d44;
-		--cyan: #005a6e;
-		--acid: #3c4f00;
-		--veil: 230 229 234;
-		--boot-d: #ffc6a0;
-		--footing: 0.9;
-		--footing-at: 32%;
-		--quiet: #332f3e;
-		--loud: #08050f;
-		--halo: #f4f3f7;
-		color-scheme: light;
 	}
 
 	body {
@@ -249,23 +227,6 @@
 	.masthead--space {
 		background: linear-gradient(rgb(var(--void-shade) / 0.75), transparent);
 	}
-
-	/* The base's sky can be bright right behind the header. */
-	.masthead--base {
-		padding-bottom: 1.25rem;
-		background: linear-gradient(
-			rgb(var(--veil) / 0.86),
-			rgb(var(--veil) / 0.66) 70%,
-			transparent
-		);
-	}
-
-	.corner {
-		position: fixed;
-		z-index: 1;
-		right: var(--gutter);
-		bottom: max(var(--gutter), env(safe-area-inset-bottom));
-	}
 }
 
 @layer components {
@@ -275,7 +236,12 @@
 		gap: 1.25rem;
 	}
 
-	.theme {
+	/* The one control, shown only inside a space: the way back out. */
+	.back {
+		position: fixed;
+		z-index: 1;
+		top: 0.75rem;
+		right: var(--gutter);
 		min-height: 2.75rem;
 		padding: 0.35rem 0.25rem;
 		border: 0;
@@ -286,7 +252,7 @@
 		cursor: pointer;
 	}
 
-	.theme:hover {
+	.back:hover {
 		color: var(--bone);
 	}
 

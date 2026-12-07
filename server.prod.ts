@@ -99,7 +99,7 @@ async function resolveDistFile(
 	accept: string,
 ): Promise<[string, string | null, string]> {
 	// A page folder is served by its index.html.
-	const page = pathname.replace(/^(\/|\/(base|space)\/?)$/, (path) =>
+	const page = pathname.replace(/^(\/|\/space\/?)$/, (path) =>
 		path === "/" ? "/index.html" : `${path.replace(/\/$/, "")}/index.html`,
 	);
 	const base = `${DIST}${page}`;

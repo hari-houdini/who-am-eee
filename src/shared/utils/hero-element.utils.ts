@@ -8,24 +8,9 @@ type HeroDefinition = {
 	template: string;
 	/** Shadow DOM CSS text. */
 	styles: string;
-	/** Builds the scene once the context and fonts are ready. */
+	/** Builds the scene once the context is ready. */
 	createScene(context: SceneContext): Scene;
-	/** Font descriptors to wait for; defaults to the hero's two faces. */
-	fonts?: readonly string[];
-	/**
-	 * Builds copy that must exist with or without WebGL, right after the
-	 * template is in place.
-	 */
-	prepare?(root: ShadowRoot, host: HTMLElement): void;
-	/**
-	 * Size the stage by the canvas instead of the host, for a host taller than
-	 * the screen whose canvas stays fixed to the viewport.
-	 */
-	fixedCanvas?: boolean;
 };
-
-/** Faces the hero and the base draw with. */
-const HERO_FONTS = ['100px "Passero One"', '100px "Sedgwick Ave Display"'];
 
 /**
  * Builds a custom element class that mounts a WebGL hero.
@@ -53,7 +38,7 @@ function createHeroElement(
 			adoptStyles(shadow, sheet, definition.styles);
 		}
 
-		/** Renders the markup, waits for fonts, then starts the scene. */
+		/** Renders the markup, lets it paint, then starts the scene. */
 		async connectedCallback(): Promise<void> {
 			const shadow = this.shadowRoot;
 			if (!shadow) return;
@@ -66,13 +51,7 @@ function createHeroElement(
 			const hero = parsed.body.firstElementChild;
 			if (!hero) return;
 			shadow.appendChild(document.importNode(hero, true));
-			definition.prepare?.(shadow, this);
 
-			await Promise.allSettled(
-				(definition.fonts ?? HERO_FONTS).map((font) =>
-					document.fonts.load(font),
-				),
-			);
 			// Building the scene can hold script up for a while: let whatever is on
 			// screen be painted first. A hidden page paints nothing, hence the timer.
 			await new Promise<void>((done) => {
@@ -97,11 +76,7 @@ function createHeroElement(
 			}
 			try {
 				const scene = definition.createScene({ gl, canvas, root: shadow });
-				const stop = runStage(
-					definition.fixedCanvas ? canvas : this,
-					canvas,
-					scene,
-				);
+				const stop = runStage(this, canvas, scene);
 				this.#cleanup = () => {
 					stop();
 					gl.getExtension("WEBGL_lose_context")?.loseContext();

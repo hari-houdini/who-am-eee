@@ -107,24 +107,19 @@
 			href="/favicon/favicon-16x16.png"
 		>
 		<link rel="manifest" href="/favicon/manifest.json">
-		<meta name="theme-color" content="#08050f">
+		<meta name="theme-color" content="#050608">
 	</head>
 
 	<body>
 		<a class="skip" href="#stage">Skip to content</a>
 
-		<header class="masthead">
-			<a class="masthead__mark" href="/">Hari Houdini</a>
-			<motion-freeze></motion-freeze>
-		</header>
+		<button class="back" type="button" hidden>Back to the cube</button>
 
-		<main id="stage" class="stage" tabindex="-1">
-			<hero-splat></hero-splat>
+		<main id="stage" class="stage stage--base" tabindex="-1">
+			<portal-base></portal-base>
 		</main>
 
-		<footer class="corner">
-			<social-dial></social-dial>
-		</footer>
+		<boot-veil></boot-veil>
 
 		<script type="module" src="./src/main.ts"></script>
 	</body>

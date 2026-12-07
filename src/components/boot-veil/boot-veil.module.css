@@ -40,20 +40,6 @@
 	opacity: 0;
 }
 
-/* The name stands where the page's own mark will be. */
-.boot__name {
-	position: absolute;
-	top: 0.75rem;
-	left: var(--gutter);
-	/* Centred in a row as tall as the header's buttons, as the mark there is. */
-	display: flex;
-	align-items: center;
-	min-height: 2.75rem;
-	margin: 0;
-	font: 400 1.6rem / 1.4 var(--font-scrawl);
-	transition: opacity 0.6s linear 1.35s;
-}
-
 .boot__meter {
 	position: absolute;
 	top: calc(50% + 2rem);
@@ -88,7 +74,6 @@
 	line-height: 1.25em;
 }
 
-.boot--leaving .boot__name,
 .boot--leaving .boot__meter {
 	opacity: 0;
 }

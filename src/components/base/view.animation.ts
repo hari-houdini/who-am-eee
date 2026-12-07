@@ -36,12 +36,11 @@ import {
 import { BLIT_FS } from "./room.const";
 
 /**
- * Drag, arrow keys and face buttons that turn and tilt the cube, and the ways
- * through a face: pressing that face of the cube, the button naming the space,
- * the Enter key, or pressing the name of the face already shown.
+ * Drag and arrow keys that turn and tilt the cube, and the ways through a face:
+ * pressing that face of the cube, or the Enter key.
  *
  * @param canvas - Receives drags.
- * @param root - Shadow root holding the face buttons.
+ * @param root - Shadow root, with the line that says which face is shown.
  * @param config - Face names, resting tilt and tilt range.
  * @returns `step` and `look`, called once a frame, `faceAt` and `faceUnder`
  * to ask what face a point is on, `awake` and `destroy`.
@@ -53,15 +52,7 @@ function createTurning(
 ) {
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	const range = config.tilt;
-	const buttons = Array.from(
-		root.querySelectorAll<HTMLButtonElement>(".hero__face"),
-	);
-	for (const [index, button] of buttons.entries()) {
-		button.textContent = config.spaces[index] ?? "";
-	}
-	const hint = root.querySelector(".hero__hint");
-	if (hint) hint.textContent = "Drag to walk round. Press the cube to go in.";
-	const door = root.querySelector<HTMLButtonElement>(".hero__enter");
+	const facing = root.querySelector(".hero__facing");
 
 	let orbit: Orbit = { yaw: FACE_TILT, spin: 0, goal: null, idle: 0 };
 	let tilt: Tilt = { pitch: config.pitch, idle: 0 };
@@ -83,7 +74,7 @@ function createTurning(
 	}
 
 	/** The camera of the last picture drawn, which a press is judged against. */
-	let seen: (Sight & { fit: number; shift: number; lift: number }) | undefined;
+	let seen: (Sight & { fit: number; lift: number }) | undefined;
 
 	/**
 	 * The face at a point of the picture, in the stage pointer's measure: the one
@@ -92,7 +83,7 @@ function createTurning(
 	 */
 	const faceAt = (x: number, y: number): number | null => {
 		if (!seen) return null;
-		const ray = eyeRay(seen, x / seen.fit + seen.shift, y / seen.fit);
+		const ray = eyeRay(seen, x / seen.fit, y / seen.fit);
 		const face = faceHit(ray, seen.lift);
 		return face === -1 ? facingFace(orbit.yaw) : face;
 	};
@@ -102,8 +93,12 @@ function createTurning(
 
 	/** Whether the cube, not a space, is what the visitor is steering. */
 	const awake = (): boolean => passage.progress === 0;
-	const still = (): boolean =>
-		reduced.matches || document.documentElement.hasAttribute("data-frozen");
+	const still = (): boolean => reduced.matches;
+	/** Whether a key was meant for the cube and not for a button or link. */
+	const meant = (event: Event): boolean => {
+		const target = event.composedPath()[0];
+		return target === document.body || target === canvas;
+	};
 
 	const redraw = (): void => {
 		dispatchEvent(new Event(REDRAW_EVENT));
@@ -199,7 +194,7 @@ function createTurning(
 		(event) => {
 			if (!awake() || passage.progress > 0) return;
 			// A focused button or link keeps the Enter key for itself.
-			if (event.key === "Enter" && event.composedPath()[0] === document.body) {
+			if (event.key === "Enter" && meant(event)) {
 				enter(facingFace(orbit.yaw));
 				return;
 			}
@@ -215,20 +210,6 @@ function createTurning(
 		},
 		{ signal },
 	);
-	for (const [index, button] of buttons.entries()) {
-		button.addEventListener(
-			"click",
-			() => {
-				const goal = faceYaw(index, orbit.yaw);
-				if (Math.abs(goal - orbit.yaw) < 0.25) enter(index);
-				else turnTo(goal);
-			},
-			{ signal },
-		);
-	}
-	door?.addEventListener("click", () => enter(facingFace(orbit.yaw)), {
-		signal,
-	});
 	const retreat = (): void => {
 		if (passage.progress === 0) return;
 		passage = still()
@@ -291,7 +272,7 @@ function createTurning(
 			(event) => {
 				if (event.code !== "Space" || passage.progress < 1) return;
 				// A focused button or link keeps the space bar for itself.
-				if (event.composedPath()[0] !== document.body) return;
+				if (!meant(event)) return;
 				event.preventDefault();
 				held = down;
 			},
@@ -303,7 +284,7 @@ function createTurning(
 		awake,
 		faceAt,
 		faceUnder,
-		look(view: Sight & { fit: number; shift: number; lift: number }): void {
+		look(view: Sight & { fit: number; lift: number }): void {
 			seen = view;
 		},
 		step(
@@ -329,16 +310,10 @@ function createTurning(
 					turnTo(goal);
 				}
 			}
-			root.host.toggleAttribute("data-passing", passage.progress > 0);
 			const face = passage.progress > 0 ? passage.face : facingFace(orbit.yaw);
 			if (face !== shown) {
 				shown = face;
-				if (door) {
-					door.textContent = `Step into ${config.spaces[face] ?? ""}`;
-				}
-				for (const [index, button] of buttons.entries()) {
-					button.setAttribute("aria-pressed", String(index === face));
-				}
+				if (facing) facing.textContent = `Facing ${config.spaces[face] ?? ""}`;
 			}
 			const square = squareYaw(face, orbit.yaw);
 			// `yaw` here is the walking camera's turn, zero where it started.

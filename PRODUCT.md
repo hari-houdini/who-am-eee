@@ -25,12 +25,11 @@ Bun runtime, no framework.
 
 ## Capabilities and Constraints
 
-- Current stage: the previous frontend is being replaced from scratch. The first
-  page holds only the chosen hero (the Scribble variation of Splat).
-  The base of the site is at `/base`: a cube whose four side faces are portals
+- Current stage: the previous frontend is being replaced from scratch. The home
+  page, `/`, is a cube whose four side faces are portals
   into non-Euclidean spaces. The chosen version is "Corona": a frameless cube of
   perfectly clean mirrors over a black velvet floor, in smoke, with searching lights and a
-  ring of fire to every quarter, in a dark and a light background. The four faces
+  ring of fire to every quarter, in a dark background only. The four faces
   are the way into the four settled spaces (Gate, Eclipse, Prism, Lightspeed):
   each shows the real, live space (not a likeness), and pressing the cube flies
   the visitor into it with no cut, fade or loading step, so that the four spaces
@@ -46,10 +45,12 @@ Bun runtime, no framework.
   scenery is "Nerve": filaments of light in the folds and a web in the sky; hover
   joins the cursor to the cube, and a press fires a pulse its doors answer.
   How the hero joins the base is the owner's to define.
-  "Hari Houdini, Senior Web Engineer" stands in the landscape as constellation
-  lettering: upright on the floor behind the cube, just short of the far lamps and
-  ring of fire. It is unseen on arrival and found by panning round the cube, with
-  no intro animation and no shadow or reflection.
+  "Hari Houdini, Senior Web Engineer" is unseen on arrival and revealed by
+  hovering anywhere outside the cube (after the Inspira UI text hover effect),
+  with shafts of light thrown from the letters (after the flare example at
+  vgpu.sh). The chosen design is Hairline: a single thread of white light, very
+  widely set, with one slow glint crossing it, the name above the cube and the
+  designation below. Rim and every other design tried were removed.
   Abstract space (`/space`) is the second destination being designed. The deep
   ocean (`/ocean`) was discarded. Of the first five spaces the owner kept Gate,
   Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one

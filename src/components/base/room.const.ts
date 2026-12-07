@@ -29,8 +29,7 @@ in vec2 vUv;
 out vec4 color;
 uniform float uAspect, uFit, uTime, uPitch, uYaw, uHalf, uFloor, uLift;
 uniform vec2 uLamp;
-uniform highp int uPale;
-uniform float uSmoke, uHorizon, uShift;
+uniform float uSmoke, uHorizon;
 uniform float uDist, uRise, uHover, uDive;
 uniform int uChosen, uHot;
 uniform vec3 uDeep, uShade, uGlow, uGlowDir;
@@ -159,20 +158,12 @@ vec3 sky(vec3 d) {
 	vec3 centre = normalize(quarter + vec3(0.0, d.z < -abs(d.x) ? uGlowDir.y : 0.13, 0.0));
 	float off = length(d - centre) - 0.21;
 	float lit = corona(off, cloud, c);
-	col = mix(col, uDeep, (1.0 - smoothstep(-0.09, 0.0, off)) * (uPale == 1 ? 0.0 : 0.8));
-	if (uPale == 1) {
-		/*
-		 * Dusk behind the viewer and overhead, where only the mirrors look, so a
-		 * perfect mirror reads as chrome against the bright sky beyond it.
-		 */
-		float behind_ = max(smoothstep(-0.35, 0.8, unwalk(d).z), smoothstep(0.2, 0.8, d.y));
-		col = mix(col, uShade * (0.22 + 0.45 * cloud), behind_ * 0.92);
-	}
+	col = mix(col, uDeep, (1.0 - smoothstep(-0.09, 0.0, off)) * 0.8);
 	float level = d.y - uGlowDir.y;
 	lit += uHorizon * exp(-abs(level) * 11.0) * (0.35 + cloud);
 	col = mix(col, uGlow, clamp(lit, 0.0, 1.0));
 	/* The heart of the light burns past its own colour. */
-	col += uPale == 1 ? 0.0 : max(lit - 0.9, 0.0) * 0.35;
+	col += max(lit - 0.9, 0.0) * 0.35;
 	return col;
 }
 
@@ -202,7 +193,7 @@ vec4 wisps(vec3 o, vec3 d, float tmax, vec3 centre, vec2 away) {
 		float a = 1.0 - exp(-thick * STEP * 1.25);
 		vec3 back = p - behind;
 		float lit = exp(-dot(back, back) * 0.45);
-		vec3 tone = mix(uShade * (uPale == 1 ? 1.05 : 1.15), uGlow, clamp(lit * 0.85, 0.0, 1.0));
+		vec3 tone = mix(uShade * 1.15, uGlow, clamp(lit * 0.85, 0.0, 1.0));
 		sum.rgb += (1.0 - sum.a) * a * tone;
 		sum.a += (1.0 - sum.a) * a;
 		if (sum.a > 0.95) break;
@@ -221,12 +212,11 @@ vec2 seenAt(vec3 p) {
 	float cp = cos(uPitch), sp = sin(uPitch);
 	vec3 s = vec3(c.x, cp * c.y - sp * c.z, sp * c.y + cp * c.z);
 	vec2 screen = s.xy * ${LENS.toFixed(2)} / max(uDist - s.z, 0.004);
-	return vec2((screen.x - uShift) * uFit / uAspect, screen.y * uFit) * 0.5 + 0.5;
+	return vec2(screen.x * uFit / uAspect, screen.y * uFit) * 0.5 + 0.5;
 }
 
 void main() {
 	vec2 screen = (vUv * 2.0 - 1.0) * vec2(uAspect, 1.0) / uFit;
-	screen.x += uShift;
 	/* A level ray from a level eye divides nothing by nothing. */
 	screen.y += 1e-5;
 	/* Past the face there is no cube left to trace. */
@@ -244,11 +234,10 @@ void main() {
 	o = walk(o);
 	d = walk(d);
 	vec3 eye = o, first = d;
-	bool pale = uPale == 1;
 
 	vec3 result = vec3(0.0);
 	vec3 carry = vec3(1.0);
-	/* Beams and lamp light, kept apart: on a pale sky they stain, not add. */
+	/* Beams and lamp light, added once the surfaces are known. */
 	vec3 shafts = vec3(0.0);
 	float travelled = 0.0;
 	float reachFirst = 30.0;
@@ -320,20 +309,14 @@ void main() {
 		break;
 	}
 
-	float most = max(shafts.r, max(shafts.g, shafts.b));
-	if (pale) {
-		vec3 hue = shafts / max(most, 1e-4);
-		result = mix(result, hue * 0.86 + 0.1, clamp(most * 0.8, 0.0, 0.78));
-	} else {
-		result += shafts;
-	}
+	result += shafts;
 	vec4 smoke = wisps(eye, first, reachFirst, centre, screen - uLamp);
 	result = mix(result, smoke.rgb + (1.0 - smoke.a) * result, near);
 
-	result += (pale ? vec3(0.0) : vec3(0.55, 0.5, 0.75)) * exp(-dot(screen - uLamp, screen - uLamp) * 11.0) * 0.035 * near;
+	result += vec3(0.55, 0.5, 0.75) * exp(-dot(screen - uLamp, screen - uLamp) * 11.0) * 0.035 * near;
 	/* Only the brightest parts are rolled off, so colour stays saturated. */
 	result /= 1.0 + max(0.0, max(result.r, max(result.g, result.b)) - 0.85) * 0.8 * near;
-	result *= 1.0 - (pale ? 0.14 : 0.45) * near * pow(length(vUv - 0.5) * 1.3, 3.0);
+	result *= 1.0 - 0.45 * near * pow(length(vUv - 0.5) * 1.3, 3.0);
 	result += (hash(gl_FragCoord.xy + fract(uTime) * 31.0) - 0.5) * 0.022 * near;
 	color = vec4(result, 1.0);
 }`;
@@ -348,8 +331,7 @@ precision highp float;
 uniform float uTime, uPitch, uYaw, uHalf, uLift, uFloor, uAspect, uFit, uPixel, uStir;
 uniform vec4 uPointer;
 uniform int uMirror;
-uniform float uShift, uDist, uRise;
-uniform highp int uPale;
+uniform float uDist, uRise;
 out vec3 vColor;
 ${LAMPS_GLSL}
 ${DOOR_GLSL}
@@ -453,7 +435,6 @@ void main() {
 			} else {
 				vec2 on = vec2(dot(q, vec3(face.z, 0.0, -face.x)), q.y) / uHalf;
 				seen = max(abs(on.x), abs(on.y)) < 0.96 && doorway(on) > 0.075;
-				if (uPale == 1) seen = false;
 				dim = 0.8;
 			}
 		}
@@ -467,30 +448,24 @@ void main() {
 		gl_PointSize = 0.0;
 		return;
 	}
-	gl_Position = vec4((s.x - uShift * depth) * uFit / uAspect, s.y * uFit, 0.0, depth);
+	gl_Position = vec4(s.x * uFit / uAspect, s.y * uFit, 0.0, depth);
 	float size = rand(i + 0.9);
 	gl_PointSize = uPixel * (size > 0.988 ? 5.0 : 0.8 + size * 1.3) / depth;
 	vec3 glint = uTone[int(mod(i, float(uCount)))];
 	vec3 beamed = caught(p);
-	if (uPale == 1) {
-		/* On a pale sky the specks are ash, taking a tint from any beam. */
-		vColor = mix(vec3(0.14, 0.13, 0.18), glint * 0.75, clamp(max(beamed.r, beamed.g) + stirred, 0.0, 1.0));
-	} else {
-		/* Dust shows where a beam passes through it. */
-		vColor = (beamed * 2.1 + vec3(0.09, 0.075, 0.13) + glint * stirred * 0.9) * dim * (size > 0.988 ? 0.4 : 1.0);
-	}
+	/* Dust shows where a beam passes through it. */
+	vColor = (beamed * 2.1 + vec3(0.09, 0.075, 0.13) + glint * stirred * 0.9) * dim * (size > 0.988 ? 0.4 : 1.0);
 }`;
 
 /** Round soft sprite. */
 const MOTE_FS = `#version 300 es
 precision mediump float;
-uniform highp int uPale;
 in vec3 vColor;
 out vec4 color;
 void main() {
 	float d = length(gl_PointCoord - 0.5) * 2.0;
 	float soft = 1.0 - smoothstep(0.3, 1.0, d);
-	color = uPale == 1 ? vec4(vColor, soft * 0.55) : vec4(vColor * soft, 1.0);
+	color = vec4(vColor * soft, 1.0);
 }`;
 
 /** Copies the offscreen picture to the canvas. */

@@ -14,15 +14,14 @@ import {
 	type Program,
 } from "../../shared/utils/webgl.utils";
 import { BASE, FACE_TILT } from "./base.const";
-import type { Light, Sky, Theme, Triple } from "./base.types";
+import type { Light, Triple } from "./base.types";
 import { createGround } from "./ground.animation";
-import { constellation, stanceOf } from "./lettering.animation";
 import { spaceView } from "./passage.animation";
 import { lightRig, SPREAD } from "./rig.animation";
 import { BLIT_FS, MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
 import { smokeNoise } from "./smoke.animation";
+import { createTitle } from "./title.animation";
 import { createSurface, createTurning } from "./view.animation";
-import { SWARM_FS, SWARM_VS } from "./words.const";
 
 /** Particles in the air; each is drawn again in every mirror. */
 const MOTES = 5000;
@@ -46,24 +45,6 @@ const SPILL: readonly Triple[] = [
 	[0.3, 1, 0.7],
 	[0.85, 0.2, 0.85],
 ];
-
-/**
- * Puts the constellation's particles on the GPU.
- *
- * @param gl - Context.
- * @param homes - Four numbers a particle, from {@link constellation}.
- * @returns What to bind, and how many to draw.
- */
-function uploadStars(gl: WebGL2RenderingContext, homes: Float32Array) {
-	const array = gl.createVertexArray();
-	gl.bindVertexArray(array);
-	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-	gl.bufferData(gl.ARRAY_BUFFER, homes, gl.STATIC_DRAW);
-	gl.enableVertexAttribArray(0);
-	gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
-	gl.bindVertexArray(null);
-	return { array, count: homes.length / 4 };
-}
 
 /**
  * Lays the lamps out as the shaders read them.
@@ -152,7 +133,7 @@ function report(step: BootStep): void {
  * The cube with a different space behind each side, traced with real
  * reflections.
  *
- * @param context - WebGL context and the shadow root with the face buttons.
+ * @param context - WebGL context and the shadow root.
  * @returns The scene.
  */
 function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
@@ -164,12 +145,15 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	const motes = createProgram(gl, MOTE_VS, MOTE_FS);
 	const empty = gl.createVertexArray();
 	const surface = createSurface(gl, 0.85);
-	const swarm = createProgram(gl, SWARM_VS, SWARM_FS);
-	const stars = uploadStars(gl, constellation());
 	const turning = createTurning(canvas, root, BASE);
 	const length = Math.hypot(...BASE.glow) || 1;
 	const glow = BASE.glow.map((v) => v / length) as [number, number, number];
 	const smoke = uploadSmoke(gl);
+	const title = createTitle(
+		gl,
+		canvas,
+		(x, y) => turning.faceAt(x, y) !== null,
+	);
 	const blit = createProgram(gl, FULLSCREEN_VS, BLIT_FS);
 	const host = root.host as HTMLElement & { worlds?: WorldsFactory };
 	let worlds: Worlds | null = null;
@@ -196,6 +180,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			);
 			pixel = Math.max(1.1, Math.min(width, height * 1.6) / 950);
 			surface.resize(width, height);
+			title.resize(width, height);
 			// The spaces are drawn at the same fineness as the room around them.
 			size = [width * 0.85, height * 0.85];
 			worlds?.resize(...size);
@@ -216,8 +201,6 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			const frame = fit + (1 - fit) * enter;
 			const lift = BASE.lift + Math.sin(time * 0.7) * BASE.bob;
 			const rise = lift * pose.turn;
-			const stance = stanceOf(yaw, pitch, aspect / fit);
-			const shift = stance.shift * (1 - enter);
 			const lens = {
 				yaw: pose.yaw,
 				pitch,
@@ -225,7 +208,6 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				rise,
 				lift,
 				fit: frame,
-				shift,
 			};
 			const viewOf = (face: number) =>
 				spaceView(face, lens, face === pose.face ? dive : undefined);
@@ -234,13 +216,12 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			const eye = pose.yaw + pitch + pose.dist;
 			const moving = Math.abs(eye - lastEye) > 0.0015;
 			lastEye = eye;
-			const frozen = document.documentElement.hasAttribute("data-frozen");
 			const input = {
 				x: pointer.x / aspect,
 				y: pointer.y,
 				active: !pointer.auto,
 				held: pose.held,
-				frozen,
+				frozen: false,
 			};
 			const cold = [pose.face, 0, 1, 2, 3].find((face) => !warmed.has(face));
 			if (worlds && cold !== undefined) {
@@ -300,19 +281,14 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 					dist: pose.dist,
 					rise,
 					fit: frame,
-					shift,
 				},
 				BASE.floor,
 			);
 			const lights = lightRig(time);
 			const lamps = packLights(lights);
-			const theme: Theme =
-				document.documentElement.dataset.theme === "light" ? "light" : "dark";
-			const pale = theme === "light" ? 1 : 0;
-			const colours: Sky = BASE.sky[theme];
-			// The cursor, where it falls in the slid picture.
+			// The cursor, where it falls in the picture.
 			const cursor: readonly [number, number] = [
-				pointer.x / frame + shift,
+				pointer.x / frame,
 				pointer.y / frame,
 			];
 			// The door a press would go into wakes under the cursor.
@@ -326,7 +302,6 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				canvas.style.cursor = over === null ? "" : "pointer";
 			}
 			const shared = (program: Program): void => {
-				gl.uniform1f(program.at("uShift"), shift);
 				gl.uniform1f(program.at("uAspect"), aspect);
 				gl.uniform1f(program.at("uFit"), frame);
 				gl.uniform1f(program.at("uDist"), pose.dist);
@@ -338,7 +313,6 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				gl.uniform1f(program.at("uHalf"), BASE.half);
 				gl.uniform1f(program.at("uFloor"), BASE.floor);
 				gl.uniform1f(program.at("uLift"), lift);
-				gl.uniform1i(program.at("uPale"), pale);
 				gl.uniform4fv(program.at("uFrom[0]"), lamps.from);
 				gl.uniform4fv(program.at("uDir[0]"), lamps.dir);
 				gl.uniform3fv(program.at("uTone[0]"), lamps.tone);
@@ -367,9 +341,9 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform1f(room.at("uSmoke"), BASE.smoke);
 			gl.uniform1f(room.at("uHorizon"), BASE.horizon);
 			gl.uniform3f(room.at("uGlowDir"), ...glow);
-			gl.uniform3f(room.at("uDeep"), ...colours.deep);
-			gl.uniform3f(room.at("uShade"), ...colours.shade);
-			gl.uniform3f(room.at("uGlow"), ...colours.glow);
+			gl.uniform3f(room.at("uDeep"), ...BASE.sky.deep);
+			gl.uniform3f(room.at("uShade"), ...BASE.sky.shade);
+			gl.uniform3f(room.at("uGlow"), ...BASE.sky.glow);
 			gl.uniform2f(room.at("uLamp"), ...cursor);
 			gl.uniform1f(room.at("uHover"), wake + ground.flare * 1.6);
 			gl.uniform1i(room.at("uHot"), over ?? pose.face);
@@ -386,30 +360,27 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			gl.uniform4f(motes.at("uPointer"), ...cursor, pointer.vx, pointer.vy);
 			gl.bindVertexArray(empty);
 			gl.enable(gl.BLEND);
-			// Light adds to a dark sky; ash covers a pale one.
-			if (pale) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-			else gl.blendFunc(gl.ONE, gl.ONE);
+			gl.blendFunc(gl.ONE, gl.ONE);
 			// Past the face there is no dust of the cube's to pass.
 			for (const pass of dive < -0.012 ? PASSES : []) {
 				gl.uniform1i(motes.at("uMirror"), pass);
 				gl.drawArrays(gl.POINTS, 0, MOTES);
 			}
-			swarm.use();
-			shared(swarm);
-			gl.uniform1f(swarm.at("uPixel"), pixel);
-			gl.uniform1f(swarm.at("uStir"), pointer.auto ? 0 : 1);
-			gl.uniform3f(swarm.at("uAnchor"), ...stance.anchor);
-			// The lettering stands behind the cube, which hides it on the way in.
-			gl.uniform1f(swarm.at("uShow"), dive < -0.012 ? stance.show : 0);
-			gl.uniform4f(swarm.at("uPointer"), ...cursor, pointer.vx, pointer.vy);
-			gl.bindVertexArray(stars.array);
-			gl.drawArrays(gl.POINTS, 0, stars.count);
 			gl.disable(gl.BLEND);
 			gl.bindVertexArray(null);
+			title.draw({
+				time,
+				dt,
+				sight: { yaw: pose.yaw, pitch, dist: pose.dist, rise },
+				fit: frame,
+				lift,
+				open: !veiled && enter === 0,
+			});
 			if (count === 1) report("cube");
 		},
 		destroy() {
 			turning.destroy();
+			title.destroy();
 			ground.destroy();
 			worlds?.dispose();
 		},

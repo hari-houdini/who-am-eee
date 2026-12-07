@@ -25,7 +25,15 @@
 	cursor: grabbing;
 }
 
-.hero__title {
+/* Drawn inside the edge, where a full-screen focus ring can be seen. */
+.hero__canvas:focus-visible {
+	outline: 2px solid var(--loud);
+	outline-offset: -6px;
+}
+
+/* Heard, not seen: the page's heading, and which face is toward the visitor. */
+.hero__title,
+.hero__facing {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -35,6 +43,7 @@
 	white-space: nowrap;
 }
 
+/* Without WebGL there is no cube, and the heading is all there is to show. */
 :host([data-fallback]) .hero__title {
 	inset: 40% 0 auto;
 	width: auto;
@@ -46,134 +55,4 @@
 	text-align: center;
 	font: 400 clamp(3rem, 11vw, 6rem) / 1 var(--font-poster);
 	color: var(--bone);
-}
-
-.hero__play {
-	max-width: 34rem;
-	margin: 0;
-	font: 400 0.95rem / 1.3 var(--font-poster);
-	text-align: center;
-	text-wrap: balance;
-	color: var(--loud);
-	text-shadow: 0 1px 8px var(--halo);
-}
-
-.hero__faces {
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	display: grid;
-	justify-items: center;
-	gap: 0.4rem;
-	padding: 2.5rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
-	background: linear-gradient(
-		transparent,
-		rgb(var(--veil) / var(--footing)) var(--footing-at)
-	);
-	pointer-events: none;
-}
-
-.hero__hint {
-	margin: 0;
-	font: 400 0.95rem / 1.3 var(--font-poster);
-	color: var(--quiet);
-	text-shadow: 0 1px 8px var(--halo);
-}
-
-.hero__list {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0 clamp(0.25rem, 2vw, 1.5rem);
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.hero__face {
-	min-height: 2.75rem;
-	padding: 0.4rem 0.6rem;
-	border: 0;
-	border-bottom: 1px solid transparent;
-	background: none;
-	font: 400 1.05rem / 1.3 var(--font-poster);
-	color: var(--quiet);
-	text-shadow: 0 1px 8px var(--halo);
-	cursor: pointer;
-	pointer-events: auto;
-	transition:
-		color 0.2s ease-out,
-		border-color 0.2s ease-out;
-}
-
-.hero__face:hover {
-	color: var(--loud);
-}
-
-.hero__face[aria-pressed="true"] {
-	border-bottom-color: currentcolor;
-	color: var(--loud);
-}
-
-.hero__enter {
-	min-height: 2.75rem;
-	padding: 0.4rem 1.4rem;
-	border: 1px solid var(--quiet);
-	border-radius: 999px;
-	background: rgb(var(--veil) / 0.6);
-	font: 400 1.1rem / 1.3 var(--font-poster);
-	color: var(--loud);
-	cursor: pointer;
-	pointer-events: auto;
-	transition:
-		border-color 0.2s ease-out,
-		transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero__enter:hover {
-	border-color: var(--loud);
-	transform: translateY(-2px);
-}
-
-.hero__enter:focus-visible,
-.hero__face:focus-visible {
-	outline: 2px solid var(--loud);
-	outline-offset: 2px;
-}
-
-:host([data-fallback]) .hero__faces {
-	display: none;
-}
-
-/* The cube's own controls stand aside on the way in. */
-.hero__faces {
-	transition:
-		opacity 0.35s ease-out,
-		visibility 0.35s;
-}
-
-:host([data-passing]) .hero__faces {
-	opacity: 0;
-	visibility: hidden;
-}
-
-/* Short windows keep the face names and drop the hint. */
-@media (max-height: 30rem) {
-	.hero__hint,
-	.hero__play {
-		display: none;
-	}
-
-	.hero__faces {
-		padding-top: 1rem;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.hero__enter,
-	.hero__face,
-	.hero__faces {
-		transition: none;
-	}
 }

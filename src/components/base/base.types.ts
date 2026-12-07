@@ -1,10 +1,7 @@
 /** A point or colour as three numbers. */
 type Triple = readonly [number, number, number];
 
-/** Dark or light background. */
-type Theme = "dark" | "light";
-
-/** The colours of the sky in one theme. */
+/** The colours of the sky. */
 type Sky = {
 	/** Where the smoke is thinnest. */
 	deep: Triple;
@@ -49,8 +46,8 @@ type BaseConfig = {
 	glow: Triple;
 	/** Strength of the band of light along the horizon. */
 	horizon: number;
-	/** Sky colours, dark and light. */
-	sky: Readonly<Record<Theme, Sky>>;
+	/** Sky colours. */
+	sky: Sky;
 	/** Lowest and highest camera tilt a visitor may choose. */
 	tilt: readonly [number, number];
 	/** How far the idle view sways, where the full range is too much. */
@@ -79,4 +76,4 @@ type Orbit = {
 	idle: number;
 };
 
-export type { BaseConfig, Light, Orbit, Sky, Theme, Tilt, Triple };
+export type { BaseConfig, Light, Orbit, Sky, Tilt, Triple };

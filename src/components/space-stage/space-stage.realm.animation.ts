@@ -201,7 +201,7 @@ function createRealm(renderer: WebGLRenderer, id: SpaceId): Realm {
 		const { elements } = camera.projectionMatrix;
 		elements[0] = (elements[0] ?? 1) * view.fit;
 		elements[5] = (elements[5] ?? 1) * view.fit;
-		elements[8] = (view.shift * view.fit) / camera.aspect;
+		elements[8] = 0;
 		// Short of the face, what lies between the eye and the opening is cut.
 		if (view.short > 0.02) {
 			clip.setFromNormalAndCoplanarPoint(heading3, door);
