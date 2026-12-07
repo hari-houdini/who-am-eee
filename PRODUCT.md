@@ -1,0 +1,79 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary: people at games, interactive and creative studios who judge a portfolio
+by its craft. The site itself is part of the evidence.
+
+## Product Purpose
+
+The personal portfolio of Hari Houdini (Hari Hara Sudhan Shaktivel), a web
+engineer. The guiding idea, in the owner's words: "What if Jinx had a portfolio
+site". Success is a studio visitor remembering the site and wanting to see the
+work.
+
+## Positioning
+
+A web engineer who builds the spectacle by hand: native web components and the
+Bun runtime, no framework.
+
+## Capabilities and Constraints
+
+- Current stage: the previous frontend is being replaced from scratch. The first
+  page holds only the chosen hero (the Scribble variation of Splat).
+  The base of the site is at `/base`: a cube whose four side faces are portals
+  into non-Euclidean spaces. The chosen version is "Corona": a frameless cube of
+  perfectly clean mirrors over still water, in smoke, with searching lights and a
+  ring of fire to every quarter, in a dark and a light background. How portals
+  work and how the hero joins the base are the owner's to define.
+  "Hari Houdini, Senior Web Engineer" stands in the landscape as constellation
+  lettering: upright on the water behind the cube, just short of the far lamps and
+  ring of fire. It is unseen on arrival and found by panning round the cube, with
+  no intro animation and no shadow or reflection.
+  Abstract space (`/space`) is the second destination being designed. The deep
+  ocean (`/ocean`) was discarded. Of the first five spaces the owner kept Gate,
+  Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one
+  variation and all others were removed: Gate is Mosaic (a canyon of
+  damascus-pattern diamond-mosaic blocks and a polished slit door), Eclipse is
+  Gargantua (a ray-traced black hole after the optimized black hole at vgpu.sh),
+  and Prism is Ribbon (a thin hyper-real glass blade wrung through several turns
+  and tumbling, after the glass sculpture example at vgpu.sh, lit only by the
+  scene's own lights, with no beam and no rainbow on the water, at the end of an
+  avenue of iridescent slabs in cold cyan and lime light). The owner likes the
+  cursor stirring the water. How the cube leads into it is the owner's to define.
+
+## Brand Commitments
+
+- Name: "Hari Houdini".
+- Voice: dry, self-deprecating first-person humour.
+- Aesthetic pinned by the owner: Arcane (League of Legends), Jinx; 3D, rich,
+  graphics-intensive; particles that flow with the cursor.
+- No Riot Games artwork, logos or character likeness. Jinx is evoked through her
+  world, with original code-drawn art only.
+
+## Evidence on Hand
+
+- Senior Web Engineer at Pixel Toys, 2022 to present.
+- Zoho Corporation, 2018 to 2021.
+- MSc Management of Information Systems and Digital Innovation, Warwick Business
+  School, 2021 to 2022.
+- B.E. Electronics and Communication Engineering, Anna University, 2014 to 2018.
+- Side projects (unfinished): Gone Bad, Me Portfolio, Yo Mama.
+  `github.com/hari-houdini`.
+- No testimonials, awards or client list: do not invent any.
+
+## Product Principles
+
+- The work is the proof: the page demonstrates the engineering.
+- Spectacle never hides who this is.
+- Honest about unfinished things; jokes are at the owner's own expense.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA (from `CLAUDE.md`), including a reduced-motion fallback.

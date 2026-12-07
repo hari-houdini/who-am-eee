@@ -1,0 +1,339 @@
+:host {
+	display: block;
+	width: var(--fab);
+	height: var(--fab);
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.dial {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+/* Dims the wall around the open dial while leaving the bomb clear. */
+.dial::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 52rem;
+	height: 52rem;
+	background: radial-gradient(
+		closest-side,
+		transparent 15%,
+		rgb(8 5 15 / 0.88) 30%,
+		rgb(8 5 15 / 0.7) 60%,
+		transparent
+	);
+	opacity: 0;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	transition: opacity 0.3s ease-out;
+}
+
+.dial--open::before {
+	opacity: 1;
+}
+
+.dial__bomb {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+	touch-action: none;
+}
+
+.dial__bomb:focus-visible {
+	outline: 3px solid var(--acid);
+	outline-offset: 4px;
+}
+
+.dial__still {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	pointer-events: none;
+}
+
+/* A drawn bomb for when the particle one is not running. */
+.dial__still {
+	stroke: var(--pink);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.dial__still circle {
+	fill: var(--ink);
+}
+
+:host([data-live]) .dial__still {
+	display: none;
+}
+
+.dial__tag {
+	position: absolute;
+	right: calc(100% + 0.5rem);
+	bottom: 0;
+	margin: 0;
+	font: 400 1.25rem / 1 var(--font-scrawl);
+	color: var(--acid);
+	white-space: nowrap;
+	text-shadow: 0 2px 10px var(--ink);
+	transform: rotate(-6deg);
+	pointer-events: none;
+}
+
+.dial--open .dial__tag {
+	visibility: hidden;
+}
+
+.dial__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A single shockwave leaves the bomb as the dial opens. */
+.dial__shock {
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--cyan);
+	border-radius: 50%;
+	box-shadow: 0 0 18px var(--cyan);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.dial--open .dial__shock {
+	animation: shock 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shock {
+	from {
+		opacity: 0.9;
+		transform: scale(0.8);
+	}
+
+	to {
+		opacity: 0;
+		transform: scale(3.2);
+	}
+}
+
+/* Each item sits at --x, --y from the bomb; links fly out from it. */
+.dial__item {
+	--x: 0rem;
+	--y: 0rem;
+	--paint: var(--pink);
+	--delay: 0s;
+	position: absolute;
+	top: calc(50% + var(--y));
+	left: calc(50% + var(--x));
+	width: 4.75rem;
+	height: 4.75rem;
+	margin: -2.375rem 0 0 -2.375rem;
+	pointer-events: none;
+}
+
+.dial__item:nth-child(1) {
+	--y: -9.5rem;
+}
+
+.dial__item:nth-child(2) {
+	--x: -5.6rem;
+	--y: -13.9rem;
+	--paint: var(--cyan);
+	--delay: 0.04s;
+}
+
+.dial__item:nth-child(3) {
+	--x: -7.3rem;
+	--y: -7.6rem;
+	--paint: var(--acid);
+	--delay: 0.08s;
+}
+
+.dial__item:nth-child(4) {
+	--x: -13.8rem;
+	--y: -6rem;
+	--paint: var(--bone);
+	--delay: 0.12s;
+}
+
+.dial__item:nth-child(5) {
+	--x: -10rem;
+	--y: -0.4rem;
+	--paint: #ffb11f;
+	--delay: 0.16s;
+}
+
+.dial__link {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	color: var(--paint);
+	visibility: hidden;
+	opacity: 0;
+	transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)) scale(0.2);
+	pointer-events: auto;
+	transition:
+		transform 0.2s ease-in,
+		opacity 0.2s ease-in,
+		visibility 0s linear 0.2s;
+}
+
+.dial--open .dial__link {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	transition:
+		transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) var(--delay),
+		opacity 0.2s ease-out var(--delay),
+		visibility 0s;
+}
+
+.dial__link:focus-visible {
+	outline: 3px solid var(--bone);
+	outline-offset: 4px;
+}
+
+.dial__shape {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: var(--ink);
+	stroke: var(--paint);
+	stroke-width: 2.2;
+	stroke-linejoin: round;
+	filter: drop-shadow(0 0 6px var(--paint));
+}
+
+.dial__loop {
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+}
+
+.dial--open .dial__loop {
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 0.7s ease-out var(--delay);
+}
+
+/* Electricity on the border: switches on once the scribble is drawn. */
+.dial__charge {
+	fill: none;
+	stroke-linecap: round;
+	opacity: 0;
+}
+
+.dial--open .dial__charge {
+	opacity: 1;
+	transition: opacity 0.2s ease-out calc(var(--delay) + 0.35s);
+}
+
+.dial__surge {
+	stroke: #fff;
+	stroke-width: 2;
+	stroke-dasharray: 4 21;
+	opacity: 0.6;
+}
+
+.dial__crack {
+	stroke: var(--paint);
+	stroke-width: 0.9;
+	opacity: 0;
+}
+
+.dial__crack:nth-of-type(2) {
+	opacity: 0.6;
+}
+
+.dial--open .dial__surge {
+	animation: surge 3.2s linear infinite;
+}
+
+.dial--open .dial__crack {
+	animation: crackle 1.2s steps(1) infinite;
+}
+
+.dial--open .dial__crack:nth-of-type(3) {
+	animation-delay: -0.8s;
+}
+
+.dial--open .dial__crack:nth-of-type(4) {
+	animation-delay: -0.4s;
+}
+
+@keyframes surge {
+	to {
+		stroke-dashoffset: -100;
+	}
+}
+
+@keyframes crackle {
+	0% {
+		opacity: 0.6;
+	}
+
+	33.4% {
+		opacity: 0;
+	}
+}
+
+.dial__icon {
+	position: relative;
+	width: 1.9rem;
+	height: 1.9rem;
+	fill: currentcolor;
+	fill-rule: evenodd;
+	transition: transform 0.2s ease-out;
+}
+
+.dial__link:hover .dial__icon,
+.dial__link:focus-visible .dial__icon {
+	transform: scale(1.2) rotate(-6deg);
+}
+
+.dial__menu--frozen .dial__surge,
+.dial__menu--frozen .dial__crack {
+	animation-play-state: paused;
+}
+
+@media (max-width: 40rem) {
+	.dial__tag {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dial__link,
+	.dial--open .dial__link,
+	.dial::before,
+	.dial--open .dial__charge,
+	.dial--open .dial__loop {
+		transition: none;
+	}
+
+	.dial--open .dial__surge,
+	.dial--open .dial__crack,
+	.dial--open .dial__shock {
+		animation: none;
+	}
+
+	.dial__link {
+		transform: none;
+	}
+}

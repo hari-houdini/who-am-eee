@@ -1,29 +1,30 @@
 /**
- * A single portfolio project with metadata, progress tracking, and a GitHub URL.
+ * One side project, as the owner describes it.
  *
- * @remarks
- * Keys in {@link PROJECT_INFO} must match the `id` field of the corresponding
- * `Card` entry in `hyper.const.ts` (e.g. `'PROJ.REPOS.001'`).
+ * @remarks The title is split in two, set like the fighting-fish poster: a short
+ * red lead word over a large grey word.
  */
 type Project = {
-	/** Short one-line description shown as the tab panel tagline. */
+	/** Stable id for anchors and labels. */
+	slug: string;
+	/** First word of the title, set small and red. */
+	lead: string;
+	/** Rest of the title, set large. */
+	rest: string;
+	/** Word repeated huge and faint behind the title. */
+	ghost: string;
+	/** One-line summary in the owner's voice. */
 	tagline: string;
-	/** Full prose paragraph displayed in the Description tab. */
-	description: string;
-	/** Display title matching the card heading. */
-	title: string;
-	/** Year string shown in the card footer. */
-	year: string;
-	/** What was learned while building the project. */
-	learnings: string;
-	/** What the project aims to learn or complete next. */
-	aim: string;
-	/** Technology tags. */
-	tags: string[];
-	/** GitHub repository URL used by the "View on GitHub" link. */
+	/** Longer description in the owner's voice. */
+	overview: string;
+	/** When it was started, as the owner wrote it. */
+	started: string;
+	/** How far along it is, in words. */
+	built: string;
+	/** Main technologies. */
+	stack: readonly string[];
+	/** Public source repository. */
 	url: string;
-	/** Completion percentage 0–100 rendered in the circular progress ring. */
-	progress: number;
 };
 
 export type { Project };

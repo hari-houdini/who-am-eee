@@ -98,7 +98,11 @@ async function resolveDistFile(
 	pathname: string,
 	accept: string,
 ): Promise<[string, string | null, string]> {
-	const base = pathname === "/" ? `${DIST}/index.html` : `${DIST}${pathname}`;
+	// A page folder is served by its index.html.
+	const page = pathname.replace(/^(\/|\/(base|space)\/?)$/, (path) =>
+		path === "/" ? "/index.html" : `${path.replace(/\/$/, "")}/index.html`,
+	);
+	const base = `${DIST}${page}`;
 
 	// Derive MIME type from the original extension — not from the sidecar (.br/.gz)
 	// extension, which Bun would otherwise infer as application/octet-stream.
@@ -132,18 +136,6 @@ function cacheControl(pathname: string): string {
 	// cache permanently.
 	return "public, max-age=31536000, immutable";
 }
-
-/**
- * Server-pushed preload hints for the root HTML response.
- *
- * @remarks
- * `nebula.webp` is the LCP element background image. It is referenced via CSS
- * `background-image`, which the HTML parser cannot discover early. The `Link:`
- * header instructs the browser to fetch it immediately alongside the HTML,
- * reducing LCP by 400–800 ms vs. waiting for CSS paint.
- */
-const ROOT_LINK_HEADER =
-	"</images/nebula.webp>; rel=preload; as=image; fetchpriority=high";
 
 /**
  * Production static file server. Reads pre-built assets from `./dist/`,
@@ -183,7 +175,6 @@ const server = Bun.serve({
 
 		const file = Bun.file(filePath);
 		const isHtml = contentType.includes("text/html");
-		const isRoot = url.pathname === "/" || url.pathname === "/index.html";
 
 		if (!(await file.exists())) {
 			// Unknown path — serve index.html so client-side routing can take over.
@@ -207,8 +198,7 @@ const server = Bun.serve({
 		if (isHtml) {
 			// Build the uncompressed base path directly — the nonce injection
 			// requires plain text, so we never serve a compressed sidecar for HTML.
-			const basePath =
-				url.pathname === "/" ? `${DIST}/index.html` : `${DIST}${url.pathname}`;
+			const [basePath] = await resolveDistFile(url.pathname, "");
 			const nonce = generateNonce();
 			const htmlText = await Bun.file(basePath).text();
 			const injected = htmlText.replace(
@@ -220,7 +210,6 @@ const server = Bun.serve({
 				"Cache-Control": cacheControl(url.pathname),
 				"Content-Type": "text/html;charset=utf-8",
 			};
-			if (isRoot) htmlHeaders.Link = ROOT_LINK_HEADER;
 			return new Response(injected, { headers: htmlHeaders });
 		}
 

@@ -13,6 +13,8 @@ const result = await Bun.build({
     'src/main.ts',
     'src/worker.ts',
     'index.html',
+    'base/index.html',
+    'space/index.html',
     // "resources/messages_en.properties",
   ],
   outdir: 'dist',

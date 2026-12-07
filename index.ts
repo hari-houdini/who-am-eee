@@ -1,4 +1,6 @@
 import figlet from "figlet";
+import base from "./base/index.html";
+import space from "./space/index.html";
 import index from "./index.html";
 
 /**
@@ -83,7 +85,10 @@ async function servePublicFile(req: Request): Promise<Response> {
 	const headers: Record<string, string> = {
 		...SECURITY_HEADERS,
 		// Fonts and images never change path between deploys — safe to cache forever.
-		"Cache-Control": "public, max-age=31536000, immutable",
+		// Nothing under /models ships any more; kept revalidating in case one returns.
+		"Cache-Control": url.pathname.startsWith("/models/")
+			? "no-cache"
+			: "public, max-age=31536000, immutable",
 		Vary: "Accept-Encoding",
 	};
 	if (encoding !== null) {
@@ -118,12 +123,15 @@ async function serveFaviconFile(req: Request): Promise<Response> {
  * and the ASCII art `/figlet` API used by the terminal component.
  */
 const server = Bun.serve({
-	port: 3000,
+	port: Bun.env.PORT ? Number(Bun.env.PORT) : 3000,
 	routes: {
 		"/": index,
+		"/base": base,
+		"/space": space,
 		"/favicon/*": serveFaviconFile,
 		"/fonts/*": servePublicFile,
 		"/vendor/*": servePublicFile,
+		"/models/*": servePublicFile,
 		"/images/*": servePublicFile,
 		"/figlet": {
 			GET: async (req) => {

@@ -1,7 +1,0 @@
-tech-skills {
-	display: block;
-}
-
-hyper-cell [slot="hyper-cell-icon"] * {
-	fill: var(--bg);
-}

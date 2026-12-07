@@ -365,6 +365,7 @@ Adding any new package requires all of the following:
 
 - `lenis@^1.3.23` — smooth scroll with lerp control (no native CSS equivalent)
 - `figlet@^1.11.0` — ASCII art for the server-side terminal API
+- `three@^0.187.0` — WebGL renderer, planar reflector and bloom post-processing for the `/space` scene (five abstract worlds over rippling water; no Bun built-in does 3D). Dev dependency, bundled into the `/space` page only. Its JS is over the 150 KB page budget: `/space` is a `noindex` design page until one world is chosen, then it should be trimmed or split.
 
 Self-host all CDN-linked CSS/fonts where feasible to avoid loosening the CSP.
 
