@@ -1,5 +1,6 @@
 import figlet from "figlet";
 import base from "./base/index.html";
+import cards from "./cards/index.html";
 import space from "./space/index.html";
 import index from "./index.html";
 
@@ -128,6 +129,7 @@ const server = Bun.serve({
 		"/": index,
 		"/base": base,
 		"/space": space,
+		"/cards": cards,
 		"/favicon/*": serveFaviconFile,
 		"/fonts/*": servePublicFile,
 		"/vendor/*": servePublicFile,

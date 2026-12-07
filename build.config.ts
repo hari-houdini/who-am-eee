@@ -15,6 +15,7 @@ const result = await Bun.build({
     'index.html',
     'base/index.html',
     'space/index.html',
+    'cards/index.html',
     // "resources/messages_en.properties",
   ],
   outdir: 'dist',

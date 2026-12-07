@@ -50,6 +50,43 @@
 		--void-quiet: #b3a9d6;
 		--void-line: 236 230 255;
 		--void-glow: #ff4fd8;
+		--holo-graphite: #101216;
+		--holo-graphite-hi: #1a1d23;
+		--holo-line: #4a5260;
+		--holo-ink: #e9edf2;
+		--holo-quiet: #a9b1bd;
+		--holo-light: 233 237 242;
+		--holo-shade: 2 3 6;
+		--holo-violet: #a98bff;
+		--holo-pearl-a: #f6b8ff;
+		--holo-pearl-b: #7fe3ff;
+		--holo-pearl-c: #ffb0dc;
+		--holo-pearl-d: #9bffc4;
+		--holo-pearl-e: #b3a2ff;
+		--holo-garg-hi: #1c1209;
+		--holo-garg-lo: #0b0705;
+		--holo-garg-line: #6b4a30;
+		--holo-garg-a: #fff1d0;
+		--holo-garg-b: #ffb450;
+		--holo-garg-c: #ff7a2e;
+		--holo-garg-d: #ffd9a0;
+		--holo-garg-e: #e0501c;
+		--holo-mosaic-hi: #0e1a2a;
+		--holo-mosaic-lo: #04080f;
+		--holo-mosaic-line: #3d6a8a;
+		--holo-mosaic-a: #ffffff;
+		--holo-mosaic-b: #7ae6ff;
+		--holo-mosaic-c: #4aa8ff;
+		--holo-mosaic-d: #c4f4ff;
+		--holo-mosaic-e: #38c8ff;
+		--holo-ribbon-hi: #1a1230;
+		--holo-ribbon-lo: #07050f;
+		--holo-ribbon-line: #5a4a8a;
+		--holo-ribbon-a: #e0d4ff;
+		--holo-ribbon-b: #9a7bff;
+		--holo-ribbon-c: #ff9ae0;
+		--holo-ribbon-d: #7af3ff;
+		--holo-ribbon-e: #c9b8ff;
 		color-scheme: dark;
 	}
 
@@ -121,18 +158,50 @@
 
 	/* The space page is one fixed scene; the page itself never scrolls. */
 	.space-page,
-	.space-page body {
+	.space-page body,
+	.cards-page,
+	.cards-page body {
 		background: var(--void);
 	}
 
-	.space-page body {
+	.space-page body,
+	.cards-page body {
 		overflow: hidden;
 		font-family: var(--font-mono);
 	}
 
-	.space-page ::selection {
+	.space-page ::selection,
+	.cards-page ::selection {
 		background: var(--void-glow);
 		color: var(--void);
+	}
+
+	.cards {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+		padding: 5rem 0 13rem;
+		outline: none;
+	}
+
+	@media (max-width: 40rem) {
+		.cards {
+			padding-bottom: 17rem;
+		}
+	}
+
+	.cards__title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	.masthead--space {

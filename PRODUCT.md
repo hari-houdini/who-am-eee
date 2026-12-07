@@ -47,6 +47,17 @@ Bun runtime, no framework.
   scene's own lights, with no beam and no rainbow on the water, at the end of an
   avenue of iridescent slabs in cold cyan and lime light). The owner likes the
   cursor stirring the water. How the cube leads into it is the owner's to define.
+  Cards (`/cards`) is a design page, in the same spirit as `/space`: a holographic
+  card engraved across its whole face, with a picture of one of the settled spaces
+  at its centre, that turns to pearlescent foil under the pointer (after the
+  holographic card example at vgpu.sh). The owner settled on the Fan layout; the
+  other four layouts (Expand, Coverflow, Stack, Ring) were dropped. Three card designs for
+  now: Gargantua (a black hole in amber foil under rings of pull), Mosaic (a slit
+  door in a diamond lattice) and Ribbon (a wrung glass blade over waves of violet
+  foil). Each bends the Fan its own way. More designs will follow, and the cards
+  are not yet placed in the space canvases.
+  The seven cards are the owner's work, projects and study, using only the
+  evidence on hand.
 
 ## Brand Commitments
 
