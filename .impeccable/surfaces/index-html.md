@@ -117,6 +117,13 @@ per phase, with shade only behind the words. Blur is kept to the front card and
 its neighbours. The owner chose this knowing small text can wash out when a
 bright blade passes behind.
 
+Inside the Prism the three side projects are shown the same way (`<face-deck>`
+serves both faces). Asked for: the same 100% terrain frost; glass morphism, 3D,
+hyper-realistic, very abstract; a repository icon (new tab) in place of the
+number and progress in place of the label. The owner chose Crystal and had the
+rest removed: one cluster of cut glass per project, clear around it so the pane
+stays transparent, solid as far as the project is built and a faint ghost beyond.
+
 ## Direction contract
 
 THESIS: One cube that is bigger inside than out, four times over. Refuses a

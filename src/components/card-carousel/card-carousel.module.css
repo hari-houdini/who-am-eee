@@ -75,6 +75,94 @@
 	white-space: nowrap;
 }
 
+/* A card's way to its repository: a bead of glass where the number would be. */
+.carousel__repo {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: linear-gradient(
+		155deg,
+		rgb(var(--holo-light) / 0.3),
+		rgb(var(--holo-light) / 0.06) 55%,
+		rgb(var(--holo-frost-edge) / 0.22)
+	);
+	box-shadow:
+		inset 0 1px 0 rgb(var(--holo-light) / 0.75),
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.2),
+		0 0.5rem 1rem -0.35rem rgb(var(--holo-shade) / 0.8);
+	color: var(--holo-ink);
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel__repo:hover {
+	transform: scale(1.1);
+}
+
+.carousel__repo:focus-visible {
+	outline: 2px solid var(--holo-ink);
+	outline-offset: 3px;
+}
+
+.carousel__mark {
+	width: 1.35rem;
+	height: 1.35rem;
+	fill: currentcolor;
+	filter: drop-shadow(0 1px 4px rgb(var(--holo-shade) / 0.8));
+}
+
+/* Only the front card's link is live; a press on another brings it forward. */
+.carousel__item:not(.carousel__item--on) .carousel__repo {
+	pointer-events: none;
+}
+
+/* Gone from reach while the card shows its back. */
+.carousel__card[turned] .carousel__repo {
+	visibility: hidden;
+}
+
+.carousel__progress {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.4rem;
+}
+
+.carousel__figure {
+	font-size: 0.95rem;
+	letter-spacing: 0.08em;
+	font-variant-numeric: tabular-nums;
+	color: var(--holo-ink);
+}
+
+.carousel__tube {
+	display: block;
+	width: 4rem;
+	height: 0.35rem;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: rgb(var(--holo-shade) / 0.5);
+	box-shadow: inset 0 0 0 1px rgb(var(--holo-light) / 0.35);
+}
+
+.carousel__tube::after {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: currentcolor;
+	content: "";
+	transform: scaleX(var(--done, 0));
+	transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.carousel__repo {
+		transition: none;
+	}
+}
+
 .carousel--drag .carousel__item {
 	cursor: grabbing;
 }

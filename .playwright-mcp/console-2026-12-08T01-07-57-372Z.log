@@ -1,0 +1,514 @@
+[     120ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000bece45c9.js:21
+[     846ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000bece45c9.js:17073
+[  223481ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "holo-card" has already been used with this registry
+    at self.<computed>.src/components/holo-card/holo-card.element.ts (blob:http://localhost:3100/fa8bc1e3-3fa2-472e-9548-2689a6fbad9a:299:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000bece45c9.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000bece45c9.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000bece45c9.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000bece45c9.js:24:3745)
+    at blob:http://localhost:3100/fa8bc1e3-3fa2-472e-9548-2689a6fbad9a:1:28 @ http://localhost:3100/_bun/client/index-00000000bece45c9.js:24
+[  223552ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/holo-card/holo-card.art.animation.ts" is not accepted by src/components/holo-card/holo-card.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/holo-card/holo-card.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/card-carousel/card-carousel.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/gate-journey/gate-journey.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/shared/const/journey.const.ts" is not accepted by src/components/card-carousel/card-carousel.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000fec5993f.js:24
+[  223569ms] ReferenceError: import_gate_journey_module is not defined
+    at new GateJourney (http://localhost:3100/_bun/client/index-00000000fec5993f.js:42866:34)
+    at src/components/gate-journey/gate-journey.element.ts (http://localhost:3100/_bun/client/index-00000000fec5993f.js:42926:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000fec5993f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000fec5993f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000fec5993f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000fec5993f.js:63:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000fec5993f.js:88:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000fec5993f.js:134:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000fec5993f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000fec5993f.js:21:8942)
+[  223585ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000fec5993f.js:21
+[  223861ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000fec5993f.js:17073
+[  306837ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000fec5993f.js:21
+[  307839ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000fec5993f.js:21
+[  307979ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007b7a6e1a.js:21
+[  308475ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007b7a6e1a.js:17073
+[  940443ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/prism.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/cards.utils.ts" is not accepted by src/components/card-carousel/card-carousel.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000019a5d300.js:24
+[  940468ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000019a5d300.js:21
+[  940681ms] TypeError: Cannot read properties of undefined (reading 'rim')
+    at Object.buildPrism2 [as shards] (http://localhost:3100/_bun/client/index-0000000019a5d300.js:40556:41)
+    at Object.createRealm2 [as createRealm] (http://localhost:3100/_bun/client/index-0000000019a5d300.js:517:33)
+    at Object.draw (http://localhost:3100/_bun/client/index-0000000019a5d300.js:226:46)
+    at Object.frame (http://localhost:3100/_bun/client/index-0000000019a5d300.js:46259:22)
+    at step (http://localhost:3100/_bun/client/index-0000000019a5d300.js:48859:15)
+    at loop (http://localhost:3100/_bun/client/index-0000000019a5d300.js:48864:9)
+[  960851ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000018958941.js:21
+[  961106ms] TypeError: Cannot read properties of undefined (reading 'rim')
+    at Object.buildPrism2 [as shards] (http://localhost:3100/_bun/client/index-0000000018958941.js:40557:41)
+    at Object.createRealm2 [as createRealm] (http://localhost:3100/_bun/client/index-0000000018958941.js:518:33)
+    at Object.draw (http://localhost:3100/_bun/client/index-0000000018958941.js:227:46)
+    at Object.frame (http://localhost:3100/_bun/client/index-0000000018958941.js:46347:22)
+    at step (http://localhost:3100/_bun/client/index-0000000018958941.js:48947:15)
+    at loop (http://localhost:3100/_bun/client/index-0000000018958941.js:48952:9)
+[  975585ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b4b2f19f.js:21
+[  975815ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b4b2f19f.js:17074
+[  985820ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000b4b2f19f.js:21
+[  986823ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000b4b2f19f.js:21
+[  986975ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c517a56b.js:21
+[  987198ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000c517a56b.js:17074
+[ 1031423ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/07da00e9-e871-4332-b342-c5312eea5bfc:1277:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000c517a56b.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000c517a56b.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000c517a56b.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000c517a56b.js:24:3745)
+    at blob:http://localhost:3100/07da00e9-e871-4332-b342-c5312eea5bfc:1:28 @ http://localhost:3100/_bun/client/index-00000000c517a56b.js:24
+[ 1031597ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/main.ts" is not accepted by index.html,
+Module "src/components/space-stage/space-stage.worlds.animation.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/shared/const/stage.const.ts" is not accepted by src/shared/utils/stage.utils.ts,
+├ imported by "src/shared/utils/hero-element.utils.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/home-button/home-button.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/base/base.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/shared/const/boot.const.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/shared/const/passage.const.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/space.const.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/space.utils.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/adopt-styles.utils.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/boot-veil/boot-veil.animation.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/boot-veil/boot-veil.module.css" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/boot-veil/boot-veil.const.ts" is not accepted by src/components/boot-veil/boot-veil.animation.ts,
+├ imported by "src/components/boot-veil/boot-veil.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/boot-veil/boot-veil.template.html" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/boot.utils.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/build/three.module.js" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/Pass.js" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.pipeline.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.shader.const.ts" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/base.module.css" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/base.animation.ts" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/base.template.html" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/hero-element.utils.ts" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/mark.utils.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/mark.const.ts" is not accepted by src/shared/utils/mark.utils.ts,
+├ imported by "src/components/face-nav/face-nav.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/home-button/home-button.mark.animation.ts" is not accepted by src/components/home-button/home-button.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/home-button/home-button.module.css" is not accepted by src/components/home-button/home-button.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/home-button/home-button.const.ts" is not accepted by src/components/home-button/home-button.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/home-button/home-button.template.html" is not accepted by src/components/home-button/home-button.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/styles/control.module.css" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.template.html" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.art.animation.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.module.css" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.orbit.animation.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/face-nav/face-nav.const.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.engine.utils.ts" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.module.css" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.mark.animation.ts" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.template.html" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.const.ts" is not accepted by src/components/soundscape/soundscape.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/stage.utils.ts" is not accepted by src/shared/utils/hero-element.utils.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/soundscape/soundscape.signal.utils.ts" is not accepted by src/components/soundscape/soundscape.engine.utils.ts,
+├ imported by "src/components/soundscape/soundscape.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/math.utils.ts" is not accepted by src/components/face-nav/face-nav.art.animation.ts,
+├ imported by "src/components/face-nav/face-nav.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/base.const.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/view.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/webgl.utils.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/smoke.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/ground.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/rig.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/room.const.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/passage.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.shader.const.ts" is not accepted by src/components/base/title.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.layout.animation.ts" is not accepted by src/components/base/title.field.animation.ts,
+├ imported by "src/components/base/title.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.field.animation.ts" is not accepted by src/components/base/title.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/orbit.animation.ts" is not accepted by src/components/base/passage.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.eclipse.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/utils/speed.utils.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/prism.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/speed.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.gate.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.parts.animation.ts" is not accepted by src/components/space-stage/space-stage.streamer.animation.ts,
+├ imported by "src/components/space-stage/space-stage.infall.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/eclipse.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/shared/const/gate.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.prism.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.sky.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.streamer.animation.ts" is not accepted by src/components/space-stage/space-stage.infall.animation.ts,
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/ground.nerve.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/ground.shader.const.ts" is not accepted by src/components/base/ground.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/portal.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/ground.shroud.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/lamp.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/ShaderPass.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/EffectComposer.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/OutputPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/RenderPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.glyphs.const.ts" is not accepted by src/components/base/title.field.animation.ts,
+├ imported by "src/components/base/title.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.blackhole.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.infall.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.gate.door.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.blades.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.nebula.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.streaks.animation.ts" is not accepted by src/components/space-stage/space-stage.streamer.animation.ts,
+├ imported by "src/components/space-stage/space-stage.infall.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.shader.const.ts" is not accepted by src/components/space-stage/space-stage.streamer.animation.ts,
+├ imported by "src/components/space-stage/space-stage.infall.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.debris.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/shaders/OutputShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/OutputPass.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.glass.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.voyage.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.blackhole.shader.const.ts" is not accepted by src/components/space-stage/space-stage.blackhole.animation.ts,
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/postprocessing/MaskPass.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/shaders/CopyShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.road.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.debris.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.track.shader.const.ts" is not accepted by src/components/space-stage/space-stage.speed.shader.const.ts,
+├ imported by "src/components/space-stage/space-stage.streamer.animation.ts",
+├ imported by "src/components/space-stage/space-stage.infall.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/space-stage/space-stage.speed.studio.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.debris.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "node_modules/three/build/three.core.js" is not accepted by node_modules/three/build/three.module.js,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "index.html" is a root module that does not self-accept. @ http://localhost:3100/_bun/client/index-000000004f9aef92.js:24
+[ 1031693ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004f9aef92.js:21
+[ 1031861ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004f9aef92.js:17074
+[ 1034068ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000004f9aef92.js:21
+[ 1035072ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000004f9aef92.js:21
+[ 1035221ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004d274197.js:21
+[ 1035444ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004d274197.js:17074
+[ 1079331ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000004d274197.js:21
+[ 1080333ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000004d274197.js:21
+[ 1080485ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000040a48f3e.js:21
+[ 1080723ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000040a48f3e.js:17074
+[ 1098097ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000040a48f3e.js:21
+[ 1099100ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000040a48f3e.js:21
+[ 1099250ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000314b92ac.js:21
+[ 1099481ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000314b92ac.js:17074
+[ 1166255ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000314b92ac.js:21
+[ 1167259ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000314b92ac.js:21
+[ 1167410ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000027b0ad74.js:21
+[ 1167652ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000027b0ad74.js:17074
+[ 1222681ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000027b0ad74.js:21
+[ 1223684ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000027b0ad74.js:21
+[ 1223843ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004b8a59db.js:21
+[ 1224074ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004b8a59db.js:17074
+[ 1263690ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000004b8a59db.js:21
+[ 1264694ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000004b8a59db.js:21
+[ 1264854ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000008175d97b.js:21
+[ 1265107ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000008175d97b.js:17074

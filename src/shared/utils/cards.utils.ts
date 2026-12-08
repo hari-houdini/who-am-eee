@@ -23,7 +23,7 @@ function buildCards(): CardData[] {
 		lead: project.lead,
 		rest: project.rest,
 		line: project.tagline,
-		facts: `Started ${project.started} · ${project.built}`,
+		facts: `Started ${project.started} · About ${project.progress}%`,
 		tags: project.stack.join(" / "),
 		accent: PROJECT_ACCENTS[index % PROJECT_ACCENTS.length] ?? "acid",
 	}));
@@ -32,6 +32,28 @@ function buildCards(): CardData[] {
 	return [pixel, goneBad, portfolio, yoMama, zoho, warwick, anna].filter(
 		(card): card is CardData => card !== undefined,
 	);
+}
+
+/**
+ * Builds the Prism's cards, one for each side project.
+ *
+ * @returns Three cards, each with its repository, its progress and, on the
+ *   back, what the owner says it is.
+ */
+function buildProjectDeck(): CardData[] {
+	return PROJECTS.map((project, index) => ({
+		id: project.slug,
+		kicker: "Side project",
+		lead: project.lead,
+		rest: project.rest,
+		line: project.tagline,
+		facts: `Started ${project.started}`,
+		tags: project.stack.join(" / "),
+		accent: PROJECT_ACCENTS[index % PROJECT_ACCENTS.length] ?? "acid",
+		story: project.overview,
+		repo: project.url,
+		progress: project.progress,
+	}));
 }
 
 /**
@@ -82,4 +104,4 @@ function poseFor(
 	};
 }
 
-export { buildCards, parseThemeHash, poseFor };
+export { buildCards, buildProjectDeck, parseThemeHash, poseFor };

@@ -15,6 +15,7 @@ import type { CardData, CardThemeId } from "../../shared/types/cards.types";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
 	buildCards,
+	buildProjectDeck,
 	parseThemeHash,
 	poseFor,
 } from "../../shared/utils/cards.utils";
@@ -51,6 +52,64 @@ function createSlotText(slot: string, text: string): HTMLSpanElement {
 	return span;
 }
 
+/** The mark of GitHub, from its own Octicons set (MIT). */
+const GITHUB_MARK =
+	"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z";
+
+/**
+ * Makes the way to a card's repository, which stands where its number would.
+ *
+ * @param title - The project's name.
+ * @param url - Its repository.
+ * @returns A link opening in a new tab.
+ */
+function createRepoLink(title: string, url: string): HTMLAnchorElement {
+	const link = document.createElement("a");
+	link.classList.add("carousel__repo");
+	link.setAttribute("slot", "card-badge");
+	link.href = url;
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+	link.draggable = false;
+	link.title = "Open on GitHub";
+	link.setAttribute("aria-label", `${title} on GitHub, opens in a new tab`);
+	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	svg.setAttribute("viewBox", "0 0 16 16");
+	svg.setAttribute("aria-hidden", "true");
+	svg.classList.add("carousel__mark");
+	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	path.setAttribute("d", GITHUB_MARK);
+	svg.appendChild(path);
+	link.appendChild(svg);
+	return link;
+}
+
+/**
+ * Makes the reading of how far along a project is: a number over a glass tube.
+ *
+ * @param progress - Out of 100.
+ * @returns A meter for the card's top corner.
+ */
+function createProgress(progress: number): HTMLSpanElement {
+	const meter = document.createElement("span");
+	meter.classList.add("carousel__progress");
+	meter.setAttribute("slot", "card-kicker");
+	meter.setAttribute("role", "meter");
+	meter.setAttribute("aria-label", "Progress");
+	meter.setAttribute("aria-valuemin", "0");
+	meter.setAttribute("aria-valuemax", "100");
+	meter.setAttribute("aria-valuenow", String(progress));
+	meter.setAttribute("aria-valuetext", `About ${progress}% built`);
+	const figure = document.createElement("span");
+	figure.classList.add("carousel__figure");
+	figure.textContent = `${progress}%`;
+	const tube = document.createElement("span");
+	tube.classList.add("carousel__tube");
+	tube.style.setProperty("--done", String(progress / 100));
+	meter.append(figure, tube);
+	return meter;
+}
+
 /**
  * Builds one card in the track.
  *
@@ -70,15 +129,21 @@ function createItem(
 	const card = document.createElement("holo-card");
 	card.classList.add("carousel__card");
 	card.setAttribute("accent", data.accent);
-	card.setAttribute("role", "button");
+	// A card holding a link cannot itself be a button.
+	card.setAttribute("role", data.repo ? "group" : "button");
 	card.setAttribute("aria-roledescription", "slide");
 	card.setAttribute(
 		"aria-label",
 		`${data.lead} ${data.rest}, ${index + 1} of ${count}`,
 	);
+	card.toggleAttribute("linked", !!data.repo);
 	card.append(
-		createSlotText("card-badge", String(index + 1).padStart(2, "0")),
-		createSlotText("card-kicker", data.kicker),
+		data.repo
+			? createRepoLink(`${data.lead} ${data.rest}`, data.repo)
+			: createSlotText("card-badge", String(index + 1).padStart(2, "0")),
+		data.progress === undefined
+			? createSlotText("card-kicker", data.kicker)
+			: createProgress(data.progress),
 		createSlotText("card-lead", data.lead),
 		createSlotText("card-rest", data.rest),
 		createSlotText("card-line", data.line),
@@ -86,11 +151,13 @@ function createItem(
 		createSlotText("card-tags", data.tags),
 	);
 	if (data.story) {
-		card.setAttribute("aria-pressed", "false");
-		card.setAttribute(
-			"aria-label",
-			`${data.lead} ${data.rest}. ${data.line} ${data.facts}. ${index + 1} of ${count}`,
-		);
+		if (!data.repo) {
+			card.setAttribute("aria-pressed", "false");
+			card.setAttribute(
+				"aria-label",
+				`${data.lead} ${data.rest}. ${data.line} ${data.facts}. ${index + 1} of ${count}`,
+			);
+		}
 		card.append(
 			createSlotText("card-heading", `${data.lead} ${data.rest}`),
 			createSlotText("card-story", data.story),
@@ -98,6 +165,22 @@ function createItem(
 	}
 	item.appendChild(card);
 	return item;
+}
+
+/** The decks that can be dealt by name, besides the whole set. */
+const DECKS = {
+	journey: { label: "Work and study", cards: () => [...JOURNEY] },
+	projects: { label: "Projects", cards: buildProjectDeck },
+} as const;
+
+/**
+ * @param name - The `deck` attribute.
+ * @returns That deck, or `null` for the whole set.
+ */
+function deckFor(
+	name: string | null,
+): (typeof DECKS)[keyof typeof DECKS] | null {
+	return name === "journey" || name === "projects" ? DECKS[name] : null;
 }
 
 /** Share of the view that must show before the cards come in, and below which they leave. */
@@ -112,8 +195,9 @@ const VIEW_SHARE = 0.3;
  * spring, so every way of moving glides. When the cards scroll into view they
  * play an intro, and an outro when they scroll out; they open like a hand.
  *
- * `deck="journey"` deals the four phases instead, as glass cards each painted
- * with its land; pressing the chosen one turns it over to its story.
+ * `deck="journey"` deals the four phases instead, and `deck="projects"` the side
+ * projects, both as glass cards each holding a painting; pressing the chosen one
+ * turns it over to its story.
  *
  * @customElement card-carousel
  */
@@ -213,12 +297,10 @@ class CardCarousel extends HTMLElement {
 		const shadow = this.shadowRoot;
 		const track = shadow?.querySelector(".carousel__track");
 		if (!shadow || !track) return;
-		const journey = this.getAttribute("deck") === "journey";
-		this.#cards = journey ? [...JOURNEY] : buildCards();
-		if (journey) {
-			shadow
-				.querySelector(".carousel")
-				?.setAttribute("aria-label", "Work and study");
+		const deck = deckFor(this.getAttribute("deck"));
+		this.#cards = deck ? deck.cards() : buildCards();
+		if (deck) {
+			shadow.querySelector(".carousel")?.setAttribute("aria-label", deck.label);
 		}
 		const total = shadow.querySelector(".carousel__total");
 		if (total) {
@@ -266,6 +348,7 @@ class CardCarousel extends HTMLElement {
 					this.#swiped = false;
 					return;
 				}
+				if ((e.target as Element).closest("a")) return;
 				const item = (e.target as Element).closest<HTMLElement>("[data-index]");
 				const index = Number(item?.getAttribute("data-index"));
 				if (item && Number.isInteger(index)) this.#choose(index, true);
@@ -290,7 +373,10 @@ class CardCarousel extends HTMLElement {
 				if (next !== null) {
 					e.preventDefault();
 					this.select(next, true);
-				} else if ((e.key === "Enter" || e.key === " ") && e.target) {
+				} else if (
+					(e.key === "Enter" || e.key === " ") &&
+					!(e.target as Element).closest("a")
+				) {
 					e.preventDefault();
 					const item = (e.target as Element).closest<HTMLElement>(
 						"[data-index]",
@@ -398,7 +484,9 @@ class CardCarousel extends HTMLElement {
 			this.shadowRoot?.querySelectorAll(".carousel__card[turned]") ?? [];
 		for (const card of Array.from(turned)) {
 			card.removeAttribute("turned");
-			card.setAttribute("aria-pressed", "false");
+			if (card.hasAttribute("aria-pressed")) {
+				card.setAttribute("aria-pressed", "false");
+			}
 		}
 		this.#tell("");
 		return turned.length > 0;
@@ -421,7 +509,9 @@ class CardCarousel extends HTMLElement {
 			`[data-index="${index}"] .carousel__card`,
 		);
 		card?.setAttribute("turned", "");
-		card?.setAttribute("aria-pressed", "true");
+		if (card?.hasAttribute("aria-pressed")) {
+			card.setAttribute("aria-pressed", "true");
+		}
 		this.#tell(story);
 	}
 
@@ -505,7 +595,7 @@ class CardCarousel extends HTMLElement {
 			// Hinting opacity would cut glass cards off from what is behind.
 			item.style.willChange = !on
 				? ""
-				: this.getAttribute("deck") === "journey"
+				: deckFor(this.getAttribute("deck"))
 					? "transform"
 					: "transform, opacity";
 		}
@@ -542,6 +632,7 @@ class CardCarousel extends HTMLElement {
 	 */
 	#down(e: PointerEvent): void {
 		if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+		if ((e.target as Element).closest("a")) return;
 		clearTimeout(this.#settle);
 		this.#origin = -1;
 		this.#press = { x: e.clientX, from: this.#target };
@@ -613,7 +704,7 @@ class CardCarousel extends HTMLElement {
 			root.className = `carousel carousel--${theme}`;
 			root.classList.toggle(
 				"carousel--story",
-				this.getAttribute("deck") === "journey",
+				!!deckFor(this.getAttribute("deck")),
 			);
 			root.classList.toggle("carousel--reveal", this.#reveal < 1);
 			root.classList.toggle("carousel--drag", this.#dragging);
@@ -646,28 +737,33 @@ class CardCarousel extends HTMLElement {
 			item.style.setProperty("--o", pose.opacity.toFixed(3));
 			item.style.setProperty("--layer", String(pose.layer));
 		});
-		const look = theme;
-		if (look !== this.#look) {
-			this.#look = look;
+		if (theme !== this.#look) {
+			this.#look = theme;
 			dispatchEvent(
 				new CustomEvent<CardThemeId>(CARDS_SHOWN_EVENT, { detail: theme }),
 			);
 		}
-		if (active === this.#active && look === this.#dressed) return;
-		this.#dressed = look;
+		if (active === this.#active && theme === this.#dressed) return;
+		this.#dressed = theme;
 		if (active !== this.#active) this.unturn();
 		this.#active = active;
+		const deck = this.getAttribute("deck");
 		items.forEach((item, i) => {
 			const on = i === active;
 			item.classList.toggle("carousel__item--on", on);
 			const card = item.querySelector<HTMLElement>(".carousel__card");
 			if (!card) return;
 			card.setAttribute("theme", theme);
-			if (this.getAttribute("deck") === "journey") {
-				card.setAttribute("phase", String(i));
+			if (deckFor(deck)) {
+				const progress = this.#cards[i]?.progress;
+				card.setAttribute(
+					"scene",
+					deck === "projects" ? `crystal:${i}:${progress}` : `land:${i}`,
+				);
 				// Blurring is dear: only the front card and its neighbours do it.
 				card.toggleAttribute("near", Math.abs(i - active) <= 1);
 			}
+			card.querySelector("a")?.setAttribute("tabindex", on ? "0" : "-1");
 			card.toggleAttribute("active", on);
 			card.setAttribute("tabindex", on ? "0" : "-1");
 			card.setAttribute("aria-current", String(on));

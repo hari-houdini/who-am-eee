@@ -267,6 +267,13 @@
 	letter-spacing: 0.06em;
 }
 
+/* A link stands where the number would, and brings its own shape. */
+:host([linked]) .holo__badge {
+	width: auto;
+	height: auto;
+	background: none;
+}
+
 .holo__kicker {
 	margin: 0;
 	font: 700 0.62rem / 1.2 var(--font-mono);
@@ -406,11 +413,11 @@
 }
 
 /*
- * A card of the journey is clear frosted glass: the flight shows through,
- * softened, with only the land of its painting held in the pane. A bright cut
+ * A card inside a face is clear frosted glass: the flight shows through,
+ * softened, with only the heart of its painting held in the pane. A bright cut
  * edge, a streak of reflection and a glow low in its thickness make it solid.
  */
-:host([phase]) .holo__face {
+:host([scene]) .holo__face {
 	background: none;
 	box-shadow:
 		inset 0 0 0 1px rgb(var(--holo-light) / 0.18),
@@ -422,13 +429,13 @@
 	text-shadow: 0 1px 8px rgb(var(--holo-shade) / 0.9);
 }
 
-:host([phase][near]:not([turned])) .holo__face,
-:host([phase][near][turned]) .holo__back {
+:host([scene][near]:not([turned])) .holo__face,
+:host([scene][near][turned]) .holo__back {
 	backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
 	-webkit-backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
 }
 
-:host([phase]) .holo__face::after {
+:host([scene]) .holo__face::after {
 	position: absolute;
 	z-index: 4;
 	inset: 0;
@@ -445,12 +452,12 @@
 	pointer-events: none;
 }
 
-:host([phase]) .holo__grain {
+:host([scene]) .holo__grain {
 	opacity: 0.16;
 }
 
-/* The land stays; sky and foot thin away into the glass. */
-:host([phase]) .holo__art {
+/* The heart of the painting stays; head and foot thin into the glass. */
+:host([scene]) .holo__art {
 	-webkit-mask-image: linear-gradient(
 		transparent,
 		rgb(0 0 0 / 0.65) 45%,
@@ -463,21 +470,38 @@
 	);
 }
 
-/* The engraving stands well back, so as not to cross the land. */
-:host([phase]) .holo__lines {
+/* The engraving stands well back, so as not to cross the painting. */
+/*
+ * A project's object hangs whole inside the pane: its painting is clear around
+ * it already, and thins only where the words begin.
+ */
+:host([scene][linked]) .holo__art {
+	-webkit-mask-image: linear-gradient(
+		var(--ink) 42%,
+		rgb(0 0 0 / 0.4) 58%,
+		transparent 78%
+	);
+	mask-image: linear-gradient(
+		var(--ink) 42%,
+		rgb(0 0 0 / 0.4) 58%,
+		transparent 78%
+	);
+}
+
+:host([scene]) .holo__lines {
 	opacity: 0.14;
 }
 
-:host([phase]) .holo__weave {
+:host([scene]) .holo__weave {
 	opacity: 0.08;
 }
 
-:host([phase]) .holo__foil {
+:host([scene]) .holo__foil {
 	filter: opacity(0.22);
 }
 
 /* Shade behind the words alone, at head and foot, so the middle stays clear. */
-:host([phase]) .holo__scrim {
+:host([scene]) .holo__scrim {
 	height: 100%;
 	background: linear-gradient(
 		rgb(var(--holo-shade) / 0.5),
@@ -486,9 +510,9 @@
 	);
 }
 
-:host([phase]) .holo__line,
-:host([phase]) .holo__facts,
-:host([phase]) .holo__tags {
+:host([scene]) .holo__line,
+:host([scene]) .holo__facts,
+:host([scene]) .holo__tags {
 	color: var(--holo-ink);
 }
 

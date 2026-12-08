@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { CARD_THEMES } from "../const/cards.const";
-import { buildCards, parseThemeHash, poseFor } from "./cards.utils";
+import {
+	buildCards,
+	buildProjectDeck,
+	parseThemeHash,
+	poseFor,
+} from "./cards.utils";
 
 describe("buildCards", () => {
 	test("makes seven cards with unique ids", () => {
@@ -71,5 +76,16 @@ describe("poseFor", () => {
 	test("ribbon twists neighbours about the vertical, the others do not", () => {
 		expect(poseFor(4, 3, "ribbon").ry).toBeGreaterThan(0);
 		expect(poseFor(4, 3, "mosaic").ry).toBe(0);
+	});
+});
+
+describe("buildProjectDeck", () => {
+	test("gives each project its repository, progress and story", () => {
+		const deck = buildProjectDeck();
+		expect(deck.map((card) => card.progress)).toEqual([30, 70, 50]);
+		for (const card of deck) {
+			expect(card.repo).toStartWith("https://github.com/hari-houdini/");
+			expect(card.story?.length ?? 0).toBeGreaterThan(80);
+		}
 	});
 });

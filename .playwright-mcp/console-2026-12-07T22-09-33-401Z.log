@@ -1,0 +1,92 @@
+[     110ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[    4294ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[   23409ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[   26470ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[   38090ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[   42059ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[   54868ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[   58397ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[   70605ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[   74044ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  136587ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  140121ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  143287ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  146903ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  165744ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  169208ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  172868ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  176684ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  185785ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  189203ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  190698ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[  194384ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[  547528ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/boot.const.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:24
+[  547530ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-000000007ed8094c.js:46374:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-000000007ed8094c.js:46469:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8850)
+    at http://localhost:3100/_bun/client/index-000000007ed8094c.js:24:6630
+    at http://localhost:3100/_bun/client/index-000000007ed8094c.js:24:6697
+[  547553ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[  548246ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:17099
+[  570812ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[  572114ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[  574383ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000027347301.js:21
+[  574826ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000027347301.js:17099
+[  603022ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/43c4f084-ed6f-4f34-bb98-99a1e81ae599:154:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000027347301.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000027347301.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000027347301.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000027347301.js:24:3745)
+    at blob:http://localhost:3100/43c4f084-ed6f-4f34-bb98-99a1e81ae599:1:28 @ http://localhost:3100/_bun/client/index-0000000027347301.js:24
+[  603022ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/426b8465-2cc0-4fd3-a237-977998697e60:154:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000027347301.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000027347301.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000027347301.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000027347301.js:24:3745)
+    at blob:http://localhost:3100/426b8465-2cc0-4fd3-a237-977998697e60:1:28 @ http://localhost:3100/_bun/client/index-0000000027347301.js:24
+[  603221ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000005edfad23.js:24
+[  603248ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005edfad23.js:21
+[  603795ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005edfad23.js:17099
+[  641633ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/9446b603-644d-4598-bbfe-29cb92c9a462:152:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000005edfad23.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000005edfad23.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000005edfad23.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000005edfad23.js:24:3745)
+    at blob:http://localhost:3100/9446b603-644d-4598-bbfe-29cb92c9a462:1:28 @ http://localhost:3100/_bun/client/index-000000005edfad23.js:24
+[  641856ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000f395b270.js:24
+[  641857ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-00000000f395b270.js:46374:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-00000000f395b270.js:46472:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000f395b270.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000f395b270.js:24:6697
+[  641876ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[  642733ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000f395b270.js:17099
+[  657763ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[  658964ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[  662082ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005a75be87.js:21
+[  662401ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005a75be87.js:17099

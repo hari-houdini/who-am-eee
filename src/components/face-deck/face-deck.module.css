@@ -1,5 +1,5 @@
 /*
- * The four phases, held up inside the Gate. The flight goes on behind them and
+ * A face's cards, held up inside its space. The flight goes on behind them and
  * through their glass, only slightly dimmed where they hang.
  */
 :host {
@@ -18,7 +18,7 @@
 	transition: visibility 0s;
 }
 
-.journey {
+.deck {
 	display: grid;
 	place-items: center;
 	width: 100%;
@@ -32,12 +32,12 @@
 	transition: opacity 0.6s ease 0.3s;
 }
 
-:host([open]) .journey {
+:host([open]) .deck {
 	opacity: 1;
 	transition: opacity 0.9s ease;
 }
 
-.journey__title {
+.deck__title {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -47,18 +47,18 @@
 	white-space: nowrap;
 }
 
-.journey__stage {
+.deck__stage {
 	width: 100%;
 	pointer-events: auto;
 }
 
-.journey__deck {
+.deck__cards {
 	--card-w: min(18rem, 62vw, 33vh);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.journey,
-	:host([open]) .journey {
+	.deck,
+	:host([open]) .deck {
 		transition: opacity 0.4s ease;
 	}
 }

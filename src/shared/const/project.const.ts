@@ -16,7 +16,7 @@ const PROJECTS = [
 		overview:
 			"An app that tracks what's in your fridge, get notified before it goes bad, to stop wasting food. It would have AI-powered photo recognition, a RAG pipeline, multi-user kitchens, and notifications written to roast users for forgetting about that lettuce. The scope crept. I let it.",
 		started: "03/2026",
-		built: "About 30%",
+		progress: 30,
 		stack: [
 			"Expo SDK 52",
 			"React Native",
@@ -36,7 +36,7 @@ const PROJECTS = [
 		overview:
 			"A plain HTML/CSS/JS portfolio site with a few pages of content. It's not a real portfolio, but it's a portfolio. I'm not sure what I'm doing with it, but I'm trying to learn some new things.",
 		started: "06/2026",
-		built: "About 70%",
+		progress: 70,
 		stack: ["Shadow DOM", "BunJS", "Cloudflare", "CSP", "SEO"],
 		url: "https://github.com/hari-houdini/who-am-eee",
 	},
@@ -50,7 +50,7 @@ const PROJECTS = [
 		overview:
 			"Built to let users battle Gemini AI in 'yo mama' roast exchanges, using Angular 19's SSR/SSG. Beta-tested with me friends. The planned Rust backend never happened (it's still on the to-do list) but the frontend made it further than I expected.",
 		started: "01/2025",
-		built: "About 50%",
+		progress: 50,
 		stack: ["Angular 19", "RxJS", "SSR/SSG", "Rust", "Gemini"],
 		url: "https://github.com/hari-houdini/yo-mama",
 	},

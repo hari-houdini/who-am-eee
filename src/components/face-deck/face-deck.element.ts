@@ -1,8 +1,8 @@
 import { SPACE_PICK_EVENT } from "../../shared/const/space.const";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import { loadSpaceMono } from "../../shared/utils/space-mono.utils";
-import styles from "./gate-journey.module.css" with { type: "text" };
-import template from "./gate-journey.template.html" with { type: "text" };
+import styles from "./face-deck.module.css" with { type: "text" };
+import template from "./face-deck.template.html" with { type: "text" };
 
 /** What is asked of the carousel, which the page defines. */
 type Deck = HTMLElement & {
@@ -16,14 +16,15 @@ type Deck = HTMLElement & {
 const FOLD = 900;
 
 /**
- * `<gate-journey>` work and study, inside the Gate: a fan of cards, one for each
- * phase. The page sets `open` while the visitor stands there. The cards are made
- * on arrival and dropped on leaving, so nothing of them listens elsewhere.
+ * `<face-deck>` a face's cards, inside its space: `space` names the face, `deck`
+ * and `theme` the cards, and `label` the section. The page sets `open` while the
+ * visitor stands there. The cards are made on arrival and dropped on leaving, so
+ * nothing of them listens elsewhere.
  *
- * @customElement gate-journey
+ * @customElement face-deck
  */
-class GateJourney extends HTMLElement {
-	/** Whether the visitor is inside the Gate. */
+class FaceDeck extends HTMLElement {
+	/** Whether the visitor is inside the space. */
 	static observedAttributes = ["open"];
 
 	/** Stops listening when the element leaves. */
@@ -48,17 +49,20 @@ class GateJourney extends HTMLElement {
 			String(template),
 			"text/html",
 		);
-		shadow.querySelector(".journey")?.remove();
+		shadow.querySelector(".deck")?.remove();
 		for (const node of Array.from(parsed.body.children)) {
 			shadow.appendChild(document.importNode(node, true));
 		}
+		const title = shadow.querySelector(".deck__title");
+		if (title) title.textContent = this.getAttribute("label");
 		this.#controller = new AbortController();
 		const { signal } = this.#controller;
 		// Leaving for another face takes the cards away as the walk begins.
 		window.addEventListener(
 			SPACE_PICK_EVENT,
 			(event) => {
-				if ((event as CustomEvent<string>).detail !== "blades") {
+				const picked = (event as CustomEvent<string>).detail;
+				if (picked !== this.getAttribute("space")) {
 					this.removeAttribute("open");
 				}
 			},
@@ -98,16 +102,16 @@ class GateJourney extends HTMLElement {
 
 	/** Matches the cards to whether the visitor is here. */
 	#sync(): void {
-		const stage = this.shadowRoot?.querySelector(".journey__stage");
+		const stage = this.shadowRoot?.querySelector(".deck__stage");
 		if (!stage) return;
 		clearTimeout(this.#folding);
 		if (this.hasAttribute("open")) {
 			loadSpaceMono();
 			this.#deck?.remove();
 			const deck: Deck = document.createElement("card-carousel");
-			deck.classList.add("journey__deck");
-			deck.setAttribute("deck", "journey");
-			deck.setAttribute("theme", "mosaic");
+			deck.classList.add("deck__cards");
+			deck.setAttribute("deck", this.getAttribute("deck") ?? "");
+			deck.setAttribute("theme", this.getAttribute("theme") ?? "");
 			stage.appendChild(deck);
 			this.#deck = deck;
 			return;
@@ -120,4 +124,4 @@ class GateJourney extends HTMLElement {
 	}
 }
 
-customElements.define("gate-journey", GateJourney);
+customElements.define("face-deck", FaceDeck);

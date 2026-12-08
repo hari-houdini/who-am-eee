@@ -114,6 +114,12 @@ Bun runtime, no framework.
   are Terrain frost at full transparency: clear frosted glass holding a night
   landscape for each phase (ripples, terraces, meeting ridges, towers), with the
   flight blurred behind. The other variations were discarded.
+  Projects comes next: inside the Prism the three side projects hang as Ribbon
+  cards in the same clear frosted glass. Where a card had its number is the way
+  to its repository (a new tab); where it had its label is how far along it is;
+  the back holds what it is. Each is pictured as the chosen Crystal: a cluster
+  of cut glass, solid as far as it is built and only light beyond. The other
+  variations were discarded.
 
 ## Brand Commitments
 

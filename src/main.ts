@@ -25,29 +25,29 @@ import { parseSpaceHash } from "./shared/utils/space.utils";
 /** Leads from a space back out to the cube. */
 const back = document.querySelector<HTMLElement>("home-button");
 
-/** Work and study, shown inside the Gate. */
-const journey = document.querySelector<HTMLElement>("gate-journey");
+/** The faces' cards, each shown inside its own space. */
+const decks = Array.from(document.querySelectorAll<HTMLElement>("face-deck"));
 
-/** Set once the Gate's cards have been asked for. */
+/** Set once any cards have been asked for. */
 let dealt = false;
 
 /**
- * Brings the Gate's cards out or puts them away. Their code is fetched on the
- * first visit.
+ * Brings out the cards of the space the visitor stands in and puts the others
+ * away. Their code is fetched on the first visit.
  *
  * @param id - The space the visitor stands in, or `null` on the cube.
  */
 function showSection(id: SpaceId | null): void {
-	const here = id === "blades";
+	const here = decks.find((deck) => deck.getAttribute("space") === id);
 	if (here && !dealt) {
 		dealt = true;
 		Promise.all([
 			import("./components/holo-card/holo-card.element"),
 			import("./components/card-carousel/card-carousel.element"),
-			import("./components/gate-journey/gate-journey.element"),
+			import("./components/face-deck/face-deck.element"),
 		]);
 	}
-	journey?.toggleAttribute("open", here);
+	for (const deck of decks) deck.toggleAttribute("open", deck === here);
 }
 
 /** The cube, which the spaces are drawn inside. */

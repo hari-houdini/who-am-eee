@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { artUrlFor, phaseUrlFor } from "./holo-card.art.animation";
+import { artUrlFor, sceneUrlFor } from "./holo-card.art.animation";
 
 /**
  * A canvas stand-in that records whether it was asked to paint.
@@ -64,28 +64,37 @@ describe("artUrlFor", () => {
 	});
 });
 
-describe("phaseUrlFor", () => {
-	test("knows only the four phases", async () => {
+describe("sceneUrlFor", () => {
+	test("knows only the scenes there are", async () => {
 		const create = () => fakeCanvas(fakeGl(true));
-		for (const phase of [-1, 4, 1.5, Number.NaN]) {
-			expect(await phaseUrlFor(phase, create)).toBeNull();
+		for (const scene of [
+			"",
+			"land:4",
+			"nope:0:30",
+			"crystal:3:30",
+			"crystal:0:101",
+			"crystal:0",
+		]) {
+			expect(await sceneUrlFor(scene, create)).toBeNull();
 		}
 	});
 	test("without WebGL there is no painting", async () => {
-		expect(await phaseUrlFor(0, () => fakeCanvas(null))).toBeNull();
+		expect(await sceneUrlFor("land:0", () => fakeCanvas(null))).toBeNull();
 	});
-	test("paints each phase once", async () => {
+	test("paints each scene once", async () => {
 		let made = 0;
 		const create = () => {
 			made++;
 			return fakeCanvas(fakeGl(true));
 		};
-		const [first, again] = await Promise.all([
-			phaseUrlFor(3, create),
-			phaseUrlFor(3, create),
-		]);
-		expect(first).toStartWith("data:image/webp");
-		expect(again).toBe(first as string);
-		expect(made).toBe(1);
+		for (const scene of ["land:3", "crystal:2:50"]) {
+			const [first, again] = await Promise.all([
+				sceneUrlFor(scene, create),
+				sceneUrlFor(scene, create),
+			]);
+			expect(first).toStartWith("data:image/webp");
+			expect(again).toBe(first as string);
+		}
+		expect(made).toBe(2);
 	});
 });

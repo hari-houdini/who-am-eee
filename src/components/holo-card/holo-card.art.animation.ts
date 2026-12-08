@@ -1,6 +1,7 @@
 import type { CardThemeId } from "../../shared/types/cards.types";
 import { ART_FRAG, ART_VERT } from "./holo-card.art.shader.const";
 import { JOURNEY_FRAG, PHASE_TINTS } from "./holo-card.journey.shader.const";
+import { PRISM_FRAG, PRISM_TINTS } from "./holo-card.prism.shader.const";
 
 /** Width of a painting in pixels: twice the widest card. */
 const ART_WIDTH = 560;
@@ -84,39 +85,78 @@ function artUrlFor(
 	return url;
 }
 
+/** One painting to be made: its shader and what is told to it. */
+type Scene = {
+	/** Fragment shader source. */
+	fragment: string;
+	/** Sets the shader's uniforms. */
+	prepare: (gl: WebGLRenderingContext, program: WebGLProgram) => void;
+};
+
 /**
- * Paints one phase of the journey, after any painting already waiting, so that
- * the page keeps moving between them.
- *
- * @param phase - 0 to 3, oldest first.
- * @param createCanvas - Makes the canvas to paint on.
- * @returns A data URL, or `null` for an unknown phase or without WebGL.
+ * @param scene - `land:<phase>` for the journey, `crystal:<project>:<progress>`
+ *   inside the Prism, with progress out of 100.
+ * @returns How to paint it, or `null` if there is no such scene.
  */
-function phaseUrlFor(
-	phase: number,
+function readScene(scene: string): Scene | null {
+	const [name, first, second] = scene.split(":");
+	const index = Number(first);
+	if (name === "land") {
+		const tint = PHASE_TINTS[index];
+		if (!tint) return null;
+		return {
+			fragment: JOURNEY_FRAG,
+			prepare: (gl, program) => {
+				gl.uniform1i(gl.getUniformLocation(program, "uPhase"), index);
+				gl.uniform3f(
+					gl.getUniformLocation(program, "uTint"),
+					tint[0],
+					tint[1],
+					tint[2],
+				);
+			},
+		};
+	}
+	const tint = PRISM_TINTS[index];
+	const progress = Number(second);
+	if (name !== "crystal" || !tint || !(progress >= 0 && progress <= 100)) {
+		return null;
+	}
+	return {
+		fragment: PRISM_FRAG,
+		prepare: (gl, program) => {
+			const at = (uniform: string) => gl.getUniformLocation(program, uniform);
+			gl.uniform1f(at("uDone"), progress / 100);
+			gl.uniform1f(at("uSeed"), index);
+			gl.uniform3f(at("uTint"), tint[0], tint[1], tint[2]);
+		},
+	};
+}
+
+/**
+ * Paints the scene held in a glass card, after any painting already waiting, so
+ * that the page keeps moving between them.
+ *
+ * @param scene - See {@link readScene}.
+ * @param createCanvas - Makes the canvas to paint on.
+ * @returns A data URL, or `null` for an unknown scene or without WebGL.
+ */
+function sceneUrlFor(
+	scene: string,
 	createCanvas: () => HTMLCanvasElement = newCanvas,
 ): Promise<string | null> {
-	const tint = PHASE_TINTS[phase];
-	if (!tint) return Promise.resolve(null);
-	const key = `phase ${phase}`;
+	const wanted = readScene(scene);
+	if (!wanted) return Promise.resolve(null);
 	const made = queue.then(async () => {
-		const known = painted.get(key);
+		const known = painted.get(scene);
 		if (known) return known;
 		await new Promise((resolve) => setTimeout(resolve, 16));
-		const url = paint(JOURNEY_FRAG, createCanvas, (gl, program) => {
-			gl.uniform1i(gl.getUniformLocation(program, "uPhase"), phase);
-			gl.uniform3f(
-				gl.getUniformLocation(program, "uTint"),
-				tint[0],
-				tint[1],
-				tint[2],
-			);
-		});
-		if (url) painted.set(key, url);
+		const url = paint(wanted.fragment, createCanvas, wanted.prepare);
+		if (url) painted.set(scene, url);
 		return url;
 	});
 	queue = made.catch(() => null);
 	return made;
 }
 
-export { artUrlFor, phaseUrlFor };
+export { artUrlFor, sceneUrlFor };

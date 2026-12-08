@@ -31,3 +31,180 @@ Module "src/components/base/passage.animation.ts" is not accepted by src/compone
 [  813907ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000fc9f850c.js:21
 [  849249ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000fc9f850c.js:17063
 [  849268ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000fc9f850c.js:21
+[ 1629527ms] [ERROR] Error: Failed to load bundled module '../src/base.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:21:8850)
+    at W1 (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000fc9f850c.js:24:3745)
+    at blob:http://localhost:3100/c59d067d-bd94-4909-8d9b-d3c7d1de3f7c:1:28 @ http://localhost:3100/_bun/client/index-00000000fc9f850c.js:24
+[ 1629647ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/base.animation.ts" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/base.ts" is not accepted by base/index.html,
+Module "base/index.html" is a root module that does not self-accept. @ http://localhost:3100/_bun/client/index-0000000039cbc87b.js:24
+[ 1629648ms] [ERROR] Error: Failed to load bundled module '../src/base.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-0000000039cbc87b.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-0000000039cbc87b.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-0000000039cbc87b.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000039cbc87b.js:21:8850)
+    at http://localhost:3100/_bun/client/index-0000000039cbc87b.js:24:6630
+    at http://localhost:3100/_bun/client/index-0000000039cbc87b.js:24:6697 @ http://localhost:3100/_bun/client/index-0000000039cbc87b.js:24
+[ 1629652ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000039cbc87b.js:21
+[ 1629714ms] [ERROR] Error: Failed to load bundled module '../src/base.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-0000000019074cc0.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-0000000019074cc0.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-0000000019074cc0.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000019074cc0.js:21:8850)
+    at http://localhost:3100/_bun/client/index-0000000019074cc0.js:24:6630
+    at http://localhost:3100/_bun/client/index-0000000019074cc0.js:24:6697 @ http://localhost:3100/_bun/client/index-0000000019074cc0.js:24
+[ 1629715ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000019074cc0.js:21
+[ 1643617ms] [ERROR] Error: Failed to load bundled module '../src/base.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-00000000772e240f.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-00000000772e240f.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-00000000772e240f.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000772e240f.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000772e240f.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000772e240f.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000772e240f.js:24
+[ 1643618ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000772e240f.js:21
+[ 1657073ms] [ERROR] Error: Failed to load bundled module '../src/base.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-00000000acc0fd48.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000acc0fd48.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000acc0fd48.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000acc0fd48.js:24
+[ 1657075ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21
+[ 1668095ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21
+[ 1669098ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000acc0fd48.js:21
+[ 1669178ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b076944a.js:21
+[ 1669532ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b076944a.js:17099
+[ 1686574ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/b6fd128b-96ab-464e-8d53-37b5acf3d7be:125:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000b076944a.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000b076944a.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000b076944a.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000b076944a.js:24:3745)
+    at blob:http://localhost:3100/b6fd128b-96ab-464e-8d53-37b5acf3d7be:1:28 @ http://localhost:3100/_bun/client/index-00000000b076944a.js:24
+[ 1686702ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000d59a06c3.js:24
+[ 1686723ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:46356:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:46451:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000d59a06c3.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000d59a06c3.js:24:6697
+[ 1686723ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21
+[ 1687086ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000d59a06c3.js:17099
+[ 1712000ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21
+[ 1713005ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000d59a06c3.js:21
+[ 1714371ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004cef55e7.js:21
+[ 1714789ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004cef55e7.js:17099
+[ 1785354ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/e801bf12-bd48-44b7-b63b-129a09b66b68:125:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000004cef55e7.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000004cef55e7.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000004cef55e7.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000004cef55e7.js:24:3745)
+    at blob:http://localhost:3100/e801bf12-bd48-44b7-b63b-129a09b66b68:1:28 @ http://localhost:3100/_bun/client/index-000000004cef55e7.js:24
+[ 1785464ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000004000e87e.js:24
+[ 1785465ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-000000004000e87e.js:46356:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-000000004000e87e.js:46451:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000004000e87e.js:21:8850)
+    at http://localhost:3100/_bun/client/index-000000004000e87e.js:24:6630
+    at http://localhost:3100/_bun/client/index-000000004000e87e.js:24:6697
+[ 1785483ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004000e87e.js:21
+[ 1785564ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000004000e87e.js:21
+[ 1785849ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004000e87e.js:17099
+[ 1787433ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000004000e87e.js:21
+[ 1787599ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045da219e.js:21
+[ 1788033ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045da219e.js:17099
+[ 2465119ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/boot.const.ts" is not accepted by src/components/boot-veil/boot-veil.element.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:24
+[ 2465122ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-000000007ed8094c.js:46374:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-000000007ed8094c.js:46469:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000007ed8094c.js:21:8850)
+    at http://localhost:3100/_bun/client/index-000000007ed8094c.js:24:6630
+    at http://localhost:3100/_bun/client/index-000000007ed8094c.js:24:6697
+[ 2465145ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[ 2465956ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:17099
+[ 2488354ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[ 2489502ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000007ed8094c.js:21
+[ 2491886ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000027347301.js:21
+[ 2492404ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000027347301.js:17099
+[ 2520600ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/4ccf7381-c4fd-4d55-acd0-244d04bfba6b:154:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000027347301.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000027347301.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000027347301.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000027347301.js:24:3745)
+    at blob:http://localhost:3100/4ccf7381-c4fd-4d55-acd0-244d04bfba6b:1:28 @ http://localhost:3100/_bun/client/index-0000000027347301.js:24
+[ 2520600ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/63ab97cf-bb5a-4d1a-ae79-c10afcf26469:154:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000027347301.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000027347301.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000027347301.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000027347301.js:24:3745)
+    at blob:http://localhost:3100/63ab97cf-bb5a-4d1a-ae79-c10afcf26469:1:28 @ http://localhost:3100/_bun/client/index-0000000027347301.js:24
+[ 2520827ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007f486f3b.js:24
+[ 2520854ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007f486f3b.js:21
+[ 2521373ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007f486f3b.js:17099
+[ 2559211ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "boot-veil" has already been used with this registry
+    at self.<computed>.src/components/boot-veil/boot-veil.element.ts (blob:http://localhost:3100/fe7e430e-d4d9-451c-a6a3-a80b77b75570:152:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000007f486f3b.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000007f486f3b.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000007f486f3b.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000007f486f3b.js:24:3745)
+    at blob:http://localhost:3100/fe7e430e-d4d9-451c-a6a3-a80b77b75570:1:28 @ http://localhost:3100/_bun/client/index-000000007f486f3b.js:24
+[ 2559418ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/boot-veil/boot-veil.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000f395b270.js:24
+[ 2559420ms] ReferenceError: import_boot_veil_module is not defined
+    at new BootVeil (http://localhost:3100/_bun/client/index-00000000f395b270.js:46374:34)
+    at src/components/boot-veil/boot-veil.element.ts (http://localhost:3100/_bun/client/index-00000000f395b270.js:46472:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000f395b270.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000f395b270.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000f395b270.js:24:6697
+[ 2559439ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[ 2560182ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000f395b270.js:17099
+[ 2575371ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[ 2576523ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000f395b270.js:21
+[ 2579586ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005a75be87.js:21
+[ 2579978ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005a75be87.js:17099

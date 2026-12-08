@@ -19,8 +19,8 @@ type Project = {
 	overview: string;
 	/** When it was started, as the owner wrote it. */
 	started: string;
-	/** How far along it is, in words. */
-	built: string;
+	/** How far along it is, out of 100; the owner's estimate. */
+	progress: number;
 	/** Main technologies. */
 	stack: readonly string[];
 	/** Public source repository. */

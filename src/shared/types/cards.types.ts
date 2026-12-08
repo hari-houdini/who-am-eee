@@ -26,6 +26,10 @@ type CardData = {
 	accent: CardAccent;
 	/** A few sentences on the back, for a card that turns over. */
 	story?: string;
+	/** Public repository, opened by the mark that stands for the card's number. */
+	repo?: string;
+	/** How far along, out of 100, shown where the kind of card stands. */
+	progress?: number;
 };
 
 /** The card designs, one drawn from each space. */
