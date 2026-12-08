@@ -64,7 +64,9 @@
  * flight behind.
  */
 :host([deck="contact"]) .deck,
-:host([deck="contact"][open]) .deck {
+:host([deck="contact"][open]) .deck,
+:host([deck="skills"]) .deck,
+:host([deck="skills"][open]) .deck {
 	background: none;
 	opacity: 1;
 	transition: none;

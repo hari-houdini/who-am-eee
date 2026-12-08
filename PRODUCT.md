@@ -130,6 +130,14 @@ Bun runtime, no framework.
   In every face that holds a section, only its cards or station and their
   controls take the pointer, so pressing and holding beside them still jumps the
   flight.
+  Skills (inside Lightspeed, `<skill-cloud>`): the previous site's two lists as
+  two turning double helices of icons, headed just "Technical" (14) and
+  "Managerial" (12), with no subtitle (the previous site's "Dark Matter" and
+  "Grey Matter" are dropped). Each icon links out in a new tab; the one pointed at
+  is named under its helix. The chosen body is Fibre: each strand a braid of
+  hair-thin light that knots and opens as it climbs. Nothing dark is laid behind,
+  only a fine shadow that follows the shape. The other clouds and helices were
+  discarded.
 
 ## Brand Commitments
 

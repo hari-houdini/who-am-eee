@@ -45,6 +45,7 @@ function showSection(id: SpaceId | null): void {
 			import("./components/holo-card/holo-card.element"),
 			import("./components/card-carousel/card-carousel.element"),
 			import("./components/contact-dial/contact-dial.element"),
+			import("./components/skill-cloud/skill-cloud.element"),
 			import("./components/face-deck/face-deck.element"),
 		]);
 	}

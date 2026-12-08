@@ -19,7 +19,8 @@ const FOLD = 900;
  * `<face-deck>` a face's cards, inside its space: `space` names the face, `deck`
  * and `theme` the cards, and `label` the section. The page sets `open` while the
  * visitor stands there. The cards are made on arrival and dropped on leaving, so
- * nothing of them listens elsewhere. The contact deck is a dial instead.
+ * nothing of them listens elsewhere. The contact deck is a dial instead, and
+ * the skills deck two helices.
  *
  * @customElement face-deck
  */
@@ -108,9 +109,13 @@ class FaceDeck extends HTMLElement {
 		if (this.hasAttribute("open")) {
 			loadSpaceMono();
 			this.#deck?.remove();
-			const dial = this.getAttribute("deck") === "contact";
+			const kind = this.getAttribute("deck");
 			const deck: Deck = document.createElement(
-				dial ? "contact-dial" : "card-carousel",
+				kind === "contact"
+					? "contact-dial"
+					: kind === "skills"
+						? "skill-cloud"
+						: "card-carousel",
 			);
 			deck.classList.add("deck__cards");
 			deck.setAttribute("deck", this.getAttribute("deck") ?? "");

@@ -133,6 +133,13 @@ Pressing and holding beside the station, or beside the Journey and Projects
 cards, must still trigger the light-speed jump, so only a section's own cards,
 station and controls may take the pointer.
 
+Inside Lightspeed is Skills: two icon clouds, one technical and one managerial,
+after the Inspira UI icon cloud. Asked for: 3D, rich, graphics-intensive,
+hyper-realistic, very abstract. Of the first five the owner chose Helix, with the
+black cloud behind it removed ("if needed, use a very subtle shadow"), then of
+the helices chose Fibre and had the rest removed. The owner wants only the titles
+"Technical" and "Managerial", with no subtitle.
+
 ## Direction contract
 
 THESIS: One cube that is bigger inside than out, four times over. Refuses a
