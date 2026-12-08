@@ -338,16 +338,14 @@ function createTurning(
  *
  * @param gl - Context.
  * @param start - Fraction of full resolution to begin at.
- * @returns `resize`, `adapt`, `begin` to draw into it and `present` to copy it
- * to the canvas.
+ * @returns `resize`, `begin` to draw into it and `present` to copy it to the
+ * canvas.
  */
 function createSurface(gl: WebGL2RenderingContext, start = 0.85) {
 	const blit = createProgram(gl, FULLSCREEN_VS, BLIT_FS);
 	let target: Target | null = null;
-	let scale = start;
 	let width = 1;
 	let height = 1;
-	let slow = 0;
 
 	const allocate = (): void => {
 		if (target) {
@@ -356,8 +354,8 @@ function createSurface(gl: WebGL2RenderingContext, start = 0.85) {
 		}
 		target = createTarget(
 			gl,
-			Math.max(1, Math.round(width * scale)),
-			Math.max(1, Math.round(height * scale)),
+			Math.max(1, Math.round(width * start)),
+			Math.max(1, Math.round(height * start)),
 		);
 	};
 
@@ -366,14 +364,6 @@ function createSurface(gl: WebGL2RenderingContext, start = 0.85) {
 			width = w;
 			height = h;
 			allocate();
-		},
-		adapt(dt: number): void {
-			slow = dt > 0.024 ? slow + 1 : Math.max(0, slow - 1);
-			if (slow > 45 && scale > 0.42) {
-				scale -= 0.1;
-				slow = 0;
-				allocate();
-			}
 		},
 		begin(): void {
 			gl.disable(gl.BLEND);

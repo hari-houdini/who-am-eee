@@ -1,13 +1,6 @@
 @layer reset, base, layout, components, utilities, overrides;
 
 @font-face {
-	font-family: "Sedgwick Ave Display";
-	src: url("./public/fonts/sedgwick-ave-display-400.ttf") format("truetype");
-	font-weight: 400;
-	font-display: swap;
-}
-
-@font-face {
 	font-family: "Passero One";
 	src: url("./public/fonts/passero-one-400.ttf") format("truetype");
 	font-weight: 400;
@@ -284,5 +277,22 @@
 
 	.skip:focus {
 		transform: none;
+	}
+
+	/* What a visitor without JavaScript reads, above the veil that never lifts. */
+	.plain {
+		position: fixed;
+		z-index: 11;
+		inset: 0;
+		overflow: auto;
+		padding: 2rem var(--gutter);
+		background: var(--ink);
+		color: var(--bone);
+		font-family: var(--font-system);
+		line-height: 1.5;
+	}
+
+	.plain a {
+		color: var(--cyan);
 	}
 }

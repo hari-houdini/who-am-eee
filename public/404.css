@@ -1,0 +1,33 @@
+/* The one page that is not the home page: plain, in the site's colours. */
+:root {
+	--lost-ground: #050608;
+	--lost-ink: #e8ecf4;
+}
+
+body {
+	margin: 0;
+	padding: 2rem 1rem;
+	background: var(--lost-ground);
+	color: var(--lost-ink);
+	font-family: system-ui, sans-serif;
+	text-align: center;
+}
+
+.lost__heading {
+	font-size: 1.25rem;
+	font-weight: 400;
+}
+
+.lost__art {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	/* Forty lines of art: small enough to leave the way home in sight. */
+	font-size: min(1rem, 1.9vw, 1.5vh);
+	line-height: 1.1;
+	text-align: left;
+}
+
+.lost__home {
+	color: inherit;
+}

@@ -12,6 +12,7 @@ import {
 	createProgram,
 	FULLSCREEN_VS,
 	type Program,
+	programsReady,
 } from "../../shared/utils/webgl.utils";
 import { BASE, FACE_TILT } from "./base.const";
 import type { Light, Triple } from "./base.types";
@@ -169,6 +170,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 	const warmed = new Set<number>();
 	/** Set once a frame holding all four spaces has been traced. */
 	let traced = false;
+	/** Set once the programs have linked; until then there is nothing to draw. */
+	let linked = false;
 
 	return {
 		resize(width, height) {
@@ -186,9 +189,16 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			worlds?.resize(...size);
 		},
 		frame(time: number, dt: number, pointer: Pointer) {
-			// Behind the loading screen the frames are heavy and nobody's to judge by.
+			if (!linked) {
+				try {
+					linked = programsReady(gl);
+				} catch (error) {
+					console.error(error);
+					host.setAttribute("data-fallback", "");
+				}
+				if (!linked) return;
+			}
 			const veiled = document.documentElement.dataset.boot === "loading";
-			if (!veiled) surface.adapt(dt);
 			const pose = turning.step(time, dt);
 			const { pitch, enter, inside, dive } = pose;
 			count++;
@@ -227,7 +237,8 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			if (worlds && cold !== undefined) {
 				// Built one at a time, a few frames apart, so the loading screen can
 				// paint between them. A first draw is what compiles a space's shaders.
-				if (count % 4 === 0) {
+				// Its shaders compile in the background first, so nothing freezes.
+				if (count % 4 === 0 && worlds.prepare(cold)) {
 					const view = viewOf(cold);
 					worlds.draw(cold, dt, { ...input, active: false, view });
 					warmed.add(cold);

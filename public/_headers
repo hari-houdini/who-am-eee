@@ -1,0 +1,21 @@
+# Headers Cloudflare Workers Assets adds to what it serves. The policy is the
+# one in CLAUDE.md, with two differences:
+#   style-src needs 'unsafe-inline' because Safari before 16.4 has no
+#   adoptedStyleSheets and gets a <style> element in each shadow root, which a
+#   static host cannot give a nonce.
+#   font-src needs data: because the build inlines Passero One into the CSS.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-site
+
+# The name of everything here changes with its contents.
+/chunks/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,41 @@
+# Hari Houdini
+
+> The portfolio of Hari Hara Sudhan Shaktivel, a Senior Web Engineer. The home
+> page is its only page: a WebGL cube whose four faces lead to Journey,
+> Projects, Skills and Contact.
+
+The site is drawn with JavaScript and WebGL. This file says the same things in
+plain text.
+
+## Sections
+
+- [Journey](https://harihoudini.dev/#blades): work and study
+- [Projects](https://harihoudini.dev/#shards): side projects
+- [Skills](https://harihoudini.dev/#nebula): technical and managerial
+- [Contact](https://harihoudini.dev/#infall): where to find Hari
+
+## Journey
+
+- Pixel Toys, Senior Web Engineer, 2022 to present
+- Warwick Business School, MSc Management of Information Systems and Digital Innovation, 2021 to 2022
+- Zoho Corporation, Technical Membership Staff, 2018 to 2021
+- Anna University, B.E. Electronics and Communication Engineering, 2014 to 2018
+
+## Projects (all unfinished)
+
+- [Gone Bad](https://github.com/hari-houdini/gone-bad): a food expiry tracker that judges you for letting things rot
+- [Me Portfolio](https://github.com/hari-houdini/who-am-eee): a not-so-serious portfolio site
+- [Yo Mama](https://github.com/hari-houdini/yo-mama): an AI roast battle app
+
+## Skills
+
+- Technical: TypeScript, React, NextJS, AWS, NodeJS, Git (Hub/Lab), Datadog, Valkey (Redis), SST (Pulumi), Jest, BunJS, EmberJS, GulpJS, ESBuild
+- Managerial: Agile, Scrum, Kanban, TDD, BDD, Design Patterns, OpenAPI, Core Web Vitals, Accessibility (WCAG), BEM, JSDoc, SOLID Principles
+
+## Contact
+
+- [Email](mailto:bonjour@harihoudini.com): bonjour@harihoudini.com
+- [LinkedIn](https://www.linkedin.com/in/hari-hara-sudhan-shaktivel/)
+- [GitHub](https://github.com/hari-houdini/)
+- [X](https://x.com/im_hari_potter)
+- [Instagram](https://www.instagram.com/vavvaal_manidhan/)

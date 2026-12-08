@@ -55,6 +55,13 @@ type Worlds = {
 	 */
 	resize: (width: number, height: number) => void;
 	/**
+	 * Builds a space and compiles its shaders in the background.
+	 *
+	 * @param face - Which face's space.
+	 * @returns Whether it can now be drawn without freezing the page.
+	 */
+	prepare: (face: number) => boolean;
+	/**
 	 * Moves one space on and draws it, building it first if need be.
 	 *
 	 * @param face - Which face's space.

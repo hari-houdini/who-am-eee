@@ -6,13 +6,20 @@ import {
 } from "../const/stage.const";
 import type { Pointer, Scene } from "../types/stage.types";
 import { toWorld } from "./math.utils";
+import { createQuality } from "./quality.utils";
 
-/** Frames simulated before a reduced-motion still is shown. */
+/** Frames simulated before the first reduced-motion still is shown. */
 const STILL_FRAMES = 150;
 
 /**
- * Owns everything around a scene: sizing, pointer, frame loop, freezing,
- * reduced motion and teardown.
+ * Frames that bring a still up to date afterwards. Each one is a real draw, so
+ * simulating the full run again would freeze the page.
+ */
+const STILL_AGAIN_FRAMES = 8;
+
+/**
+ * Owns everything around a scene: sizing, resolution, pointer, frame loop,
+ * freezing, reduced motion and teardown.
  *
  * @param surface - Element that receives pointer input and defines the size.
  * @param canvas - Canvas to size.
@@ -42,6 +49,8 @@ function runStage(
 	let previous = 0;
 	let frameId = 0;
 	let frozen = document.documentElement.hasAttribute("data-frozen");
+	let stills = STILL_FRAMES;
+	const quality = createQuality();
 
 	const step = (dt: number): void => {
 		time += dt;
@@ -63,10 +72,18 @@ function runStage(
 	};
 
 	const loop = (now: number): void => {
-		const dt = previous
-			? Math.min(Math.max((now - previous) / 1000, 1 / 240), 1 / 30)
-			: 1 / 60;
+		const taken = previous ? (now - previous) / 1000 : 1 / 60;
+		const dt = Math.min(Math.max(taken, 1 / 240), 1 / 30);
 		previous = now;
+		// Behind the loading screen the frames are heavy and nobody's to judge by.
+		if (
+			document.documentElement.dataset.boot !== "loading" &&
+			// A gap this long is a stall or a hidden tab, not how fast it draws.
+			taken < 0.5 &&
+			quality.step(taken)
+		) {
+			resize();
+		}
 		step(dt);
 		frameId = requestAnimationFrame(loop);
 	};
@@ -81,14 +98,15 @@ function runStage(
 		stop();
 		if (frozen || document.hidden) return;
 		if (reduced.matches) {
-			for (let i = 0; i < STILL_FRAMES; i++) step(1 / 60);
+			for (let i = 0; i < stills; i++) step(1 / 60);
+			stills = STILL_AGAIN_FRAMES;
 			return;
 		}
 		frameId = requestAnimationFrame(loop);
 	};
 
 	const resize = (): void => {
-		const dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
+		const dpr = Math.min(devicePixelRatio || 1, MAX_DPR) * quality.scale;
 		const width = Math.max(1, Math.round(surface.clientWidth * dpr));
 		const height = Math.max(1, Math.round(surface.clientHeight * dpr));
 		if (canvas.width === width && canvas.height === height) return;

@@ -90,6 +90,8 @@ class FaceNav extends HTMLElement {
 	#open = false;
 	/** Shuts the ring a moment after the mouse has left it. */
 	#lingering: ReturnType<typeof setTimeout> | undefined;
+	/** Pictures drawn at least once, so none is ever blank as it fades. */
+	#drawn = new WeakSet<Entry>();
 	/** Seconds of the pictures' own motion. */
 	#time = 2;
 	/** Moves the pictures. */
@@ -354,9 +356,14 @@ class FaceNav extends HTMLElement {
 		this.#loop.run();
 	}
 
-	/** Draws every picture as it now is. */
+	/** Draws the pictures in sight, and any not yet drawn at all. */
 	#draw(): void {
-		for (const entry of this.#entries) {
+		for (const [index, entry] of this.#entries.entries()) {
+			// Shut, the other three are unseen.
+			if (!this.#open && index !== this.#face && this.#drawn.has(entry)) {
+				continue;
+			}
+			this.#drawn.add(entry);
 			const ctx = entry.canvas.getContext("2d");
 			if (!ctx) continue;
 			drawFace(ctx, entry.id, {
