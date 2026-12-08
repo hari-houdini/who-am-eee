@@ -155,3 +155,7 @@ Module "src/shared/const/space.const.ts" is not accepted by src/components/face-
 [ 1141790ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:21
 [ 1142201ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
 [ 1142293ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
+[ 1383171ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
+[ 1383492ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
+[ 1387174ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
+[ 1388682ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
