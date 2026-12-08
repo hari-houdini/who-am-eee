@@ -24,3 +24,7 @@
 # The name of everything here changes with its contents.
 /chunks/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The deploy tool uploads .xml with no type of its own.
+/sitemap.xml
+  Content-Type: application/xml
