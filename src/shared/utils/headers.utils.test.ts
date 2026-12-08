@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { headersFor, parseHeaderRules } from "./site.utils";
+import { forLocalServer, headersFor, parseHeaderRules } from "./headers.utils";
 
 const RULES = parseHeaderRules(`# a note
 /*
@@ -42,5 +42,24 @@ describe("headersFor", () => {
 		const exact = parseHeaderRules("/a\n  X: 1\n");
 		expect(headersFor(exact, "/a")).toEqual({ X: "1" });
 		expect(headersFor(exact, "/ab")).toEqual({});
+	});
+});
+
+describe("forLocalServer", () => {
+	test("drops only the order to upgrade to HTTPS", () => {
+		expect(
+			forLocalServer({
+				"Content-Security-Policy":
+					"default-src 'self'; upgrade-insecure-requests",
+				"X-A": "one",
+			}),
+		).toEqual({
+			"Content-Security-Policy": "default-src 'self'",
+			"X-A": "one",
+		});
+	});
+
+	test("leaves headers without a policy alone", () => {
+		expect(forLocalServer({ "X-A": "one" })).toEqual({ "X-A": "one" });
 	});
 });

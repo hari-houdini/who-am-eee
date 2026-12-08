@@ -23,9 +23,9 @@ plain text.
 
 ## Projects (all unfinished)
 
-- [Gone Bad](https://github.com/hari-houdini/gone-bad): a food expiry tracker that judges you for letting things rot
-- [Me Portfolio](https://github.com/hari-houdini/who-am-eee): a not-so-serious portfolio site
-- [Yo Mama](https://github.com/hari-houdini/yo-mama): an AI roast battle app
+- [Gone Bad](https://github.com/hari-houdini/gone-bad): A food expiry tracker that judges you for letting things rot.
+- [Me Portfolio](https://github.com/hari-houdini/who-am-eee): A not-so-serious portfolio site because market demands me to have one.
+- [Yo Mama](https://github.com/hari-houdini/yo-mama): An AI roast battle app. The one project that actually shipped something.
 
 ## Skills
 
@@ -34,8 +34,8 @@ plain text.
 
 ## Contact
 
-- [Email](mailto:bonjour@harihoudini.com): bonjour@harihoudini.com
 - [LinkedIn](https://www.linkedin.com/in/hari-hara-sudhan-shaktivel/)
 - [GitHub](https://github.com/hari-houdini/)
+- [Email](mailto:bonjour@harihoudini.com): bonjour@harihoudini.com
 - [X](https://x.com/im_hari_potter)
 - [Instagram](https://www.instagram.com/vavvaal_manidhan/)

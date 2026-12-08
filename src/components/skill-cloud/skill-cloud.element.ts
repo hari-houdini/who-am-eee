@@ -1,7 +1,7 @@
-import { MAX_FRAME } from "../../shared/const/scroll.const";
+import { SKILL_GROUPS } from "../../shared/const/skills.const";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
+import { createLoop } from "../../shared/utils/mark.utils";
 import { type Ball, createBall } from "./skill-cloud.ball.animation";
-import { SKILL_GROUPS } from "./skill-cloud.const";
 import styles from "./skill-cloud.module.css" with { type: "text" };
 import template from "./skill-cloud.template.html" with { type: "text" };
 
@@ -31,10 +31,9 @@ class SkillCloud extends HTMLElement {
 	#reveal = 0;
 	/** `1` arriving or here, `-1` going. */
 	#direction: 1 | -1 = 1;
-	/** Frame request, or `0`. */
-	#frame = 0;
-	/** Time of the last frame in ms. */
-	#last = 0;
+
+	/** Takes frames until there is nothing left to move. */
+	#loop = createLoop((dt) => this.#tick(dt));
 
 	constructor() {
 		super();
@@ -87,9 +86,7 @@ class SkillCloud extends HTMLElement {
 	disconnectedCallback(): void {
 		this.#controller?.abort();
 		this.#controller = null;
-		cancelAnimationFrame(this.#frame);
-		this.#frame = 0;
-		this.#last = 0;
+		this.#loop.halt();
 		for (const ball of this.#balls) ball.drop();
 		this.#balls = [];
 	}
@@ -112,21 +109,17 @@ class SkillCloud extends HTMLElement {
 
 	/** Starts the loop if it is asleep. */
 	#wake(): void {
-		if (this.#frame !== 0 || this.#balls.length === 0) return;
-		this.#last = 0;
-		this.#frame = requestAnimationFrame((now) => this.#tick(now));
+		if (this.#balls.length > 0) this.#loop.run();
 	}
 
 	/**
 	 * Takes one frame. With motion unwanted the clouds are simply there, still,
 	 * and the loop sleeps.
 	 *
-	 * @param now - Frame time in ms.
+	 * @param dt - Seconds elapsed.
+	 * @returns Whether another frame is wanted.
 	 */
-	#tick(now: number): void {
-		const dt =
-			this.#last === 0 ? 0 : Math.min(MAX_FRAME, (now - this.#last) / 1000);
-		this.#last = now;
+	#tick(dt: number): boolean {
 		const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const seconds = this.#direction === 1 ? ARRIVE : LEAVE;
 		this.#reveal = calm
@@ -137,11 +130,12 @@ class SkillCloud extends HTMLElement {
 					0,
 					Math.min(1, this.#reveal + (this.#direction * dt) / seconds),
 				);
-		for (const ball of this.#balls) ball.frame(dt, this.#reveal, calm);
-		this.#frame =
-			calm || (this.#direction === -1 && this.#reveal === 0)
-				? 0
-				: requestAnimationFrame((t) => this.#tick(t));
+		// Every cloud is measured before any is moved.
+		const sizes = this.#balls.map((ball) => ball.measure());
+		for (const [index, ball] of this.#balls.entries()) {
+			ball.frame(dt, this.#reveal, calm, sizes[index] ?? 0);
+		}
+		return !calm && (this.#direction === 1 || this.#reveal > 0);
 	}
 }
 

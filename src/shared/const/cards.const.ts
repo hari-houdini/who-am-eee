@@ -1,5 +1,4 @@
 import type {
-	CardData,
 	CardThemeId,
 	CardThemeSpec,
 	FanTune,
@@ -62,60 +61,4 @@ const FAN_TUNE: Record<CardThemeId, FanTune> = {
 	doppler: { step: 13, twist: -8, stair: 0.02 },
 };
 
-/**
- * The owner's work and study, in the owner's order.
- *
- * @remarks Only what the evidence on hand states: no roles, duties or claims
- * beyond it.
- */
-const CAREER: readonly CardData[] = [
-	{
-		id: "pixel-toys",
-		kicker: "Work",
-		lead: "Pixel",
-		rest: "Toys",
-		line: "Senior Web Engineer.",
-		facts: "2022 to present",
-		tags: "",
-		accent: "cyan",
-	},
-	{
-		id: "zoho",
-		kicker: "Work",
-		lead: "Zoho",
-		rest: "Corporation",
-		line: "Before Pixel Toys.",
-		facts: "2018 to 2021",
-		tags: "",
-		accent: "acid",
-	},
-	{
-		id: "warwick",
-		kicker: "Study",
-		lead: "Warwick",
-		rest: "Business School",
-		line: "MSc Management of Information Systems and Digital Innovation.",
-		facts: "2021 to 2022",
-		tags: "",
-		accent: "violet",
-	},
-	{
-		id: "anna-university",
-		kicker: "Study",
-		lead: "Anna",
-		rest: "University",
-		line: "B.E. Electronics and Communication Engineering.",
-		facts: "2014 to 2018",
-		tags: "",
-		accent: "pink",
-	},
-];
-
-export {
-	CARD_THEMES,
-	CARDS_SHOWN_EVENT,
-	CAREER,
-	DEFAULT_THEME,
-	FAN_TUNE,
-	REVEAL,
-};
+export { CARD_THEMES, CARDS_SHOWN_EVENT, DEFAULT_THEME, FAN_TUNE, REVEAL };

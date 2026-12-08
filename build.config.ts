@@ -56,21 +56,5 @@ if (!result.success) {
   process.exit(1);
 }
 
-// Post-build: pre-compress all JS, CSS and HTML with brotli and gzip.
-// The Bun server reads these sidecar files when Accept-Encoding matches,
-// serving pre-compressed responses with zero CPU cost per request.
-if (isProd) {
-  const files = await Array.fromAsync(
-    new Bun.Glob('**/*.{js,css,html}').scan({ cwd: './dist' }),
-  );
-  await Promise.all(
-    files.flatMap((f) => [
-      Bun.$`gzip -k -f -9 dist/${f}`.quiet(),
-      Bun.$`brotli -k -f --best dist/${f}`.quiet(),
-    ]),
-  );
-  console.log(`Compressed ${files.length} assets`);
-}
-
 console.log('Build complete');
 process.exit(0);

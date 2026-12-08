@@ -6,7 +6,12 @@ import { createProgram, programsReady } from "./webgl.utils";
  * the driver answers.
  */
 function fakeContext() {
-	const state = { done: false, ok: true, linkChecks: 0 };
+	const state = {
+		done: false,
+		ok: true,
+		linkChecks: 0,
+		bound: [] as string[],
+	};
 	const gl = {
 		COMPLETION_STATUS_KHR: 1,
 		LINK_STATUS: 2,
@@ -16,6 +21,8 @@ function fakeContext() {
 		compileShader: () => {},
 		attachShader: () => {},
 		linkProgram: () => {},
+		bindAttribLocation: (_: unknown, location: number, name: string) =>
+			state.bound.push(`${location}:${name}`),
 		useProgram: () => {},
 		getUniformLocation: () => null,
 		getAttachedShaders: () => [],
@@ -62,5 +69,19 @@ describe("programsReady", () => {
 		createProgram(gl, "v", "f").use();
 		expect(state.linkChecks).toBe(1);
 		expect(programsReady(gl)).toBe(true);
+	});
+});
+
+describe("createProgram", () => {
+	test("puts the named inputs at 0, 1 and so on", () => {
+		const { gl, state } = fakeContext();
+		createProgram(gl, "v", "f", ["aPosition", "aTrait"]);
+		expect(state.bound).toEqual(["0:aPosition", "1:aTrait"]);
+	});
+
+	test("throws where no program can be made", () => {
+		const { gl } = fakeContext();
+		Object.assign(gl, { createProgram: () => null });
+		expect(() => createProgram(gl, "v", "f")).toThrow("program");
 	});
 });

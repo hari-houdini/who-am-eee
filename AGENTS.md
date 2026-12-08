@@ -364,7 +364,6 @@ Adding any new package requires all of the following:
 **Currently approved:**
 
 - `lenis@^1.3.23` — smooth scroll with lerp control (no native CSS equivalent)
-- `figlet@^1.11.0` — ASCII art for the server-side terminal API
 
 Self-host all CDN-linked CSS/fonts where feasible to avoid loosening the CSP.
 

@@ -13,6 +13,8 @@ function fakeCanvas(gl: unknown): HTMLCanvasElement {
 		height: 0,
 		getContext: () => gl,
 		toDataURL: () => "data:image/webp;base64,x",
+		toBlob: (done: (blob: Blob) => void) =>
+			done(new Blob(["x"], { type: "image/webp" })),
 	} as unknown as HTMLCanvasElement;
 }
 
@@ -81,6 +83,13 @@ describe("sceneUrlFor", () => {
 	test("without WebGL there is no painting", async () => {
 		expect(await sceneUrlFor("land:0", () => fakeCanvas(null))).toBeNull();
 	});
+	test("a painting that cannot be encoded is none", async () => {
+		const create = () =>
+			Object.assign(fakeCanvas(fakeGl(true)), {
+				toBlob: (done: (blob: null) => void) => done(null),
+			});
+		expect(await sceneUrlFor("land:1", create)).toBeNull();
+	});
 	test("paints each scene once", async () => {
 		let made = 0;
 		const create = () => {
@@ -92,7 +101,7 @@ describe("sceneUrlFor", () => {
 				sceneUrlFor(scene, create),
 				sceneUrlFor(scene, create),
 			]);
-			expect(first).toStartWith("data:image/webp");
+			expect(first).toStartWith("blob:");
 			expect(again).toBe(first as string);
 		}
 		expect(made).toBe(2);

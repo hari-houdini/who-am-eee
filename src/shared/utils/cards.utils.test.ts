@@ -1,24 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { CARD_THEMES } from "../const/cards.const";
-import {
-	buildCards,
-	buildProjectDeck,
-	parseThemeHash,
-	poseFor,
-} from "./cards.utils";
-
-describe("buildCards", () => {
-	test("makes seven cards with unique ids", () => {
-		const cards = buildCards();
-		expect(cards).toHaveLength(7);
-		expect(new Set(cards.map((c) => c.id)).size).toBe(7);
-	});
-	test("projects carry the owner's progress and stack", () => {
-		const bad = buildCards().find((c) => c.id === "gone-bad");
-		expect(bad?.facts).toContain("03/2026");
-		expect(bad?.tags).toContain("Supabase");
-	});
-});
+import { buildProjectDeck, parseThemeHash, poseFor } from "./cards.utils";
 
 describe("parseThemeHash", () => {
 	test("reads a known design with or without the hash", () => {

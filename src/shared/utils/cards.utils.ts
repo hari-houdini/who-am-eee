@@ -1,4 +1,4 @@
-import { CARD_THEMES, CAREER, FAN_TUNE } from "../const/cards.const";
+import { CARD_THEMES, FAN_TUNE } from "../const/cards.const";
 import { PROJECTS } from "../const/project.const";
 import type {
 	CardAccent,
@@ -9,30 +9,6 @@ import type {
 
 /** Accents the projects take in turn. */
 const PROJECT_ACCENTS: readonly CardAccent[] = ["acid", "pink", "cyan"];
-
-/**
- * Builds every card in the order the carousel shows them: work and projects
- * interleaved, so neighbours never look alike.
- *
- * @returns Seven cards.
- */
-function buildCards(): CardData[] {
-	const projects: CardData[] = PROJECTS.map((project, index) => ({
-		id: project.slug,
-		kicker: "Side project",
-		lead: project.lead,
-		rest: project.rest,
-		line: project.tagline,
-		facts: `Started ${project.started} · About ${project.progress}%`,
-		tags: project.stack.join(" / "),
-		accent: PROJECT_ACCENTS[index % PROJECT_ACCENTS.length] ?? "acid",
-	}));
-	const [pixel, zoho, warwick, anna] = CAREER;
-	const [goneBad, portfolio, yoMama] = projects;
-	return [pixel, goneBad, portfolio, yoMama, zoho, warwick, anna].filter(
-		(card): card is CardData => card !== undefined,
-	);
-}
 
 /**
  * Builds the Prism's cards, one for each side project.
@@ -104,4 +80,4 @@ function poseFor(
 	};
 }
 
-export { buildCards, buildProjectDeck, parseThemeHash, poseFor };
+export { buildProjectDeck, parseThemeHash, poseFor };

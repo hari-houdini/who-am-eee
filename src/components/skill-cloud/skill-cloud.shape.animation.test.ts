@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { SKILL_GROUPS } from "../../shared/const/skills.const";
 import { body } from "./skill-cloud.body.animation";
-import { SKILL_GROUPS } from "./skill-cloud.const";
 import {
 	facing,
 	project,

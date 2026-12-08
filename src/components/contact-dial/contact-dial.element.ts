@@ -1,6 +1,6 @@
-import { MAX_FRAME } from "../../shared/const/scroll.const";
 import { SOCIALS } from "../../shared/const/socials.const";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
+import { createLoop } from "../../shared/utils/mark.utils";
 import { RIDE, SPIN } from "./contact-dial.const";
 import { createGlass, type Glass } from "./contact-dial.gl.animation";
 import styles from "./contact-dial.module.css" with { type: "text" };
@@ -114,10 +114,6 @@ class ContactDial extends HTMLElement {
 	#direction: 1 | -1 = 1;
 	/** Seconds of its own motion. */
 	#time = 0;
-	/** Frame request, or `0`. */
-	#frame = 0;
-	/** Time of the last frame in ms. */
-	#last = 0;
 	/** The link spelled out below. */
 	#chosen = FIRST;
 	/** The link last written to the page, or `-1` before the first. */
@@ -128,6 +124,9 @@ class ContactDial extends HTMLElement {
 	#press: { x: number; y: number; at: number; angle: number } | null = null;
 	/** Set once a press has moved, so that it follows no link. */
 	#dragged = false;
+
+	/** Takes frames until there is nothing left to move. */
+	#loop = createLoop((dt) => this.#tick(dt));
 
 	constructor() {
 		super();
@@ -249,9 +248,7 @@ class ContactDial extends HTMLElement {
 	disconnectedCallback(): void {
 		this.#controller?.abort();
 		this.#controller = null;
-		cancelAnimationFrame(this.#frame);
-		this.#frame = 0;
-		this.#last = 0;
+		this.#loop.halt();
 		this.#glass?.drop();
 		this.#glass = null;
 	}
@@ -366,21 +363,17 @@ class ContactDial extends HTMLElement {
 
 	/** Starts the loop if it is asleep. */
 	#wake(): void {
-		if (this.#frame !== 0) return;
-		this.#last = 0;
-		this.#frame = requestAnimationFrame((now) => this.#tick(now));
+		this.#loop.run();
 	}
 
 	/**
 	 * Takes one frame. With motion unwanted the station is simply there, still,
 	 * and the loop sleeps.
 	 *
-	 * @param now - Frame time in ms.
+	 * @param dt - Seconds elapsed.
+	 * @returns Whether another frame is wanted.
 	 */
-	#tick(now: number): void {
-		const dt =
-			this.#last === 0 ? 0 : Math.min(MAX_FRAME, (now - this.#last) / 1000);
-		this.#last = now;
+	#tick(dt: number): boolean {
 		const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		if (calm) {
 			this.#reveal = this.#direction === 1 ? 1 : 0;
@@ -400,10 +393,7 @@ class ContactDial extends HTMLElement {
 			);
 		}
 		this.#render();
-		this.#frame =
-			calm || (this.#direction === -1 && this.#reveal === 0)
-				? 0
-				: requestAnimationFrame((t) => this.#tick(t));
+		return !calm && (this.#direction === 1 || this.#reveal > 0);
 	}
 
 	/** Writes the plate, the beads, the words and the station. */

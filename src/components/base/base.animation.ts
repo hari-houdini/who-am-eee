@@ -15,6 +15,12 @@ import {
 	programsReady,
 } from "../../shared/utils/webgl.utils";
 import { BASE, FACE_TILT } from "./base.const";
+import {
+	coldFace,
+	drawingsFor,
+	mayWarm,
+	traceFor,
+} from "./base.schedule.animation";
 import type { Light, Triple } from "./base.types";
 import { createGround } from "./ground.animation";
 import { spaceView } from "./passage.animation";
@@ -233,41 +239,36 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				held: pose.held,
 				frozen: false,
 			};
-			const cold = [pose.face, 0, 1, 2, 3].find((face) => !warmed.has(face));
+			const cold = coldFace(pose.face, warmed);
 			if (worlds && cold !== undefined) {
 				// Built one at a time, a few frames apart, so the loading screen can
 				// paint between them. A first draw is what compiles a space's shaders.
 				// Its shaders compile in the background first, so nothing freezes.
-				if (count % 4 === 0 && worlds.prepare(cold)) {
+				if (mayWarm(count) && worlds.prepare(cold)) {
 					const view = viewOf(cold);
 					worlds.draw(cold, dt, { ...input, active: false, view });
 					warmed.add(cold);
 					report(`face${cold}` as BootStep);
 				}
 			} else if (worlds) {
-				const seen = inside ? [] : facesSeen(pose.yaw, pitch, pose.dist);
-				// The space ahead moves every frame; one seen aslant, every other at rest.
-				worlds.draw(pose.face, dt, { ...input, view: viewOf(pose.face) });
-				for (const face of seen) {
-					if (face === pose.face) continue;
-					if (moving || !worlds.texture(face) || (count + face) % 2 === 0) {
-						const view = viewOf(face);
-						worlds.draw(face, dt * 2, { ...input, active: false, view });
-					}
-				}
-				// A resize empties the pictures; those out of sight are redrawn in turn.
-				const empty = [0, 1, 2, 3].find((face) => !worlds?.texture(face));
-				if (empty !== undefined && count % 20 === 0) {
-					const view = viewOf(empty);
-					worlds.draw(empty, dt, { ...input, active: false, view });
+				const drawings = drawingsFor({
+					front: pose.face,
+					seen: inside ? [] : facesSeen(pose.yaw, pitch, pose.dist),
+					moving,
+					count,
+					empty: (face) => !worlds?.texture(face),
+				});
+				for (const { face, pace, led } of drawings) {
+					worlds.draw(face, dt * pace, {
+						...input,
+						active: led && input.active,
+						view: viewOf(face),
+					});
 				}
 			}
-			// Nothing of this is seen yet, and tracing it every frame would starve the
-			// loading screen. Draw the first frame, and one with every space in it.
-			if (veiled && count > 1) {
-				if (traced || warmed.size < 4) return;
-				traced = true;
-			}
+			const trace = traceFor(veiled, count, warmed.size === 4, traced);
+			if (trace === "skip") return;
+			if (trace === "last") traced = true;
 			if (inside) {
 				// The screen is the space: nothing of the cube is traced.
 				const picture = worlds?.texture(pose.face);

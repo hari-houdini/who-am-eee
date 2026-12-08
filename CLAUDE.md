@@ -310,6 +310,10 @@ Also banned:
 
 ### Server security headers
 
+`public/_headers` is the one copy of these headers. Cloudflare sends them, and
+the dev server and browser tests read them from it. Change them there. Its
+comments say where it differs from the example below, and why.
+
 Every `Bun.serve()` response must include these headers.
 Define them once and spread into every `Response`:
 
@@ -364,7 +368,6 @@ Adding any new package requires all of the following:
 **Currently approved:**
 
 - `lenis@^1.3.23` — smooth scroll with lerp control (no native CSS equivalent)
-- `figlet@^1.11.0` — ASCII art for the server-side terminal API
 - `three@^0.187.0` — WebGL renderer, planar reflector and bloom post-processing for the spaces inside the home page's cube (no Bun built-in does 3D). Dev dependency, loaded lazily after the cube is on screen.
 - `selenium-webdriver@4.49.0` (with `@types/selenium-webdriver`), `playwright-core@1.65.2` and `lighthouse@13.7.0` — browser tests and audits, asked for by the owner. Dev dependencies only, never shipped, so the size and transitive-dependency limits above are waived for them.
 
@@ -527,7 +530,7 @@ Playwright (`playwright-core`, driving the installed Chrome) is used only for
 
 ### Running tests
 - The tests read `dist/`, served by `e2e/site.utils.ts` the way Cloudflare
-  serves it. They are skipped unless `E2E` is set, so `bun test` stays quick.
+  serves it (`bun run serve:prod` starts the same server). They are skipped unless `E2E` is set, so `bun test` stays quick.
   They need a local Chrome and a real graphics chip, and do not run in CI.
 - All tests (builds first): `bun run test:e2e`
 - A single file: `E2E=1 bun test ./e2e/smoke.test.ts`
