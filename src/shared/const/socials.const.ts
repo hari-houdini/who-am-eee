@@ -1,10 +1,12 @@
 /**
  * The owner's links and icons, as published on the previous site, most useful
- * first. `icon` is path data filled with the even-odd rule inside `viewBox`.
+ * first. `icon` is path data filled with the even-odd rule inside `viewBox`;
+ * `handle` is how the owner is written there.
  */
 const SOCIALS = [
 	{
 		id: "linkedin",
+		handle: "in/hari-hara-sudhan-shaktivel",
 		label: "LinkedIn",
 		href: "https://www.linkedin.com/in/hari-hara-sudhan-shaktivel/",
 		viewBox: "0 0 24 24",
@@ -12,6 +14,7 @@ const SOCIALS = [
 	},
 	{
 		id: "github",
+		handle: "hari-houdini",
 		label: "GitHub",
 		href: "https://github.com/hari-houdini/",
 		viewBox: "84 7399 20 20",
@@ -19,6 +22,7 @@ const SOCIALS = [
 	},
 	{
 		id: "email",
+		handle: "bonjour@harihoudini.com",
 		label: "Email",
 		href: "mailto:bonjour@harihoudini.com",
 		viewBox: "0 0 24 24",
@@ -26,6 +30,7 @@ const SOCIALS = [
 	},
 	{
 		id: "x",
+		handle: "@im_hari_potter",
 		label: "X",
 		href: "https://x.com/im_hari_potter",
 		viewBox: "0 0 24 24",
@@ -33,6 +38,7 @@ const SOCIALS = [
 	},
 	{
 		id: "instagram",
+		handle: "@vavvaal_manidhan",
 		label: "Instagram",
 		href: "https://www.instagram.com/vavvaal_manidhan/",
 		viewBox: "0 0 24 24",

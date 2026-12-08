@@ -47,13 +47,27 @@
 	white-space: nowrap;
 }
 
+/*
+ * The stage spans the screen, so it takes no pointer: what it holds says which
+ * of its parts do, and a press beside them is the flight's.
+ */
 .deck__stage {
 	width: 100%;
-	pointer-events: auto;
 }
 
 .deck__cards {
 	--card-w: min(18rem, 62vw, 33vh);
+}
+
+/*
+ * The dial fades its own parts: a faded parent would cut its frost off from the
+ * flight behind.
+ */
+:host([deck="contact"]) .deck,
+:host([deck="contact"][open]) .deck {
+	background: none;
+	opacity: 1;
+	transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

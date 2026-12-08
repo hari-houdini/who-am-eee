@@ -50,6 +50,8 @@
 		rotateY(calc(var(--ry, 0) * 1deg)) rotate(calc(var(--rz, 0) * 1deg))
 		scale(var(--sc, 1));
 	transform-origin: var(--origin, 50% 50%);
+	/* Inside a face the space around the cards takes no pointer; they do. */
+	pointer-events: auto;
 	cursor: pointer;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
@@ -223,6 +225,7 @@
 	border-radius: 50%;
 	background: none;
 	color: var(--void-title);
+	pointer-events: auto;
 	cursor: pointer;
 	transition: border-color 0.2s ease;
 }

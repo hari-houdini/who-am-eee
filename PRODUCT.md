@@ -120,6 +120,16 @@ Bun runtime, no framework.
   the back holds what it is. Each is pictured as the chosen Crystal: a cluster
   of cut glass, solid as far as it is built and only light beyond. The other
   variations were discarded.
+  Contact is inside the Eclipse (`<contact-dial>`): the previous site's five
+  links as the modules of a small space station, a perfect circle of thin lines
+  round a dark moon, which spins, is built on arrival and taken in on leaving.
+  The link pointed at is spelled out below with an "Open" button. The chosen
+  station is Sails: an inner ring of links and five long masts of glass solar
+  sails. No frosted glass joins the links to the core. The other stations and the
+  first round's dials were discarded.
+  In every face that holds a section, only its cards or station and their
+  controls take the pointer, so pressing and holding beside them still jumps the
+  flight.
 
 ## Brand Commitments
 

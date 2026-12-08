@@ -124,6 +124,15 @@ number and progress in place of the label. The owner chose Crystal and had the
 rest removed: one cluster of cut glass per project, clear around it so the pane
 stays transparent, solid as far as the project is built and a faint ghost beyond.
 
+Inside the Eclipse is Contact, a dial that enters and leaves gracefully. Of the
+first five the owner chose Accretion, then asked: no frosted glass joining the
+links to the core, a perfect circle that reads as a minimalistic international
+space station, simple lines between the links, and a spin; glass morphism, 3D,
+hyper-realistic, very abstract. The owner chose Sails and had the rest removed.
+Pressing and holding beside the station, or beside the Journey and Projects
+cards, must still trigger the light-speed jump, so only a section's own cards,
+station and controls may take the pointer.
+
 ## Direction contract
 
 THESIS: One cube that is bigger inside than out, four times over. Refuses a

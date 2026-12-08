@@ -4,7 +4,7 @@ import { loadSpaceMono } from "../../shared/utils/space-mono.utils";
 import styles from "./face-deck.module.css" with { type: "text" };
 import template from "./face-deck.template.html" with { type: "text" };
 
-/** What is asked of the carousel, which the page defines. */
+/** What is asked of the carousel or dial, which the page defines. */
 type Deck = HTMLElement & {
 	/** Folds the cards away. */
 	leave?: () => void;
@@ -19,7 +19,7 @@ const FOLD = 900;
  * `<face-deck>` a face's cards, inside its space: `space` names the face, `deck`
  * and `theme` the cards, and `label` the section. The page sets `open` while the
  * visitor stands there. The cards are made on arrival and dropped on leaving, so
- * nothing of them listens elsewhere.
+ * nothing of them listens elsewhere. The contact deck is a dial instead.
  *
  * @customElement face-deck
  */
@@ -108,7 +108,10 @@ class FaceDeck extends HTMLElement {
 		if (this.hasAttribute("open")) {
 			loadSpaceMono();
 			this.#deck?.remove();
-			const deck: Deck = document.createElement("card-carousel");
+			const dial = this.getAttribute("deck") === "contact";
+			const deck: Deck = document.createElement(
+				dial ? "contact-dial" : "card-carousel",
+			);
 			deck.classList.add("deck__cards");
 			deck.setAttribute("deck", this.getAttribute("deck") ?? "");
 			deck.setAttribute("theme", this.getAttribute("theme") ?? "");
