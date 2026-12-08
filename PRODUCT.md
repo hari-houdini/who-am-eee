@@ -51,6 +51,25 @@ Bun runtime, no framework.
   vgpu.sh). The chosen design is Hairline: a single thread of white light, very
   widely set, with one slow glint crossing it, the name above the cube and the
   designation below. Rim and every other design tried were removed.
+  The portal has ambient sound that plays by default (from the visitor's first
+  press or key where the browser demands it) and never ends: warm tape-like synth
+  chords, a restrained sub-bass drone, air, mains hum and fine grains in a large
+  hall, with no drums, melody or sharp changes. It is synthesised live, so there
+  is nothing to license. The chosen soundscape is Abyss: dark and slow, deep in
+  bass, hum and hall (reference for feel: orchestrated.nl). A mute button sits low
+  on the right: the word "Mute" or "Unmute" beside a small abstract mark that
+  moves while there is sound and rests when there is not. A choice of silence is
+  remembered. The chosen mark is Silk, a ribbon
+  of hairlines that closes into one line when silent. Inside a space, a "Home"
+  button of the same make sits high on the right and leads back to the cube; its
+  chosen mark is Wake. A navigation to the four faces is on the cube and in the
+  spaces: a living picture of each space and its name, with no descriptions, in
+  the same spirit. The chosen design is Orbit, a ring that turns the face shown to
+  its foot; faces neither shown nor hovered rest at reduced visibility. The ring is
+  shut to the face shown, in a Halo, until pressed. Controls that share a line are
+  set apart to its two ends; a control alone on its line is centred. So on a wide
+  screen the shut ring stands at the left gutter across from Mute, and where Mute
+  moves to the top (48rem and under) the ring is centred at the foot.
   Abstract space (`/space`) is the second destination being designed. The deep
   ocean (`/ocean`) was discarded. Of the first five spaces the owner kept Gate,
   Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one
@@ -86,6 +105,15 @@ Bun runtime, no framework.
   intro opens the cards like a hand (Unfold, chosen from five tried).
   The seven cards are the owner's work, projects and study, using only the
   evidence on hand.
+  Each face of the cube is a part of the portfolio, taken one at a time, and the
+  navigation calls it by that: Journey (work and study; the Gate), Projects (the
+  Prism), Skills (Lightspeed) and Contact (the Eclipse). Journey comes first:
+  inside the Gate, the four phases of the previous site's timeline (Anna
+  University, Zoho, Warwick, Pixel Toys, oldest first) hang as Mosaic cards in
+  the Fan, and the chosen card turns over to its story. The chosen cards
+  are Terrain frost at full transparency: clear frosted glass holding a night
+  landscape for each phase (ripples, terraces, meeting ridges, towers), with the
+  flight blurred behind. The other variations were discarded.
 
 ## Brand Commitments
 

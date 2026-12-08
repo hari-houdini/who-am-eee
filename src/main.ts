@@ -1,6 +1,10 @@
 // First, so it is listening before anything reports.
 import "./components/boot-veil/boot-veil.element";
+// Before the cube, to hear which face it first shows.
+import "./components/face-nav/face-nav.element";
 import "./components/base/base.element";
+import "./components/soundscape/soundscape.element";
+import "./components/home-button/home-button.element";
 import {
 	BOOT_DONE_EVENT,
 	BOOT_SKIP_EVENT,
@@ -11,19 +15,40 @@ import {
 	PASSAGE_SPACES,
 	PASSAGE_THROUGH_EVENT,
 } from "./shared/const/passage.const";
-import {
-	SPACE_PICK_EVENT,
-	SPACE_SHOWN_EVENT,
-} from "./shared/const/space.const";
+import { SPACE_PICK_EVENT } from "./shared/const/space.const";
 import { REDRAW_EVENT } from "./shared/const/stage.const";
 import type { BootStep } from "./shared/types/boot.types";
 import type { WorldsFactory } from "./shared/types/passage.types";
 import type { SpaceId } from "./shared/types/space.types";
 import { parseSpaceHash } from "./shared/utils/space.utils";
-import { loadSpaceMono } from "./shared/utils/space-mono.utils";
 
 /** Leads from a space back out to the cube. */
-const back = document.querySelector<HTMLButtonElement>(".back");
+const back = document.querySelector<HTMLElement>("home-button");
+
+/** Work and study, shown inside the Gate. */
+const journey = document.querySelector<HTMLElement>("gate-journey");
+
+/** Set once the Gate's cards have been asked for. */
+let dealt = false;
+
+/**
+ * Brings the Gate's cards out or puts them away. Their code is fetched on the
+ * first visit.
+ *
+ * @param id - The space the visitor stands in, or `null` on the cube.
+ */
+function showSection(id: SpaceId | null): void {
+	const here = id === "blades";
+	if (here && !dealt) {
+		dealt = true;
+		Promise.all([
+			import("./components/holo-card/holo-card.element"),
+			import("./components/card-carousel/card-carousel.element"),
+			import("./components/gate-journey/gate-journey.element"),
+		]);
+	}
+	journey?.toggleAttribute("open", here);
+}
 
 /** The cube, which the spaces are drawn inside. */
 const cube = document.querySelector<HTMLElement & { worlds?: WorldsFactory }>(
@@ -33,8 +58,8 @@ const cube = document.querySelector<HTMLElement & { worlds?: WorldsFactory }>(
 /** The title the page has while the visitor is outside. */
 const TITLE = document.title;
 
-/** Names and captions of the spaces, while the visitor is inside one. */
-let beyond: HTMLElement | null = null;
+/** Set while the visitor is inside a space. */
+let within = false;
 
 /** Set when the spaces' code could not be had. */
 let lost = false;
@@ -49,9 +74,9 @@ function dress(inside: boolean): void {
 	document.documentElement.classList.toggle("space-page", inside);
 	if (back) back.hidden = !inside;
 	if (!inside) {
-		beyond?.remove();
-		beyond = null;
+		within = false;
 		document.title = TITLE;
+		showSection(null);
 	}
 }
 
@@ -60,26 +85,18 @@ function dress(inside: boolean): void {
  *
  * @param id - The space.
  */
-async function welcome(id: SpaceId): Promise<void> {
+function welcome(id: SpaceId): void {
 	if (lost) {
 		// The space page itself is the fallback.
 		location.assign(`/space#${id}`);
 		return;
 	}
 	dress(true);
+	showSection(id);
 	document.title = `${PASSAGE_SPACES.find((space) => space.id === id)?.name ?? "Space"} | Hari Houdini`;
-	loadSpaceMono();
-	await import("./components/space-picker/space-picker.element");
-	if (!document.documentElement.classList.contains("space-page")) return;
-	if (!beyond) {
-		beyond = document.createElement("nav");
-		beyond.classList.add("beyond");
-		beyond.setAttribute("aria-label", "Spaces");
-		beyond.appendChild(document.createElement("space-picker"));
-		document.body.appendChild(beyond);
-		back?.focus({ preventScroll: true });
-	}
-	dispatchEvent(new CustomEvent(SPACE_SHOWN_EVENT, { detail: id }));
+	// The way out takes the focus on arrival, not on a hop between spaces.
+	if (!within) back?.focus({ preventScroll: true });
+	within = true;
 }
 
 /** Returns to the cube, by history when that is how the visitor came in. */
@@ -113,7 +130,7 @@ addEventListener(PASSAGE_THROUGH_EVENT, (e) => {
 	} else {
 		history.pushState({ beyond: true }, "", url);
 	}
-	void welcome(id);
+	welcome(id);
 });
 addEventListener("popstate", () => {
 	const id = parseSpaceHash(location.hash);
@@ -123,9 +140,9 @@ addEventListener("popstate", () => {
 });
 back?.addEventListener("click", leave);
 window.addEventListener("keydown", (e) => {
-	if (e.key === "Escape" && beyond) leave();
+	if (e.key === "Escape" && within) leave();
 });
-if (linked) void welcome(linked);
+if (linked) welcome(linked);
 
 /**
  * @param step - What the page itself has made ready.
@@ -143,6 +160,8 @@ if (cube) {
 	new MutationObserver(() => {
 		if (cube.hasAttribute("data-fallback")) {
 			dispatchEvent(new Event(BOOT_SKIP_EVENT));
+			// With no cube there are no faces to go to.
+			document.querySelector("face-nav")?.remove();
 		}
 	}).observe(cube, { attributeFilter: ["data-fallback"] });
 }
@@ -152,14 +171,10 @@ document.fonts.forEach((face) => {
 	faces.push(face.load());
 });
 Promise.allSettled(faces).then(() => ready("fonts"));
-loadSpaceMono();
 
 // The spaces, Three.js included, follow once the cube is on screen.
-Promise.all([
-	import("./components/space-stage/space-stage.worlds.animation"),
-	import("./components/space-picker/space-picker.element"),
-])
-	.then(([{ createWorlds }]) => {
+import("./components/space-stage/space-stage.worlds.animation")
+	.then(({ createWorlds }) => {
 		if (cube) cube.worlds = createWorlds;
 		ready("code");
 	})

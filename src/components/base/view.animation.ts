@@ -1,4 +1,5 @@
 import {
+	PASSAGE_FACING_EVENT,
 	PASSAGE_RETURN_EVENT,
 	PASSAGE_SPACES,
 	PASSAGE_THROUGH_EVENT,
@@ -314,6 +315,7 @@ function createTurning(
 			if (face !== shown) {
 				shown = face;
 				if (facing) facing.textContent = `Facing ${config.spaces[face] ?? ""}`;
+				dispatchEvent(new CustomEvent(PASSAGE_FACING_EVENT, { detail: face }));
 			}
 			const square = squareYaw(face, orbit.yaw);
 			// `yaw` here is the walking camera's turn, zero where it started.

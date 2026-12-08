@@ -16,7 +16,7 @@ import {
 	tiltFor,
 	wakefulness,
 } from "../../shared/utils/holo.utils";
-import { artUrlFor } from "./holo-card.art.animation";
+import { artUrlFor, phaseUrlFor } from "./holo-card.art.animation";
 import styles from "./holo-card.module.css" with { type: "text" };
 import template from "./holo-card.template.html" with { type: "text" };
 
@@ -44,11 +44,16 @@ type Motion = {
  * `acid` or `violet`; `theme` names one of the card designs. The light-speed
  * design also carries a painting that slides under the engraving.
  *
+ * A card of the journey carries more: `phase` (0 to 3) paints that phase and
+ * makes the card clear glass over it; `near` also blurs what is behind, which is
+ * kept to the cards at the front; and `turned` shows the back, filled by the
+ * `card-heading` and `card-story` slots.
+ *
  * @customElement holo-card
  */
 class HoloCard extends HTMLElement {
 	/** Attributes that change how the card looks. */
-	static observedAttributes = ["active", "accent", "theme"];
+	static observedAttributes = ["active", "accent", "theme", "phase"];
 
 	/** Removes every listener at once. */
 	#controller: AbortController | null = null;
@@ -73,6 +78,9 @@ class HoloCard extends HTMLElement {
 
 	/** The design currently drawn, or `null` before the first. */
 	#drawn: CardThemeId | null = null;
+
+	/** Set once the phase's painting has been asked for. */
+	#asked = false;
 
 	/** `true` while the page's freeze control is on. */
 	#frozen = false;
@@ -179,6 +187,19 @@ class HoloCard extends HTMLElement {
 		const theme = this.#theme();
 		for (const id of THEMES) holo.classList.toggle(`holo--${id}`, id === theme);
 		this.#draw(theme);
+		this.#paintPhase();
+	}
+
+	/** Paints the phase named by `phase`; a card keeps the one it is dealt. */
+	#paintPhase(): void {
+		const phase = this.getAttribute("phase");
+		if (phase === null || this.#asked) return;
+		this.#asked = true;
+		phaseUrlFor(Number(phase)).then((url) => {
+			if (!url || !this.#art) return;
+			this.#art.style.backgroundImage = `url("${url}")`;
+			this.shadowRoot?.querySelector(".holo")?.classList.add("holo--art");
+		});
 	}
 
 	/**

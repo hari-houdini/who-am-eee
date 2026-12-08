@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { artUrlFor } from "./holo-card.art.animation";
+import { artUrlFor, phaseUrlFor } from "./holo-card.art.animation";
 
 /**
  * A canvas stand-in that records whether it was asked to paint.
@@ -60,6 +60,32 @@ describe("artUrlFor", () => {
 		const first = artUrlFor("doppler", create);
 		expect(first).toStartWith("data:image/webp");
 		expect(artUrlFor("doppler", create)).toBe(first as string);
+		expect(made).toBe(1);
+	});
+});
+
+describe("phaseUrlFor", () => {
+	test("knows only the four phases", async () => {
+		const create = () => fakeCanvas(fakeGl(true));
+		for (const phase of [-1, 4, 1.5, Number.NaN]) {
+			expect(await phaseUrlFor(phase, create)).toBeNull();
+		}
+	});
+	test("without WebGL there is no painting", async () => {
+		expect(await phaseUrlFor(0, () => fakeCanvas(null))).toBeNull();
+	});
+	test("paints each phase once", async () => {
+		let made = 0;
+		const create = () => {
+			made++;
+			return fakeCanvas(fakeGl(true));
+		};
+		const [first, again] = await Promise.all([
+			phaseUrlFor(3, create),
+			phaseUrlFor(3, create),
+		]);
+		expect(first).toStartWith("data:image/webp");
+		expect(again).toBe(first as string);
 		expect(made).toBe(1);
 	});
 });

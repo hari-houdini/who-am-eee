@@ -1,0 +1,64 @@
+/*
+ * The four phases, held up inside the Gate. The flight goes on behind them and
+ * through their glass, only slightly dimmed where they hang.
+ */
+:host {
+	position: fixed;
+	z-index: 1;
+	inset: 0;
+	display: block;
+	visibility: hidden;
+	pointer-events: none;
+	/* Long enough for the cards to fold away before the rest goes. */
+	transition: visibility 0s 0.9s;
+}
+
+:host([open]) {
+	visibility: visible;
+	transition: visibility 0s;
+}
+
+.journey {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--veil) / 0.3),
+		transparent
+	);
+	opacity: 0;
+	transition: opacity 0.6s ease 0.3s;
+}
+
+:host([open]) .journey {
+	opacity: 1;
+	transition: opacity 0.9s ease;
+}
+
+.journey__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.journey__stage {
+	width: 100%;
+	pointer-events: auto;
+}
+
+.journey__deck {
+	--card-w: min(18rem, 62vw, 33vh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.journey,
+	:host([open]) .journey {
+		transition: opacity 0.4s ease;
+	}
+}

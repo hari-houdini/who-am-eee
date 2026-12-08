@@ -24,6 +24,8 @@ type CardData = {
 	tags: string;
 	/** Colour of the kicker and badge. */
 	accent: CardAccent;
+	/** A few sentences on the back, for a card that turns over. */
+	story?: string;
 };
 
 /** The card designs, one drawn from each space. */

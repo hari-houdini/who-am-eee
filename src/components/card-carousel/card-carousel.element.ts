@@ -3,6 +3,7 @@ import {
 	DEFAULT_THEME,
 	REVEAL,
 } from "../../shared/const/cards.const";
+import { JOURNEY } from "../../shared/const/journey.const";
 import {
 	DRAG_PER_CARD,
 	DRAG_START_PX,
@@ -84,6 +85,17 @@ function createItem(
 		createSlotText("card-facts", data.facts),
 		createSlotText("card-tags", data.tags),
 	);
+	if (data.story) {
+		card.setAttribute("aria-pressed", "false");
+		card.setAttribute(
+			"aria-label",
+			`${data.lead} ${data.rest}. ${data.line} ${data.facts}. ${index + 1} of ${count}`,
+		);
+		card.append(
+			createSlotText("card-heading", `${data.lead} ${data.rest}`),
+			createSlotText("card-story", data.story),
+		);
+	}
 	item.appendChild(card);
 	return item;
 }
@@ -99,6 +111,9 @@ const VIEW_SHARE = 0.3;
  * and the buttons all move a target, and the place chases it through a damped
  * spring, so every way of moving glides. When the cards scroll into view they
  * play an intro, and an outro when they scroll out; they open like a hand.
+ *
+ * `deck="journey"` deals the four phases instead, as glass cards each painted
+ * with its land; pressing the chosen one turns it over to its story.
  *
  * @customElement card-carousel
  */
@@ -198,7 +213,13 @@ class CardCarousel extends HTMLElement {
 		const shadow = this.shadowRoot;
 		const track = shadow?.querySelector(".carousel__track");
 		if (!shadow || !track) return;
-		this.#cards = buildCards();
+		const journey = this.getAttribute("deck") === "journey";
+		this.#cards = journey ? [...JOURNEY] : buildCards();
+		if (journey) {
+			shadow
+				.querySelector(".carousel")
+				?.setAttribute("aria-label", "Work and study");
+		}
 		const total = shadow.querySelector(".carousel__total");
 		if (total) {
 			total.textContent = `/ ${String(this.#cards.length).padStart(2, "0")}`;
@@ -206,6 +227,8 @@ class CardCarousel extends HTMLElement {
 		track.replaceChildren(
 			...this.#cards.map((card, i) => createItem(card, i, this.#cards.length)),
 		);
+		// An attribute set before this ran has "dressed" an empty track.
+		this.#dressed = "";
 		shadow
 			.querySelector(".carousel__step--prev")
 			?.addEventListener("click", () => this.step(-1), { signal });
@@ -245,7 +268,7 @@ class CardCarousel extends HTMLElement {
 				}
 				const item = (e.target as Element).closest<HTMLElement>("[data-index]");
 				const index = Number(item?.getAttribute("data-index"));
-				if (item && Number.isInteger(index)) this.select(index, true);
+				if (item && Number.isInteger(index)) this.#choose(index, true);
 			},
 			{ signal },
 		);
@@ -273,7 +296,7 @@ class CardCarousel extends HTMLElement {
 						"[data-index]",
 					);
 					const index = Number(item?.getAttribute("data-index"));
-					if (item && Number.isInteger(index)) this.select(index, false);
+					if (item && Number.isInteger(index)) this.#choose(index, false);
 				}
 			},
 			{ signal },
@@ -365,6 +388,51 @@ class CardCarousel extends HTMLElement {
 		}
 	}
 
+	/**
+	 * Turns every card face up.
+	 *
+	 * @returns `true` if one had been turned over.
+	 */
+	unturn(): boolean {
+		const turned =
+			this.shadowRoot?.querySelectorAll(".carousel__card[turned]") ?? [];
+		for (const card of Array.from(turned)) {
+			card.removeAttribute("turned");
+			card.setAttribute("aria-pressed", "false");
+		}
+		this.#tell("");
+		return turned.length > 0;
+	}
+
+	/**
+	 * Chooses a card, or turns the chosen one over if it has a story.
+	 *
+	 * @param index - The card pressed.
+	 * @param focus - `true` to move keyboard focus to it.
+	 */
+	#choose(index: number, focus: boolean): void {
+		const story = this.#cards[index]?.story;
+		if (!story || index !== Math.round(this.#target)) {
+			this.select(index, focus);
+			return;
+		}
+		if (this.unturn()) return;
+		const card = this.shadowRoot?.querySelector(
+			`[data-index="${index}"] .carousel__card`,
+		);
+		card?.setAttribute("turned", "");
+		card?.setAttribute("aria-pressed", "true");
+		this.#tell(story);
+	}
+
+	/**
+	 * @param text - What a screen reader is to hear; empty for nothing.
+	 */
+	#tell(text: string): void {
+		const story = this.shadowRoot?.querySelector(".carousel__story");
+		if (story) story.textContent = text;
+	}
+
 	/** `true` when motion should be skipped: asked for, or the page is frozen. */
 	#calm(): boolean {
 		return (
@@ -434,7 +502,12 @@ class CardCarousel extends HTMLElement {
 		const items =
 			this.shadowRoot?.querySelectorAll<HTMLElement>(".carousel__item");
 		for (const item of Array.from(items ?? [])) {
-			item.style.willChange = on ? "transform, opacity" : "";
+			// Hinting opacity would cut glass cards off from what is behind.
+			item.style.willChange = !on
+				? ""
+				: this.getAttribute("deck") === "journey"
+					? "transform"
+					: "transform, opacity";
 		}
 	}
 
@@ -538,6 +611,10 @@ class CardCarousel extends HTMLElement {
 		const root = shadow.querySelector(".carousel");
 		if (root) {
 			root.className = `carousel carousel--${theme}`;
+			root.classList.toggle(
+				"carousel--story",
+				this.getAttribute("deck") === "journey",
+			);
 			root.classList.toggle("carousel--reveal", this.#reveal < 1);
 			root.classList.toggle("carousel--drag", this.#dragging);
 		}
@@ -578,6 +655,7 @@ class CardCarousel extends HTMLElement {
 		}
 		if (active === this.#active && look === this.#dressed) return;
 		this.#dressed = look;
+		if (active !== this.#active) this.unturn();
 		this.#active = active;
 		items.forEach((item, i) => {
 			const on = i === active;
@@ -585,6 +663,11 @@ class CardCarousel extends HTMLElement {
 			const card = item.querySelector<HTMLElement>(".carousel__card");
 			if (!card) return;
 			card.setAttribute("theme", theme);
+			if (this.getAttribute("deck") === "journey") {
+				card.setAttribute("phase", String(i));
+				// Blurring is dear: only the front card and its neighbours do it.
+				card.toggleAttribute("near", Math.abs(i - active) <= 1);
+			}
 			card.toggleAttribute("active", on);
 			card.setAttribute("tabindex", on ? "0" : "-1");
 			card.setAttribute("aria-current", String(on));

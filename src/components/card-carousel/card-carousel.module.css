@@ -59,6 +59,22 @@
 	cursor: default;
 }
 
+/* The chosen card turns over, so it still asks to be pressed. */
+.carousel--story .carousel__item--on {
+	cursor: pointer;
+}
+
+/* The story as read aloud; on screen it is on the back of the card. */
+.carousel__story {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .carousel--drag .carousel__item {
 	cursor: grabbing;
 }

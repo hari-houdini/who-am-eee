@@ -16,6 +16,60 @@
 	width: 100%;
 	height: 100%;
 	transform-origin: 50% 50%;
+	transform-style: preserve-3d;
+}
+
+/* A card with a story turns over to tell it. */
+.holo__turn {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:host([turned]) .holo__turn {
+	transform: rotateY(180deg);
+}
+
+.holo__back {
+	box-sizing: border-box;
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.9rem;
+	padding: clamp(1rem, 9%, 1.5rem);
+	overflow: hidden;
+	border-radius: var(--holo-radius, 1.1rem);
+	background: linear-gradient(
+		165deg,
+		rgb(var(--holo-frost) / 0.17),
+		rgb(var(--holo-shade) / 0.24)
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.18),
+		inset 0 1px 0 rgb(var(--holo-light) / 0.65),
+		inset 0 -1.6rem 2.4rem -1.4rem rgb(var(--holo-frost-edge) / 0.7);
+	color: var(--holo-ink);
+	text-shadow: 0 1px 8px rgb(var(--holo-shade) / 0.9);
+	transform: rotateY(180deg);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+.holo__heading {
+	margin: 0;
+	font: 700 0.62rem / 1.4 var(--font-mono);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--holo-accent, var(--cyan));
+}
+
+.holo__story {
+	margin: 0;
+	font: 400 clamp(0.68rem, 1.7vh, 0.8rem) / 1.6 var(--font-mono);
 }
 
 .holo__face {
@@ -36,9 +90,12 @@
 	color: var(--holo-ink);
 	font-family: var(--font-mono);
 	transition: border-radius 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
 }
 
-:host(:focus-visible) .holo__face {
+:host(:focus-visible) .holo__face,
+:host(:focus-visible) .holo__back {
 	outline: 2px solid var(--acid);
 	outline-offset: 4px;
 }
@@ -348,6 +405,93 @@
 	text-shadow: 0 1px 6px rgb(var(--holo-shade));
 }
 
+/*
+ * A card of the journey is clear frosted glass: the flight shows through,
+ * softened, with only the land of its painting held in the pane. A bright cut
+ * edge, a streak of reflection and a glow low in its thickness make it solid.
+ */
+:host([phase]) .holo__face {
+	background: none;
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.18),
+		inset 0 1px 0 rgb(var(--holo-light) / 0.65),
+		inset 1px 0 0 rgb(var(--holo-light) / 0.28),
+		inset 0 -1.6rem 2.4rem -1.4rem rgb(var(--holo-frost-edge) / 0.7),
+		inset 0 0 2.5rem rgb(var(--holo-frost-edge) / 0.1),
+		0 2rem 3rem -1.2rem rgb(var(--holo-shade) / 0.75);
+	text-shadow: 0 1px 8px rgb(var(--holo-shade) / 0.9);
+}
+
+:host([phase][near]:not([turned])) .holo__face,
+:host([phase][near][turned]) .holo__back {
+	backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
+}
+
+:host([phase]) .holo__face::after {
+	position: absolute;
+	z-index: 4;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(
+		118deg,
+		rgb(var(--holo-light) / 0.2),
+		rgb(var(--holo-light) / 0.05) 22%,
+		transparent 34% 62%,
+		rgb(var(--holo-light) / 0.09) 70%,
+		transparent 78%
+	);
+	content: "";
+	pointer-events: none;
+}
+
+:host([phase]) .holo__grain {
+	opacity: 0.16;
+}
+
+/* The land stays; sky and foot thin away into the glass. */
+:host([phase]) .holo__art {
+	-webkit-mask-image: linear-gradient(
+		transparent,
+		rgb(0 0 0 / 0.65) 45%,
+		transparent 92%
+	);
+	mask-image: linear-gradient(
+		transparent,
+		rgb(0 0 0 / 0.65) 45%,
+		transparent 92%
+	);
+}
+
+/* The engraving stands well back, so as not to cross the land. */
+:host([phase]) .holo__lines {
+	opacity: 0.14;
+}
+
+:host([phase]) .holo__weave {
+	opacity: 0.08;
+}
+
+:host([phase]) .holo__foil {
+	filter: opacity(0.22);
+}
+
+/* Shade behind the words alone, at head and foot, so the middle stays clear. */
+:host([phase]) .holo__scrim {
+	height: 100%;
+	background: linear-gradient(
+		rgb(var(--holo-shade) / 0.5),
+		transparent 20% 44%,
+		rgb(var(--holo-shade) / 0.35) 74%
+	);
+}
+
+:host([phase]) .holo__line,
+:host([phase]) .holo__facts,
+:host([phase]) .holo__tags {
+	color: var(--holo-ink);
+}
+
 .holo--pink {
 	--holo-accent: var(--pink);
 }
@@ -365,6 +509,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.holo__turn,
 	.holo__face,
 	.holo__lines,
 	.holo__foil,

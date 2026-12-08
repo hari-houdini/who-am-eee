@@ -70,12 +70,15 @@ function layoutOf(aspect: number): Layout {
 				line("HOUDINI", 0.79 - high * 1.7, high, wide, NAME.tracking),
 			]
 		: [line("HARI HOUDINI", 0.72, NAME.cap, 2.4, NAME.tracking)];
+	// A narrow screen draws the cube smaller, so the stacked designation follows
+	// its foot up, which also clears the navigation below.
+	const foot = -Math.min(0.62, (aspect / 0.82) * 0.63 + 0.09);
 	const role = upright
 		? [
-				line("SENIOR WEB", -0.62, ROLE.cap, wide * 0.82, ROLE.tracking),
-				line("ENGINEER", -0.695, ROLE.cap, wide * 0.82, ROLE.tracking),
+				line("SENIOR WEB", foot, ROLE.cap, wide * 0.82, ROLE.tracking),
+				line("ENGINEER", foot - 0.075, ROLE.cap, wide * 0.82, ROLE.tracking),
 			]
-		: [line("SENIOR WEB ENGINEER", -0.83, ROLE.cap, 1.5, ROLE.tracking)];
+		: [line("SENIOR WEB ENGINEER", -0.71, ROLE.cap, 1.5, ROLE.tracking)];
 	return {
 		name,
 		role,

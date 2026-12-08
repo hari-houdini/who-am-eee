@@ -58,6 +58,65 @@ above the cube and designation below) and had Rim and every other design removed
 Aesthetic asked for: rich, very abstract, Apple-like, classy and minimal. A tap
 beside the cube or keyboard focus on it shows the title too.
 
+Ambient sound plays on the cube and in the spaces, synthesised in the browser
+(no recordings). The owner chose Abyss and had the other four removed. Its mute
+button, after orchestrated.nl: a spaced word and a small living mark, low on the
+right (top left on a narrow screen inside a space, where the space names fill the
+foot). Asked for: rich, very abstract, Apple-like, classy and minimal. The owner
+chose Silk and had the other marks removed.
+
+The way out of a space is now a "Home" button made exactly like the mute button,
+high on the right, replacing the words "Back to the cube" (still its accessible
+name's meaning). The owner chose Wake and had the other marks removed. Where text
+above mentions "Back to the cube", it means this button.
+The owner asked that it never appear or vanish abruptly: it fades in slowly,
+drifting in from the right edge, and fades out the same way (opacity only under
+reduced motion).
+
+The faces have a navigation again, asked for by the owner, on the cube and inside
+the spaces alike: each item is a living picture of its space (after the cards) and
+its name, nothing else; no descriptions or hints. It replaces the space names that
+stood along the foot inside a space. A press walks round to that face and into it,
+and the face now shown is marked. Asked for: rich, very abstract, Apple-like,
+classy and minimal. The owner chose Orbit, a ring that turns the face shown to
+the top (low on the left; low and centred on a narrow screen), and had the other
+four removed. The owner's one change: a face neither shown nor hovered rests at
+reduced visibility (keyboard focus lifts it like hover). Its name fades less
+than its picture so that it stays readable. The designation sits a little higher
+than first set.
+
+Then the owner asked that the ring show only the face shown until it is opened by
+pressing that face. Pressing opens all four; a press on one goes there (on the
+face shown: into it from the cube, nothing from inside it); Escape, a press
+elsewhere, focus moving on or the mouse leaving shuts it. Hovering a shut ring
+only hints at the rest. The owner chose Halo, a fine ring round the one picture,
+and had the other four resting looks removed. The owner then moved the face shown
+from the top of the ring to its foot, so that shut it stands on the same line as
+the Mute button; it wears its name beside it. The ring reads as the cube seen from
+above. Where text above says "turns the face shown to the top", this paragraph
+wins, as it does where text above says the face names or space names are gone or
+remain.
+
+The owner then set the rule for the control rows: controls on one horizontal line
+are spaced apart to its ends; the navigation alone on its line is centred. On a
+wide screen the shut ring is at the left gutter, as far from its edge as the Mute
+mark from the right, and glides inward as it opens to make room for the ring. At
+48rem and under, Mute is at the top left (mirrored, mark outward, matching Home
+at the top right) and the navigation is centred at the foot, picture and name
+together.
+
+Each face now stands for a part of the portfolio and is named for it in the
+navigation: Journey, Projects, Skills, Contact (Gate, Prism, Lightspeed,
+Eclipse). Where text above uses the space names as labels, these replace them.
+Inside the Gate the four phases of work and study are shown on the card carousel
+(`<gate-journey>`). Asked for: 3D, rich, graphics-intensive, hyper-realistic and
+very abstract, then glass morphism and frosted glass. The owner chose Terrain
+frost at 100% transparency and had the rest removed: each card is a clear frosted
+pane (no tint on the front) holding a night landscape under the Gate's slit, one
+per phase, with shade only behind the words. Blur is kept to the front card and
+its neighbours. The owner chose this knowing small text can wash out when a
+bright blade passes behind.
+
 ## Direction contract
 
 THESIS: One cube that is bigger inside than out, four times over. Refuses a

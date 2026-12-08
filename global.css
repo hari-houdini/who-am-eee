@@ -37,6 +37,8 @@
 		--font-poster: "Passero One", system-ui, sans-serif;
 		--font-scrawl: "Sedgwick Ave Display", cursive;
 		--gutter: clamp(1.25rem, 4vw, 3.5rem);
+		/* How high the lowest controls stand; they share one centre line. */
+		--control-foot: max(1rem, env(safe-area-inset-bottom));
 		--fab: clamp(5.5rem, 14vmin, 7.5rem);
 		--veil: 8 5 15;
 		/* The loading screen: system type, and light borrowed from the spaces. */
@@ -55,9 +57,24 @@
 		--void-quiet: #b3a9d6;
 		--void-line: 236 230 255;
 		--void-glow: #ff4fd8;
+		--holo-frost: 24 36 62;
+		--holo-frost-edge: 122 214 255;
 		--holo-graphite: #101216;
 		--holo-graphite-hi: #1a1d23;
 		--holo-line: #4a5260;
+		/* The light of each face, for its picture in the navigation. */
+		--face-blades-deep: 12 20 82;
+		--face-blades-main: 96 146 255;
+		--face-blades-spark: 180 116 255;
+		--face-infall-deep: 42 13 4;
+		--face-infall-main: 255 146 46;
+		--face-infall-spark: 255 218 164;
+		--face-shards-deep: 4 36 48;
+		--face-shards-main: 64 224 255;
+		--face-shards-spark: 198 255 66;
+		--face-nebula-deep: 38 10 56;
+		--face-nebula-main: 84 172 255;
+		--face-nebula-spark: 255 76 122;
 		--holo-ink: #e9edf2;
 		--holo-quiet: #a9b1bd;
 		--holo-light: 233 237 242;
@@ -236,40 +253,15 @@
 		gap: 1.25rem;
 	}
 
-	/* The one control, shown only inside a space: the way back out. */
-	.back {
-		position: fixed;
-		z-index: 1;
-		top: 0.75rem;
-		right: var(--gutter);
-		min-height: 2.75rem;
-		padding: 0.35rem 0.25rem;
-		border: 0;
-		background: none;
-		font: 400 1.3rem / 1.3 var(--font-scrawl);
-		color: var(--bone-dim);
-		text-shadow: 0 2px 10px var(--ink);
-		cursor: pointer;
-	}
-
-	.back:hover {
-		color: var(--bone);
-	}
-
-	/* A space's name and caption come up softly once the visitor is inside. */
-	.beyond {
-		animation: beyond-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-	}
-
-	@keyframes beyond-in {
-		from {
-			opacity: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.beyond {
-			animation: none;
+	/* On a narrow screen the navigation fills the foot, so the sound goes up. */
+	@media (max-width: 48rem) {
+		sound-scape {
+			--sound-top: 0.75rem;
+			--sound-right: auto;
+			--sound-bottom: auto;
+			--sound-left: var(--gutter);
+			--sound-order: row-reverse;
+			--sound-align: left;
 		}
 	}
 
