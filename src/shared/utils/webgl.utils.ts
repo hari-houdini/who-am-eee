@@ -1,7 +1,12 @@
+/** Either kind of WebGL context. */
+type Context = WebGLRenderingContext | WebGL2RenderingContext;
+
 /** A linked program with cached uniform lookup. */
-type Program = {
+type Program<C extends Context = Context> = {
+	/** The context it belongs to. */
+	gl: C;
 	/** Makes the program current and returns it. */
-	use(): Program;
+	use(): Program<C>;
 	/** Cached uniform location. */
 	at(name: string): WebGLUniformLocation | null;
 };
@@ -50,23 +55,54 @@ float fbm(vec2 p) {
 	return v;
 }`;
 
+/** A program whose link the driver has not yet been asked about. */
+type Linking = {
+	/** Whether asking would answer at once rather than make the page wait. */
+	done: () => boolean;
+	/**
+	 * Asks, waiting if need be.
+	 *
+	 * @throws Error with the driver log when compiling or linking failed.
+	 */
+	check: () => void;
+};
+
+/** Each context's programs still linking. */
+const linking = new WeakMap<Context, Set<Linking>>();
+
 /**
- * Compiles and links a program.
+ * @param gl - Context.
+ * @returns Whether every program made on it has linked. Never makes the page
+ * wait where the browser can compile in the background.
+ * @throws Error with the driver log when one of them failed.
+ */
+function programsReady(gl: Context): boolean {
+	const pending = [...(linking.get(gl) ?? [])];
+	if (!pending.every((program) => program.done())) return false;
+	for (const program of pending) program.check();
+	return true;
+}
+
+/**
+ * Compiles and links a program without waiting for the result, so that several
+ * can compile at once in the background. Using it before
+ * {@link programsReady} says so waits for it.
  *
  * @param gl - Context.
  * @param vertex - Vertex shader source.
  * @param fragment - Fragment shader source.
- * @param varyings - Transform-feedback outputs, interleaved.
- * @returns The linked program.
- * @throws Error with the driver log when compilation or linking fails.
+ * @param attributes - Vertex inputs to put at locations 0, 1 and so on.
+ * @returns The program.
+ * @throws Error with the driver log, on first use, when it failed to link.
  */
-function createProgram(
-	gl: WebGL2RenderingContext,
+function createProgram<C extends Context>(
+	gl: C,
 	vertex: string,
 	fragment: string,
-	varyings?: string[],
-): Program {
+	attributes: readonly string[] = [],
+): Program<C> {
 	const handle = gl.createProgram();
+	if (!handle) throw new Error("Could not create program");
 	for (const [type, source] of [
 		[gl.VERTEX_SHADER, vertex],
 		[gl.FRAGMENT_SHADER, fragment],
@@ -77,26 +113,44 @@ function createProgram(
 		gl.compileShader(shader);
 		gl.attachShader(handle, shader);
 	}
-	if (varyings) {
-		gl.transformFeedbackVaryings(handle, varyings, gl.INTERLEAVED_ATTRIBS);
+	for (const [location, name] of attributes.entries()) {
+		gl.bindAttribLocation(handle, location, name);
 	}
 	gl.linkProgram(handle);
-	if (!gl.getProgramParameter(handle, gl.LINK_STATUS)) {
-		const logs = gl
-			.getAttachedShaders(handle)
-			?.map((shader) => gl.getShaderInfoLog(shader))
-			.join("\n");
-		throw new Error(`${gl.getProgramInfoLog(handle)}\n${logs}`);
-	}
+	const parallel = gl.getExtension("KHR_parallel_shader_compile");
+	let checked = false;
+	const pending = linking.get(gl) ?? new Set<Linking>();
+	linking.set(gl, pending);
+	const entry: Linking = {
+		done: () =>
+			!parallel ||
+			Boolean(gl.getProgramParameter(handle, parallel.COMPLETION_STATUS_KHR)),
+		check() {
+			if (checked) return;
+			if (!gl.getProgramParameter(handle, gl.LINK_STATUS)) {
+				const logs = gl
+					.getAttachedShaders(handle)
+					?.map((shader) => gl.getShaderInfoLog(shader))
+					.join("\n");
+				throw new Error(`${gl.getProgramInfoLog(handle)}\n${logs}`);
+			}
+			checked = true;
+			pending.delete(entry);
+		},
+	};
+	pending.add(entry);
 	const cache = new Map<string, WebGLUniformLocation | null>();
-	const program: Program = {
+	const program: Program<C> = {
+		gl,
 		use() {
+			entry.check();
 			gl.useProgram(handle);
 			return program;
 		},
 		at(name) {
 			let location = cache.get(name);
 			if (location === undefined) {
+				entry.check();
 				location = gl.getUniformLocation(handle, name);
 				cache.set(name, location);
 			}
@@ -210,7 +264,7 @@ function uploadCanvas(
 	return texture;
 }
 
-export type { Program, Target };
+export type { Context, Program, Target };
 export {
 	bindTarget,
 	bindTexture,
@@ -218,5 +272,6 @@ export {
 	createTarget,
 	FULLSCREEN_VS,
 	NOISE_GLSL,
+	programsReady,
 	uploadCanvas,
 };

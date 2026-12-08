@@ -1,4 +1,5 @@
 import type { CardThemeId } from "../../shared/types/cards.types";
+import { createProgram, type Program } from "../../shared/utils/webgl.utils";
 import { ART_FRAG, ART_VERT } from "./holo-card.art.shader.const";
 import { JOURNEY_FRAG, PHASE_TINTS } from "./holo-card.journey.shader.const";
 import { PRISM_FRAG, PRISM_TINTS } from "./holo-card.prism.shader.const";
@@ -24,47 +25,58 @@ const newCanvas = (): HTMLCanvasElement => document.createElement("canvas");
  * @param fragment - Fragment shader source.
  * @param createCanvas - Makes the canvas to paint on.
  * @param prepare - Sets the shader's uniforms.
- * @returns A data URL, or `null` where it cannot be painted.
+ * @returns The painted canvas and how to give its context back once it has been
+ *   read, or `null` where it cannot be painted.
  */
 function paint(
 	fragment: string,
 	createCanvas: () => HTMLCanvasElement,
-	prepare?: (gl: WebGLRenderingContext, program: WebGLProgram) => void,
-): string | null {
+	prepare?: (program: Program) => void,
+): { canvas: HTMLCanvasElement; drop: () => void } | null {
 	const canvas = createCanvas();
 	canvas.width = ART_WIDTH;
 	canvas.height = ART_HEIGHT;
 	const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true });
-	const program = gl?.createProgram();
-	if (!gl || !program) return null;
-	for (const [type, source] of [
-		[gl.VERTEX_SHADER, ART_VERT],
-		[gl.FRAGMENT_SHADER, fragment],
-	] as const) {
-		const shader = gl.createShader(type);
-		if (!shader) return null;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		gl.attachShader(program, shader);
+	if (!gl) return null;
+	let program: Program;
+	try {
+		program = createProgram(gl, ART_VERT, fragment, ["aPosition"]).use();
+	} catch {
+		return null;
 	}
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-	gl.useProgram(program);
-	prepare?.(gl, program);
+	prepare?.(program);
 	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 	gl.bufferData(
 		gl.ARRAY_BUFFER,
 		new Float32Array([-1, -1, 3, -1, -1, 3]),
 		gl.STATIC_DRAW,
 	);
-	const position = gl.getAttribLocation(program, "aPosition");
-	gl.enableVertexAttribArray(position);
-	gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+	gl.enableVertexAttribArray(0);
+	gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 	gl.viewport(0, 0, ART_WIDTH, ART_HEIGHT);
 	gl.drawArrays(gl.TRIANGLES, 0, 3);
-	const url = canvas.toDataURL("image/webp", 0.92);
-	gl.getExtension("WEBGL_lose_context")?.loseContext();
-	return url;
+	return {
+		canvas,
+		drop: () => gl.getExtension("WEBGL_lose_context")?.loseContext(),
+	};
+}
+
+/**
+ * Turns a painting into an image without holding the page up, which
+ * `toDataURL` does for tens of milliseconds a card.
+ *
+ * @param canvas - The painting.
+ * @returns A URL for it that lasts as long as the page, or `null` if the
+ *   browser could not encode it.
+ */
+function encode(canvas: HTMLCanvasElement): Promise<string | null> {
+	return new Promise((resolve) => {
+		canvas.toBlob(
+			(blob) => resolve(blob ? URL.createObjectURL(blob) : null),
+			"image/webp",
+			0.92,
+		);
+	});
 }
 
 /**
@@ -80,8 +92,13 @@ function artUrlFor(
 	createCanvas: () => HTMLCanvasElement = newCanvas,
 ): string | null {
 	if (theme !== "doppler") return null;
-	const url = painted.get(theme) ?? paint(ART_FRAG, createCanvas);
-	if (url) painted.set(theme, url);
+	const known = painted.get(theme);
+	if (known) return known;
+	const made = paint(ART_FRAG, createCanvas);
+	if (!made) return null;
+	const url = made.canvas.toDataURL("image/webp", 0.92);
+	made.drop();
+	painted.set(theme, url);
 	return url;
 }
 
@@ -90,7 +107,7 @@ type Scene = {
 	/** Fragment shader source. */
 	fragment: string;
 	/** Sets the shader's uniforms. */
-	prepare: (gl: WebGLRenderingContext, program: WebGLProgram) => void;
+	prepare: (program: Program) => void;
 };
 
 /**
@@ -106,14 +123,9 @@ function readScene(scene: string): Scene | null {
 		if (!tint) return null;
 		return {
 			fragment: JOURNEY_FRAG,
-			prepare: (gl, program) => {
-				gl.uniform1i(gl.getUniformLocation(program, "uPhase"), index);
-				gl.uniform3f(
-					gl.getUniformLocation(program, "uTint"),
-					tint[0],
-					tint[1],
-					tint[2],
-				);
+			prepare: ({ gl, at }) => {
+				gl.uniform1i(at("uPhase"), index);
+				gl.uniform3f(at("uTint"), tint[0], tint[1], tint[2]);
 			},
 		};
 	}
@@ -124,8 +136,7 @@ function readScene(scene: string): Scene | null {
 	}
 	return {
 		fragment: PRISM_FRAG,
-		prepare: (gl, program) => {
-			const at = (uniform: string) => gl.getUniformLocation(program, uniform);
+		prepare: ({ gl, at }) => {
 			gl.uniform1f(at("uDone"), progress / 100);
 			gl.uniform1f(at("uSeed"), index);
 			gl.uniform3f(at("uTint"), tint[0], tint[1], tint[2]);
@@ -139,7 +150,7 @@ function readScene(scene: string): Scene | null {
  *
  * @param scene - See {@link readScene}.
  * @param createCanvas - Makes the canvas to paint on.
- * @returns A data URL, or `null` for an unknown scene or without WebGL.
+ * @returns An image URL, or `null` for an unknown scene or without WebGL.
  */
 function sceneUrlFor(
 	scene: string,
@@ -151,7 +162,10 @@ function sceneUrlFor(
 		const known = painted.get(scene);
 		if (known) return known;
 		await new Promise((resolve) => setTimeout(resolve, 16));
-		const url = paint(wanted.fragment, createCanvas, wanted.prepare);
+		const art = paint(wanted.fragment, createCanvas, wanted.prepare);
+		if (!art) return null;
+		const url = await encode(art.canvas);
+		art.drop();
 		if (url) painted.set(scene, url);
 		return url;
 	});

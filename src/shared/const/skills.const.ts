@@ -1,4 +1,4 @@
-import type { SkillGroup } from "./skill-cloud.types";
+import type { SkillGroup } from "../types/skill.types";
 
 /**
  * The previous site's two lists of skills, with its icons and links, under

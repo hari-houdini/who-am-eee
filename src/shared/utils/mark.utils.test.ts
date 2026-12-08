@@ -80,6 +80,29 @@ describe("readTints", () => {
 });
 
 describe("createLoop", () => {
+	test("gives no time on waking and never more than the longest", () => {
+		const queue: ((now: number) => void)[] = [];
+		Object.assign(globalThis, {
+			requestAnimationFrame: (step: (now: number) => void) => queue.push(step),
+		});
+		const seen: [number, number][] = [];
+		const loop = createLoop((dt, now) => {
+			seen.push([dt, now]);
+			return seen.length < 3;
+		}, 0.1);
+		loop.run();
+		for (const now of [1000, 1016, 9000]) queue.shift()?.(now);
+		loop.run();
+		queue.shift()?.(20_000);
+		expect(seen).toEqual([
+			[0, 1000],
+			[0.016, 1016],
+			[0.1, 9000],
+			[0, 20_000],
+		]);
+		Reflect.deleteProperty(globalThis, "requestAnimationFrame");
+	});
+
 	test("runs one frame at a time until told no more, or halted", () => {
 		const queue: ((now: number) => void)[] = [];
 		let cancelled = 0;

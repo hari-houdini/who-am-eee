@@ -310,6 +310,10 @@ Also banned:
 
 ### Server security headers
 
+`public/_headers` is the one copy of these headers. Cloudflare sends them, and
+the dev server and browser tests read them from it. Change them there. Its
+comments say where it differs from the example below, and why.
+
 Every `Bun.serve()` response must include these headers.
 Define them once and spread into every `Response`:
 
@@ -364,8 +368,8 @@ Adding any new package requires all of the following:
 **Currently approved:**
 
 - `lenis@^1.3.23` — smooth scroll with lerp control (no native CSS equivalent)
-- `figlet@^1.11.0` — ASCII art for the server-side terminal API
 - `three@^0.187.0` — WebGL renderer, planar reflector and bloom post-processing for the spaces inside the home page's cube (no Bun built-in does 3D). Dev dependency, loaded lazily after the cube is on screen.
+- `selenium-webdriver@4.49.0` (with `@types/selenium-webdriver`), `playwright-core@1.65.2` and `lighthouse@13.7.0` — browser tests and audits, asked for by the owner. Dev dependencies only, never shipped, so the size and transitive-dependency limits above are waived for them.
 
 Self-host all CDN-linked CSS/fonts where feasible to avoid loosening the CSP.
 
@@ -471,6 +475,69 @@ Component tests must not rely on visual rendering — test structure and state, 
 - All exported functions: 100% branch coverage.
 - Web component lifecycle methods: one test per callback.
 - No snapshot tests.
+
+---
+
+## Browser automation
+
+Use Selenium 4.49.0 for behaviour tests (`e2e/smoke.test.ts`, `e2e/agent.test.ts`).
+Playwright (`playwright-core`, driving the installed Chrome) is used only for
+`e2e/frames.test.ts`, which must run code in the page before the page's own.
+
+### Docs
+- Index: https://www.selenium.dev/llms.txt
+- Reference: https://www.selenium.dev/documentation/
+- Examples: https://github.com/SeleniumHQ/seleniumhq.github.io/tree/trunk/examples
+- Fetch the relevant page before using an API you are not certain about.
+- Do not use the legacy or CDP pages as a basis for new code.
+- Do not use APIs from Selenium 3 or earlier. If an API is not in the
+  current documentation or API reference, it does not exist.
+
+### Drivers and browsers
+- Selenium Manager downloads and caches the drivers. Do not add a
+  driver-manager dependency, do not download drivers, and do not set
+  a path to a driver binary.
+- Browser configuration goes in that browser's Options class. Do not
+  use DesiredCapabilities and do not pass raw capability maps.
+- Headless is a browser argument: `--headless=new`.
+
+### Waiting
+- Never sleep in a test.
+- Use an explicit wait, and wait for the condition the next line
+  actually depends on.
+- Do not set an implicit wait and also use explicit waits in the
+  same session.
+- When a test is flaky, find the condition that was not yet true.
+  Do not increase a timeout.
+
+### Locators
+- Prefer `id` and `name`, then a CSS selector on a stable attribute
+  such as `data-test`.
+- Do not write absolute XPath and do not use generated class names.
+- Declare locators separately from the code that finds the element
+  (`e2e/site.const.ts`).
+
+### Sessions
+- One fresh session per test. Always quit the driver in teardown -
+  `quit`, not `close`.
+- Do not share a driver between tests or hold one in a global.
+
+### Events and network
+- Use WebDriver BiDi for console logs, JavaScript errors, and network
+  interception. Do not use the Chrome DevTools Protocol.
+- BiDi's log events do not report content-security-policy refusals; the frame
+  tests check for those.
+
+### Running tests
+- The tests read `dist/`, served by `e2e/site.utils.ts` the way Cloudflare
+  serves it (`bun run serve:prod` starts the same server). They are skipped unless `E2E` is set, so `bun test` stays quick.
+  They need a local Chrome and a real graphics chip, and do not run in CI.
+- All tests (builds first): `bun run test:e2e`
+- A single file: `E2E=1 bun test ./e2e/smoke.test.ts`
+- A single test: `E2E=1 bun test ./e2e/smoke.test.ts -t "opens Journey"`
+- If you are unsure whether a locator or a flow works, write a
+  throwaway script and run it against the application instead of
+  guessing.
 
 ---
 

@@ -16,6 +16,7 @@ import {
 	tiltFor,
 	wakefulness,
 } from "../../shared/utils/holo.utils";
+import { createLoop } from "../../shared/utils/mark.utils";
 import { artUrlFor, sceneUrlFor } from "./holo-card.art.animation";
 import styles from "./holo-card.module.css" with { type: "text" };
 import template from "./holo-card.template.html" with { type: "text" };
@@ -59,9 +60,6 @@ class HoloCard extends HTMLElement {
 	/** Removes every listener at once. */
 	#controller: AbortController | null = null;
 
-	/** Frame request while the card is moving, or `0`. */
-	#frame = 0;
-
 	/** Where the animation is now. */
 	#now: Motion = { x: 0, y: 0, hover: 0 };
 
@@ -70,9 +68,6 @@ class HoloCard extends HTMLElement {
 
 	/** Size of the card the last time the pointer moved. */
 	#size = { width: 1, height: 1 };
-
-	/** Time of the previous frame, in ms. */
-	#last = 0;
 
 	/** `true` while the pointer is over the card or its surroundings. */
 	#pointed = false;
@@ -100,6 +95,9 @@ class HoloCard extends HTMLElement {
 
 	/** The soft light that follows the pointer. */
 	#glare: HTMLElement | null = null;
+
+	/** Takes frames until the card has come to rest. */
+	#loop = createLoop((dt, now) => this.#step(dt, now), MAX_STEP);
 
 	constructor() {
 		super();
@@ -152,8 +150,7 @@ class HoloCard extends HTMLElement {
 	disconnectedCallback(): void {
 		this.#controller?.abort();
 		this.#controller = null;
-		if (this.#frame) cancelAnimationFrame(this.#frame);
-		this.#frame = 0;
+		this.#loop.halt();
 	}
 
 	/** Nothing to do: styles and listeners stay with the element. */
@@ -263,21 +260,18 @@ class HoloCard extends HTMLElement {
 
 	/** Starts the frame loop if it is not running. */
 	#wake(): void {
-		if (this.#frame || !this.isConnected) return;
-		this.#last = 0;
-		this.#frame = requestAnimationFrame((t) => this.#step(t));
+		if (this.isConnected) this.#loop.run();
 	}
 
 	/**
 	 * One frame: chase the goal, write the layers, and stop once everything has
 	 * arrived and nothing is drifting.
 	 *
+	 * @param dt - Seconds elapsed.
 	 * @param time - Frame time in ms.
+	 * @returns Whether another frame is wanted.
 	 */
-	#step(time: number): void {
-		this.#frame = 0;
-		const dt = this.#last ? Math.min(MAX_STEP, (time - this.#last) / 1000) : 0;
-		this.#last = time;
+	#step(dt: number, time: number): boolean {
 		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const drifting =
 			this.hasAttribute("active") && !this.#pointed && !this.#frozen;
@@ -302,11 +296,9 @@ class HoloCard extends HTMLElement {
 			(now.hover > SETTLE &&
 				(Math.abs(now.x - this.#goal.x) > SETTLE ||
 					Math.abs(now.y - this.#goal.y) > SETTLE));
-		if (moving || (drifting && !reduced)) {
-			this.#frame = requestAnimationFrame((t) => this.#step(t));
-		} else if (this.#tilt) {
-			this.#tilt.style.willChange = "";
-		}
+		if (moving || (drifting && !reduced)) return true;
+		if (this.#tilt) this.#tilt.style.willChange = "";
+		return false;
 	}
 
 	/**

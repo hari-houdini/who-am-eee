@@ -1,3 +1,4 @@
+import { createProgram, type Program } from "../../shared/utils/webgl.utils";
 import { DIAL_FRAG, DIAL_VERT } from "./contact-dial.shader.const";
 
 /** One frame of the station. */
@@ -24,34 +25,24 @@ type Glass = {
  */
 function createGlass(canvas: HTMLCanvasElement): Glass | null {
 	const gl = canvas.getContext("webgl");
-	const program = gl?.createProgram();
-	if (!gl || !program) return null;
-	for (const [type, source] of [
-		[gl.VERTEX_SHADER, DIAL_VERT],
-		[gl.FRAGMENT_SHADER, DIAL_FRAG],
-	] as const) {
-		const shader = gl.createShader(type);
-		if (!shader) return null;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		gl.attachShader(program, shader);
+	if (!gl) return null;
+	let program: Program;
+	try {
+		program = createProgram(gl, DIAL_VERT, DIAL_FRAG, ["aPosition"]).use();
+	} catch {
+		return null;
 	}
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-	gl.useProgram(program);
 	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 	gl.bufferData(
 		gl.ARRAY_BUFFER,
 		new Float32Array([-1, -1, 3, -1, -1, 3]),
 		gl.STATIC_DRAW,
 	);
-	const position = gl.getAttribLocation(program, "aPosition");
-	gl.enableVertexAttribArray(position);
-	gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-	const at = (name: string) => gl.getUniformLocation(program, name);
-	const timeAt = at("uTime");
-	const turnAt = at("uTurn");
-	const buildAt = at("uBuild");
+	gl.enableVertexAttribArray(0);
+	gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+	const timeAt = program.at("uTime");
+	const turnAt = program.at("uTurn");
+	const buildAt = program.at("uBuild");
 	return {
 		draw: ({ time, turn, build }) => {
 			gl.viewport(0, 0, canvas.width, canvas.height);

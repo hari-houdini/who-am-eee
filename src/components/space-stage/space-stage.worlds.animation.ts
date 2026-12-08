@@ -1,4 +1,8 @@
 import {
+	Mesh,
+	OrthographicCamera,
+	PlaneGeometry,
+	Scene,
 	ShaderMaterial,
 	Vector2,
 	WebGLRenderer,
@@ -51,6 +55,35 @@ function createWorlds(
 	const pointer = new Vector2();
 	let width = 2;
 	let height = 2;
+	/** Per face: unset, compiling, or ready to draw. */
+	const compiled: (boolean | undefined)[] = [];
+	/** @returns The face's space, built on first asking. */
+	const realmOf = (face: number): Realm | null => {
+		const space = PASSAGE_SPACES[face];
+		if (!space) return null;
+		let realm = realms[face];
+		if (!realm) {
+			realm = createRealm(renderer, space.id);
+			realm.resize(width, height);
+			realms[face] = realm;
+		}
+		return realm;
+	};
+	// Every space is shown through the same passes, so they compile just once,
+	// in the background, from the start.
+	let passesCompiled = false;
+	const passes = new Scene();
+	const sheet = new PlaneGeometry(2, 2);
+	for (const material of [...pipeline.materials, keep]) {
+		passes.add(new Mesh(sheet, material));
+	}
+	const lens = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+	renderer.setRenderTarget(pipeline.target);
+	const passesDone = (): void => {
+		passesCompiled = true;
+	};
+	renderer.compileAsync(passes, lens).then(passesDone, passesDone);
+	renderer.setRenderTarget(null);
 	renderer.resetState();
 
 	return {
@@ -66,17 +99,29 @@ function createWorlds(
 			}
 			renderer.resetState();
 		},
-		draw(face, dt, input) {
-			const space = PASSAGE_SPACES[face];
-			const picture = pictures[face];
-			if (!space || !picture) return;
-			renderer.resetState();
-			let realm = realms[face];
-			if (!realm) {
-				realm = createRealm(renderer, space.id);
-				realm.resize(width, height);
-				realms[face] = realm;
+		prepare(face) {
+			if (compiled[face] === undefined) {
+				renderer.resetState();
+				const realm = realmOf(face);
+				if (!realm) return false;
+				compiled[face] = false;
+				// Compiled as it will be drawn: into the pipeline, not the screen.
+				renderer.setRenderTarget(pipeline.target);
+				const done = (): void => {
+					compiled[face] = true;
+				};
+				renderer.compileAsync(realm.scene, realm.camera).then(done, done);
+				renderer.setRenderTarget(null);
+				renderer.resetState();
 			}
+			return passesCompiled && compiled[face] === true;
+		},
+		draw(face, dt, input) {
+			const picture = pictures[face];
+			if (!picture) return;
+			renderer.resetState();
+			const realm = realmOf(face);
+			if (!realm) return;
 			const { active, held, frozen, view } = input;
 			pointer.set(input.x, input.y);
 			const time = realm.update(dt, {

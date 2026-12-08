@@ -7,18 +7,17 @@ import { JOURNEY } from "../../shared/const/journey.const";
 import {
 	DRAG_PER_CARD,
 	DRAG_START_PX,
-	MAX_FRAME,
 	SETTLE_MS,
 	SMOOTH_TIME,
 } from "../../shared/const/scroll.const";
 import type { CardData, CardThemeId } from "../../shared/types/cards.types";
 import { adoptStyles } from "../../shared/utils/adopt-styles.utils";
 import {
-	buildCards,
 	buildProjectDeck,
 	parseThemeHash,
 	poseFor,
 } from "../../shared/utils/cards.utils";
+import { createLoop } from "../../shared/utils/mark.utils";
 import {
 	cardProgress,
 	revealPose,
@@ -167,7 +166,7 @@ function createItem(
 	return item;
 }
 
-/** The decks that can be dealt by name, besides the whole set. */
+/** The decks that can be dealt, by name. */
 const DECKS = {
 	journey: { label: "Work and study", cards: () => [...JOURNEY] },
 	projects: { label: "Projects", cards: buildProjectDeck },
@@ -244,12 +243,6 @@ class CardCarousel extends HTMLElement {
 	/** `true` for a replay that waits for the outro to end. */
 	#replaying = false;
 
-	/** Frame request, or `0` when the loop is asleep. */
-	#frame = 0;
-
-	/** Time of the last frame in ms, or `0`. */
-	#last = 0;
-
 	/** Timer that settles the cards when the wheel goes quiet. */
 	#settle = 0;
 
@@ -270,6 +263,9 @@ class CardCarousel extends HTMLElement {
 
 	/** `true` once a drag has ended, so the click that follows is ignored. */
 	#swiped = false;
+
+	/** Takes frames until the cards have come to rest. */
+	#loop = createLoop((dt) => this.#tick(dt));
 
 	constructor() {
 		super();
@@ -298,7 +294,7 @@ class CardCarousel extends HTMLElement {
 		const track = shadow?.querySelector(".carousel__track");
 		if (!shadow || !track) return;
 		const deck = deckFor(this.getAttribute("deck"));
-		this.#cards = deck ? deck.cards() : buildCards();
+		this.#cards = (deck ?? DECKS.journey).cards();
 		if (deck) {
 			shadow.querySelector(".carousel")?.setAttribute("aria-label", deck.label);
 		}
@@ -412,9 +408,7 @@ class CardCarousel extends HTMLElement {
 		this.#watcher?.disconnect();
 		this.#watcher = null;
 		clearTimeout(this.#settle);
-		cancelAnimationFrame(this.#frame);
-		this.#frame = 0;
-		this.#last = 0;
+		this.#loop.halt();
 	}
 
 	/** Nothing to do: styles and listeners stay with the element. */
@@ -533,21 +527,17 @@ class CardCarousel extends HTMLElement {
 
 	/** Starts the loop if it is asleep. */
 	#wake(): void {
-		if (this.#frame !== 0) return;
-		this.#last = 0;
-		this.#frame = requestAnimationFrame((now) => this.#tick(now));
+		this.#loop.run();
 	}
 
 	/**
 	 * Takes one frame: reads the time, then moves the place and the intro, then
 	 * writes every card. Sleeps once nothing is moving.
 	 *
-	 * @param now - Frame time in ms.
+	 * @param dt - Seconds elapsed.
+	 * @returns Whether another frame is wanted.
 	 */
-	#tick(now: number): void {
-		const dt =
-			this.#last === 0 ? 0 : Math.min(MAX_FRAME, (now - this.#last) / 1000);
-		this.#last = now;
+	#tick(dt: number): boolean {
 		const calm = this.#calm();
 		const count = this.#cards.length;
 		const spec = REVEAL;
@@ -573,14 +563,11 @@ class CardCarousel extends HTMLElement {
 			Math.abs(this.#spring.velocity) < 0.002;
 		const revealing =
 			this.#direction === 1 ? this.#reveal < 1 : this.#reveal > 0;
-		if (count > 0 && (!settled || revealing || this.#dragging)) {
-			this.#frame = requestAnimationFrame((t) => this.#tick(t));
-		} else {
-			this.#frame = 0;
-			this.#spring = { value: this.#target, velocity: 0 };
-			this.#render();
-			this.#willChange(false);
-		}
+		if (count > 0 && (!settled || revealing || this.#dragging)) return true;
+		this.#spring = { value: this.#target, velocity: 0 };
+		this.#render();
+		this.#willChange(false);
+		return false;
 	}
 
 	/**

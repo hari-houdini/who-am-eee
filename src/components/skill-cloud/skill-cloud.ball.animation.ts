@@ -1,7 +1,8 @@
+import type { Skill, SkillGroup } from "../../shared/types/skill.types";
 import { body } from "./skill-cloud.body.animation";
 import { createScene } from "./skill-cloud.gl.animation";
 import { facing, project, seats, turn } from "./skill-cloud.shape.animation";
-import type { Point, Skill, SkillGroup } from "./skill-cloud.types";
+import type { Point } from "./skill-cloud.types";
 
 /** Radians a second a cloud turns when left alone. */
 const DRIFT = 0.2;
@@ -14,8 +15,13 @@ const NOD = 1.2;
 
 /** One cloud, as the element drives it. */
 type Ball = {
-	/** Moves it on and writes it. `reveal` runs 0 away to 1 at rest. */
-	frame: (dt: number, reveal: number, calm: boolean) => void;
+	/** Reads how wide it stands, in CSS pixels. */
+	measure: () => number;
+	/**
+	 * Moves it on and writes it. `reveal` runs 0 away to 1 at rest; `size` is
+	 * what {@link Ball.measure} gave this frame.
+	 */
+	frame: (dt: number, reveal: number, calm: boolean, size: number) => void;
 	/** Adds to its spin, in radians a second. */
 	push: (by: number) => void;
 	/** Lets its graphics context go. */
@@ -247,9 +253,8 @@ function createBall(
 		push: (by) => {
 			spin = Math.max(-4, Math.min(4, spin + by));
 		},
-		frame: (dt, reveal, calm) => {
-			// Reads first, then writes.
-			const size = globe.offsetWidth;
+		measure: () => globe.offsetWidth,
+		frame: (dt, reveal, calm, size) => {
 			if (!calm) {
 				time += dt;
 				if (goal) {

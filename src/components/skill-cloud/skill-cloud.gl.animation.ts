@@ -1,3 +1,4 @@
+import { createProgram, type Program } from "../../shared/utils/webgl.utils";
 import { LINE_FRAG, MOTE_FRAG, MOTE_VERT } from "./skill-cloud.shader.const";
 import { STRIDE, turn } from "./skill-cloud.shape.animation";
 import type { Body } from "./skill-cloud.types";
@@ -48,31 +49,23 @@ function createPass(
 	tint: Rgb,
 	bounce: Rgb,
 ): Pass | null {
-	const program = gl.createProgram();
-	if (!program) return null;
-	for (const [type, source] of [
-		[gl.VERTEX_SHADER, MOTE_VERT],
-		[gl.FRAGMENT_SHADER, fragment],
-	] as const) {
-		const shader = gl.createShader(type);
-		if (!shader) return null;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		gl.attachShader(program, shader);
+	let program: Program;
+	try {
+		// Both passes read alike, so give them the same places.
+		program = createProgram(gl, MOTE_VERT, fragment, [
+			"aPosition",
+			"aTrait",
+		]).use();
+	} catch {
+		return null;
 	}
-	// Both passes read alike, so give them the same places.
-	gl.bindAttribLocation(program, 0, "aPosition");
-	gl.bindAttribLocation(program, 1, "aTrait");
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-	gl.useProgram(program);
-	gl.uniform3f(gl.getUniformLocation(program, "uTint"), ...tint);
-	gl.uniform3f(gl.getUniformLocation(program, "uBounce"), ...bounce);
+	gl.uniform3f(program.at("uTint"), ...tint);
+	gl.uniform3f(program.at("uBounce"), ...bounce);
 	const buffer = gl.createBuffer();
-	const turnAt = gl.getUniformLocation(program, "uTurn");
-	const timeAt = gl.getUniformLocation(program, "uTime");
-	const buildAt = gl.getUniformLocation(program, "uBuild");
-	const pixelAt = gl.getUniformLocation(program, "uPixel");
+	const turnAt = program.at("uTurn");
+	const timeAt = program.at("uTime");
+	const buildAt = program.at("uBuild");
+	const pixelAt = program.at("uPixel");
 	let count = 0;
 	return {
 		load: (data) => {
@@ -81,7 +74,7 @@ function createPass(
 			gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
 		},
 		draw: (mode, { yaw, pitch, time, build }, pixel) => {
-			gl.useProgram(program);
+			program.use();
 			gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
 			gl.enableVertexAttribArray(0);
 			gl.vertexAttribPointer(0, 3, gl.FLOAT, false, STRIDE * 4, 0);

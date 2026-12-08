@@ -1,6 +1,9 @@
 import {
 	ACESFilmicToneMapping,
+	type Camera,
 	HalfFloatType,
+	type Scene,
+	ShaderMaterial,
 	SRGBColorSpace,
 	Vector2,
 	type WebGLRenderer,
@@ -8,7 +11,10 @@ import {
 } from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import {
+	FullScreenQuad,
+	Pass,
+} from "three/examples/jsm/postprocessing/Pass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import type { Realm } from "./space-stage.realm.animation";
@@ -19,31 +25,65 @@ import {
 } from "./space-stage.shader.const";
 
 /**
+ * Draws the scene with smoothed edges, then copies it on, cleared of broken
+ * pixels. Smoothing lives here alone: in the composer's own buffers every later
+ * pass over the screen would pay for it again.
+ */
+class ScenePass extends Pass {
+	/** Where the scene is drawn, four samples to the pixel. */
+	readonly target = new WebGLRenderTarget(2, 2, {
+		type: HalfFloatType,
+		samples: 4,
+	});
+	/** What to draw, set before each frame. */
+	scene: Scene | null = null;
+	/** What to draw it through. */
+	camera: Camera | null = null;
+	/** Copies the scene on. */
+	readonly guard = new ShaderMaterial({
+		uniforms: { tDiffuse: { value: this.target.texture } },
+		vertexShader: BILLBOARD_VERT,
+		fragmentShader: GUARD_FRAG,
+	});
+	/** The triangle it is copied with. */
+	#quad = new FullScreenQuad(this.guard);
+
+	override setSize(width: number, height: number): void {
+		this.target.setSize(width, height);
+	}
+
+	override render(renderer: WebGLRenderer, next: WebGLRenderTarget): void {
+		if (!this.scene || !this.camera) return;
+		renderer.setRenderTarget(this.target);
+		renderer.render(this.scene, this.camera);
+		renderer.setRenderTarget(next);
+		this.#quad.render(renderer);
+	}
+
+	override dispose(): void {
+		this.target.dispose();
+		this.guard.dispose();
+		this.#quad.dispose();
+	}
+}
+
+/**
  * The post-processing every space is shown through: bloom, tone mapping and the
  * lens. One pipeline serves any number of spaces, one after another.
  *
  * @param renderer - Renderer to draw with; its tone mapping is set here.
  * @param toScreen - Whether frames go to the canvas or are kept for sampling.
- * @returns `resize`, `render`, the finished `texture` and `dispose`.
+ * @returns `resize`, `render`, the `target` the scene is drawn into, the
+ * `materials` of the passes, the finished `texture` and `dispose`.
  */
 function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 	renderer.outputColorSpace = SRGBColorSpace;
 	renderer.toneMapping = ACESFilmicToneMapping;
-	const target = new WebGLRenderTarget(2, 2, {
-		type: HalfFloatType,
-		samples: 4,
-	});
+	const target = new WebGLRenderTarget(2, 2, { type: HalfFloatType });
 	const composer = new EffectComposer(renderer, target);
 	composer.renderToScreen = toScreen;
-	const first = new RenderPass(undefined as never, undefined as never);
+	const first = new ScenePass();
 	composer.addPass(first);
-	composer.addPass(
-		new ShaderPass({
-			uniforms: { tDiffuse: { value: null } },
-			vertexShader: BILLBOARD_VERT,
-			fragmentShader: GUARD_FRAG,
-		}),
-	);
 	const bloom = new UnrealBloomPass(new Vector2(2, 2), 1, 0.7, 0.7);
 	composer.addPass(bloom);
 	composer.addPass(new OutputPass());
@@ -68,6 +108,19 @@ function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 	};
 
 	return {
+		target: first.target,
+		/**
+		 * The passes' shaders that can be compiled ahead of the first frame. The
+		 * tone-mapping one is left out: it is only written as it first draws.
+		 */
+		materials: [
+			first.guard,
+			bloom.materialHighPassFilter,
+			...bloom.separableBlurMaterials,
+			bloom.compositeMaterial,
+			bloom.blendMaterial,
+			fx.material,
+		],
 		resize(width: number, height: number, ratio: number): void {
 			composer.setPixelRatio(ratio);
 			composer.setSize(width, height);
@@ -90,6 +143,7 @@ function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 		texture: () => composer.readBuffer.texture,
 		dispose(): void {
 			composer.dispose();
+			first.dispose();
 			target.dispose();
 		},
 	};

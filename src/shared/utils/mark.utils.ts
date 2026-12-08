@@ -74,25 +74,31 @@ function readTints(element: Element): Tints {
 /**
  * A frame loop that sleeps when there is nothing left to move.
  *
- * @param frame - Draws one frame from the seconds elapsed; returns whether
- * another is wanted.
+ * @param frame - Draws one frame from the seconds elapsed, nothing for the
+ * first after waking, and the frame time in ms; returns whether another is
+ * wanted.
+ * @param longest - Most seconds one frame is told have passed, so that nothing
+ * jumps after a stall.
  * @returns Controls: `run` wakes it, `halt` stops it at once.
  */
-function createLoop(frame: (dt: number) => boolean): {
+function createLoop(
+	frame: (dt: number, now: number) => boolean,
+	longest = 0.05,
+): {
 	run(): void;
 	halt(): void;
 } {
 	let id = 0;
 	let last = 0;
 	const step = (now: number): void => {
-		const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
+		const dt = last ? Math.min(longest, Math.max(0, now - last) / 1000) : 0;
 		last = now;
-		id = frame(dt) ? requestAnimationFrame(step) : 0;
+		id = frame(dt, now) ? requestAnimationFrame(step) : 0;
 	};
 	return {
 		run() {
 			if (id) return;
-			last = performance.now();
+			last = 0;
 			id = requestAnimationFrame(step);
 		},
 		halt() {
