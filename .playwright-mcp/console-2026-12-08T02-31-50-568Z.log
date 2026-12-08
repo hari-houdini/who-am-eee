@@ -1,0 +1,30 @@
+[    2029ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007f9cf930.js:21
+[    2560ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007f9cf930.js:17076
+[  429659ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/cloud.const.ts" is not accepted by src/components/skill-cloud/skill-cloud.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000ee1dd189.js:24
+[  429691ms] ReferenceError: import_skill_cloud_module is not defined
+    at new SkillCloud (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:43206:34)
+    at #sync (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:42952:33)
+    at HTMLElement.attributeChangedCallback (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:42915:19)
+    at showSection (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:69:14)
+    at welcome (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21:8850)
+[  429704ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21
+[  430718ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000ee1dd189.js:17076
+[  463705ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21
+[  464707ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000ee1dd189.js:21
+[  464921ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000002dc479f0.js:21
+[  465073ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000002dc479f0.js:17076
+[  506702ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/client/index-000000002e54d1d5.js:1
+[  506703ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/b9661b578544f7b3.css:1
+[  506706ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[  506706ms] [ERROR] Manifest fetch from http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json failed, code 404 @ http://localhost:3100/?look=helix#nebula:1
+[  506708ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[  506708ms] [ERROR] Manifest fetch from http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json failed, code 404 @ http://localhost:3100/?look=helix#nebula:1

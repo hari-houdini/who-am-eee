@@ -1,121 +1,288 @@
 @layer reset, base, layout, components, utilities, overrides;
 
-@layer base {
-
-  @font-face {
-    font-family: 'Space Mono';
-    src: url('./public/fonts/space-mono-400.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Space Mono';
-    src: url('./public/fonts/space-mono-700.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Space Mono';
-    src: url('./public/fonts/space-mono-400-italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Sedgwick Ave Display';
-    src: url('./public/fonts/sedgwick-ave-display-400.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'Passero One';
-    src: url('./public/fonts/passero-one-400.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    /* — Global design tokens — */
-    --bg: #f00;
-    --text: #e0e0e0;
-    --accent: #ff003c;
-    --accent-2: #00f3ff;
-    --border: rgba(255, 255, 255, 0.1);
-    --font-display: 'Space Mono', monospace;
-    --font-code: 'JetBrains Mono', monospace;
-
-    /* — Hyper-space component tokens — */
-    --hyper-text-stroke: hsla(0, 0%, 100%, 0.58);
-    --hyper-text-color: #0000008a;
-    --hyper-text-font: 'Passero One', sans-serif;
-    --hyper-card-shadow: rgba(0, 0, 0, 0.5);
-    --hyper-card-bg-hover: rgba(20, 20, 20, 0.8);
-    --hyper-card-hover-shadow: rgba(255, 0, 60, 0.2);
-    --hyper-heading-color: #fff;
-    --hyper-footer-text: rgba(255, 255, 255, 0.4);
-
-    /* - CARDS - */
-    --card-bg: rgba(10, 10, 10, 0.4);
-    --card-height: clamp(100px, 11vw, 150px);
-    --card-width: clamp(180px, 22vw, 300px);
-  }
+@font-face {
+	font-family: "Sedgwick Ave Display";
+	src: url("./public/fonts/sedgwick-ave-display-400.ttf") format("truetype");
+	font-weight: 400;
+	font-display: swap;
 }
 
-@property --card-rotate {
-  syntax: "<angle>";
-  initial-value: 132deg;
-  inherits: false;
+@font-face {
+	font-family: "Passero One";
+	src: url("./public/fonts/passero-one-400.ttf") format("truetype");
+	font-weight: 400;
+	font-display: swap;
+}
+
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+	}
+}
+
+@layer base {
+	:root {
+		--ink: #08050f;
+		--bone: #fdeee0;
+		--bone-dim: #cdbfd6;
+		--pink: #ff4aa8;
+		--cyan: #52e6ff;
+		--acid: #c4ff3c;
+		--font-poster: "Passero One", system-ui, sans-serif;
+		--font-scrawl: "Sedgwick Ave Display", cursive;
+		--gutter: clamp(1.25rem, 4vw, 3.5rem);
+		/* How high the lowest controls stand; they share one centre line. */
+		--control-foot: max(1rem, env(safe-area-inset-bottom));
+		--fab: clamp(5.5rem, 14vmin, 7.5rem);
+		--veil: 8 5 15;
+		/* The loading screen: system type, and light borrowed from the spaces. */
+		--font-system:
+			-apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+		--boot-d: #b84a12;
+		--boot-wash: 110 60 240;
+		--boot-cyan: 40 190 255;
+		--boot-rose: 230 50 170;
+		--boot-gold: 255 170 70;
+		--loud: #fff;
+		--font-mono: "Space Mono", ui-monospace, monospace;
+		--void: #05030d;
+		--void-shade: 5 3 13;
+		--void-title: #ece6ff;
+		--void-quiet: #b3a9d6;
+		--void-line: 236 230 255;
+		--void-glow: #ff4fd8;
+		--holo-frost: 24 36 62;
+		--holo-frost-edge: 122 214 255;
+		--holo-graphite: #101216;
+		--holo-graphite-hi: #1a1d23;
+		--holo-line: #4a5260;
+		/* The light of each face, for its picture in the navigation. */
+		--face-blades-deep: 12 20 82;
+		--face-blades-main: 96 146 255;
+		--face-blades-spark: 180 116 255;
+		--face-infall-deep: 42 13 4;
+		--face-infall-main: 255 146 46;
+		--face-infall-spark: 255 218 164;
+		--face-shards-deep: 4 36 48;
+		--face-shards-main: 64 224 255;
+		--face-shards-spark: 198 255 66;
+		--face-nebula-deep: 38 10 56;
+		--face-nebula-main: 84 172 255;
+		--face-nebula-spark: 255 76 122;
+		--holo-ink: #e9edf2;
+		--holo-quiet: #a9b1bd;
+		--holo-light: 233 237 242;
+		--holo-shade: 2 3 6;
+		--holo-violet: #a98bff;
+		--holo-pearl-a: #f6b8ff;
+		--holo-pearl-b: #7fe3ff;
+		--holo-pearl-c: #ffb0dc;
+		--holo-pearl-d: #9bffc4;
+		--holo-pearl-e: #b3a2ff;
+		--holo-garg-hi: #1c1209;
+		--holo-garg-lo: #0b0705;
+		--holo-garg-line: #6b4a30;
+		--holo-garg-a: #fff1d0;
+		--holo-garg-b: #ffb450;
+		--holo-garg-c: #ff7a2e;
+		--holo-garg-d: #ffd9a0;
+		--holo-garg-e: #e0501c;
+		--holo-mosaic-hi: #0e1a2a;
+		--holo-mosaic-lo: #04080f;
+		--holo-mosaic-line: #3d6a8a;
+		--holo-mosaic-a: #ffffff;
+		--holo-mosaic-b: #7ae6ff;
+		--holo-mosaic-c: #4aa8ff;
+		--holo-mosaic-d: #c4f4ff;
+		--holo-mosaic-e: #38c8ff;
+		--holo-ribbon-hi: #1a1230;
+		--holo-ribbon-lo: #07050f;
+		--holo-ribbon-line: #5a4a8a;
+		--holo-ribbon-a: #e0d4ff;
+		--holo-ribbon-b: #9a7bff;
+		--holo-ribbon-c: #ff9ae0;
+		--holo-ribbon-d: #7af3ff;
+		--holo-ribbon-e: #c9b8ff;
+		--holo-doppler-hi: #160b14;
+		--holo-doppler-lo: #06040a;
+		--holo-doppler-line: #c8c0e0;
+		--holo-doppler-a: #ffffff;
+		--holo-doppler-b: #ff4a4a;
+		--holo-doppler-c: #ffb45a;
+		--holo-doppler-d: #7ac8ff;
+		--holo-doppler-e: #3a6bff;
+		color-scheme: dark;
+	}
+
+	body {
+		background: var(--ink);
+		color: var(--bone);
+		font-family: var(--font-poster);
+		overflow: hidden;
+	}
+
+	::selection {
+		background: var(--pink);
+		color: var(--ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--acid);
+		outline-offset: 3px;
+	}
 }
 
 @layer layout {
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-display);
-    overflow: hidden;
-    width: 100vw;
-    height: 100vh;
-    cursor: crosshair;
-  }
+	/* Covers the page until its own script has defined it. */
+	boot-veil:not(:defined) {
+		position: fixed;
+		z-index: 10;
+		inset: 0;
+		background: var(--ink);
+	}
 
-  a {
-    text-decoration: none !important;
-  }
+	/* The cube comes forward as the loading screen gives way to it. */
+	@media (prefers-reduced-motion: no-preference) {
+		:root[data-boot="loading"] .stage--base {
+			transform: scale(1.08);
+		}
 
-  .scroll-proxy {
-    height: 10000vh;
-    position: absolute;
-    width: 100%;
-    z-index: -1;
-    pointer-events: none;
-  }
+		/* Waits for the dot, then settles as the dark lifts. */
+		:root[data-boot="leaving"] .stage--base {
+			transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.25s;
+		}
+	}
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
+	.stage {
+		position: fixed;
+		inset: 0;
+		cursor: crosshair;
+	}
+
+	.stage:focus {
+		outline: none;
+	}
+
+	.masthead {
+		position: fixed;
+		z-index: 1;
+		top: 0;
+		right: 0;
+		left: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 1.5rem;
+		padding: 0.75rem var(--gutter);
+		background: linear-gradient(rgb(var(--veil) / 0.8), transparent);
+		pointer-events: none;
+	}
+
+	.masthead > * {
+		pointer-events: auto;
+	}
+
+	.stage--base {
+		cursor: auto;
+	}
+
+	/* The space page is one fixed scene; the page itself never scrolls. */
+	.space-page,
+	.space-page body,
+	.cards-page,
+	.cards-page body {
+		background: var(--void);
+	}
+
+	.space-page body,
+	.cards-page body {
+		overflow: hidden;
+		font-family: var(--font-mono);
+	}
+
+	.space-page ::selection,
+	.cards-page ::selection {
+		background: var(--void-glow);
+		color: var(--void);
+	}
+
+	.cards {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+		padding: 5rem 0 16rem;
+		outline: none;
+	}
+
+	@media (max-width: 40rem) {
+		.cards {
+			padding-bottom: 17.5rem;
+		}
+	}
+
+	.cards__title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.masthead--space {
+		background: linear-gradient(rgb(var(--void-shade) / 0.75), transparent);
+	}
 }
 
-@layer utilities {
-  /* Applied via classList by loadHyperSpaceAnimation while a card modal is open. */
-  .body--scroll-locked {
-    overflow: hidden;
-  }
+@layer components {
+	.masthead__tools {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+
+	/* On a narrow screen the navigation fills the foot, so the sound goes up. */
+	@media (max-width: 48rem) {
+		sound-scape {
+			--sound-top: 0.75rem;
+			--sound-right: auto;
+			--sound-bottom: auto;
+			--sound-left: var(--gutter);
+			--sound-order: row-reverse;
+			--sound-align: left;
+		}
+	}
+
+	.masthead__mark {
+		font: 400 1.6rem / 1.4 var(--font-scrawl);
+		color: var(--bone);
+		text-decoration: none;
+	}
+
+	.skip {
+		position: fixed;
+		z-index: 2;
+		top: 0.5rem;
+		left: 0.5rem;
+		padding: 0.5rem 1rem;
+		background: var(--bone);
+		color: var(--ink);
+		transform: translateY(-200%);
+	}
+
+	.skip:focus {
+		transform: none;
+	}
 }

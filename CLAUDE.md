@@ -365,6 +365,7 @@ Adding any new package requires all of the following:
 
 - `lenis@^1.3.23` — smooth scroll with lerp control (no native CSS equivalent)
 - `figlet@^1.11.0` — ASCII art for the server-side terminal API
+- `three@^0.187.0` — WebGL renderer, planar reflector and bloom post-processing for the spaces inside the home page's cube (no Bun built-in does 3D). Dev dependency, loaded lazily after the cube is on screen.
 
 Self-host all CDN-linked CSS/fonts where feasible to avoid loosening the CSP.
 

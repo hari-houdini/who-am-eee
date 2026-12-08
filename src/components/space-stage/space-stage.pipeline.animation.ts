@@ -1,0 +1,98 @@
+import {
+	ACESFilmicToneMapping,
+	HalfFloatType,
+	SRGBColorSpace,
+	Vector2,
+	type WebGLRenderer,
+	WebGLRenderTarget,
+} from "three";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import type { Realm } from "./space-stage.realm.animation";
+import {
+	BILLBOARD_VERT,
+	FX_FRAG,
+	GUARD_FRAG,
+} from "./space-stage.shader.const";
+
+/**
+ * The post-processing every space is shown through: bloom, tone mapping and the
+ * lens. One pipeline serves any number of spaces, one after another.
+ *
+ * @param renderer - Renderer to draw with; its tone mapping is set here.
+ * @param toScreen - Whether frames go to the canvas or are kept for sampling.
+ * @returns `resize`, `render`, the finished `texture` and `dispose`.
+ */
+function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
+	renderer.outputColorSpace = SRGBColorSpace;
+	renderer.toneMapping = ACESFilmicToneMapping;
+	const target = new WebGLRenderTarget(2, 2, {
+		type: HalfFloatType,
+		samples: 4,
+	});
+	const composer = new EffectComposer(renderer, target);
+	composer.renderToScreen = toScreen;
+	const first = new RenderPass(undefined as never, undefined as never);
+	composer.addPass(first);
+	composer.addPass(
+		new ShaderPass({
+			uniforms: { tDiffuse: { value: null } },
+			vertexShader: BILLBOARD_VERT,
+			fragmentShader: GUARD_FRAG,
+		}),
+	);
+	const bloom = new UnrealBloomPass(new Vector2(2, 2), 1, 0.7, 0.7);
+	composer.addPass(bloom);
+	composer.addPass(new OutputPass());
+	const fx = new ShaderPass({
+		uniforms: {
+			tDiffuse: { value: null },
+			uTime: { value: 0 },
+			uFringe: { value: 0.012 },
+			uVignette: { value: 0.55 },
+			uGrain: { value: 0.035 },
+			uRush: { value: 0 },
+			uCentre: { value: new Vector2(0.5, 0.5) },
+		},
+		vertexShader: BILLBOARD_VERT,
+		fragmentShader: FX_FRAG,
+	});
+	composer.addPass(fx);
+	const uniforms = fx.uniforms as {
+		uTime: { value: number };
+		uRush: { value: number };
+		uCentre: { value: Vector2 };
+	};
+
+	return {
+		resize(width: number, height: number, ratio: number): void {
+			composer.setPixelRatio(ratio);
+			composer.setSize(width, height);
+			bloom.resolution.set(width * ratio * 0.5, height * ratio * 0.5);
+		},
+		render(realm: Realm, time: number, dt: number, frozen: boolean): void {
+			const { grade } = realm.spec;
+			first.scene = realm.scene;
+			first.camera = realm.camera;
+			renderer.toneMappingExposure = grade.exposure;
+			bloom.strength = grade.bloom;
+			bloom.radius = grade.radius;
+			bloom.threshold = grade.threshold;
+			uniforms.uTime.value = frozen ? 0 : time;
+			uniforms.uRush.value = frozen ? 0 : realm.rush();
+			uniforms.uCentre.value.copy(realm.vanish);
+			composer.render(dt);
+		},
+		/** Where the last frame was left, when not sent to the screen. */
+		texture: () => composer.readBuffer.texture,
+		dispose(): void {
+			composer.dispose();
+			target.dispose();
+		},
+	};
+}
+
+export { createPipeline };

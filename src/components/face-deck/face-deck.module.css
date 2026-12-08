@@ -1,0 +1,80 @@
+/*
+ * A face's cards, held up inside its space. The flight goes on behind them and
+ * through their glass, only slightly dimmed where they hang.
+ */
+:host {
+	position: fixed;
+	z-index: 1;
+	inset: 0;
+	display: block;
+	visibility: hidden;
+	pointer-events: none;
+	/* Long enough for the cards to fold away before the rest goes. */
+	transition: visibility 0s 0.9s;
+}
+
+:host([open]) {
+	visibility: visible;
+	transition: visibility 0s;
+}
+
+.deck {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--veil) / 0.3),
+		transparent
+	);
+	opacity: 0;
+	transition: opacity 0.6s ease 0.3s;
+}
+
+:host([open]) .deck {
+	opacity: 1;
+	transition: opacity 0.9s ease;
+}
+
+.deck__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/*
+ * The stage spans the screen, so it takes no pointer: what it holds says which
+ * of its parts do, and a press beside them is the flight's.
+ */
+.deck__stage {
+	width: 100%;
+}
+
+.deck__cards {
+	--card-w: min(18rem, 62vw, 33vh);
+}
+
+/*
+ * The dial fades its own parts: a faded parent would cut its frost off from the
+ * flight behind.
+ */
+:host([deck="contact"]) .deck,
+:host([deck="contact"][open]) .deck,
+:host([deck="skills"]) .deck,
+:host([deck="skills"][open]) .deck {
+	background: none;
+	opacity: 1;
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.deck,
+	:host([open]) .deck {
+		transition: opacity 0.4s ease;
+	}
+}

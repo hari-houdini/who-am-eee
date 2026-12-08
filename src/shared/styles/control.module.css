@@ -1,0 +1,57 @@
+/*
+ * A control of the portal: a spaced word and a living mark. Shared, so that
+ * every control looks and answers exactly alike; each places its own.
+ */
+.control {
+	position: fixed;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	min-height: 2.75rem;
+	padding: 0.25rem;
+	border: 0;
+	border-radius: 2rem;
+	/* A soft pool of dark, so the word holds over the brightest scenes. */
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--veil) / 0.6),
+		transparent
+	);
+	font: 500 0.7rem / 1 var(--font-system);
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--bone-dim);
+	text-shadow:
+		0 0 3px var(--ink),
+		0 1px 12px var(--ink);
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.control:hover {
+	color: var(--loud);
+}
+
+.control:focus-visible {
+	color: var(--loud);
+	outline: 1px solid var(--loud);
+	outline-offset: 4px;
+}
+
+.control__label {
+	text-align: right;
+	transition: color 0.3s ease;
+}
+
+.control__mark {
+	width: 3.5rem;
+	height: 2rem;
+	filter: drop-shadow(0 0 4px var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.control__label {
+		transition: none;
+	}
+}

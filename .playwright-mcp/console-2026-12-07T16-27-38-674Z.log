@@ -1,0 +1,1633 @@
+[    1584ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000038036cca.js:21
+[   14481ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000038036cca.js:17925
+[  435234ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/speed.const.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-000000004c91750c.js:24
+[  435263ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004c91750c.js:17925
+[  435442ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004c91750c.js:21
+[  563227ms] [ERROR] ReferenceError: TRACK_GLSL is not defined
+    at self.<computed>.src/components/space-stage/space-stage.shader.const.ts (blob:http://localhost:3100/e5ccee6c-baa7-4f33-967e-7ffd0e2f881d:193:3)
+    at CZ (http://localhost:3100/_bun/client/index-000000004c91750c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000004c91750c.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000004c91750c.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000004c91750c.js:24:3745)
+    at blob:http://localhost:3100/e5ccee6c-baa7-4f33-967e-7ffd0e2f881d:1:28 @ http://localhost:3100/_bun/client/index-000000004c91750c.js:24
+[  563285ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.water.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.shader.const.ts" is not accepted by src/components/space-stage/space-stage.blackhole.shader.const.ts,
+├ imported by "src/components/space-stage/space-stage.blackhole.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-000000002c799d4d.js:24
+[  563298ms] [ERROR] ReferenceError: TRACK_GLSL is not defined
+    at src/components/space-stage/space-stage.shader.const.ts (http://localhost:3100/_bun/client/index-000000002c799d4d.js:1532:3)
+    at CZ (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000002c799d4d.js:21:9363) @ http://localhost:3100/_bun/client/index-000000002c799d4d.js:24
+[  563301ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000002c799d4d.js:21
+[  579702ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000ab90b759.js:18065
+[  580001ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ab90b759.js:21
+[  608389ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.scene.animation.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000d06161a9.js:24
+[  608419ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000d06161a9.js:18094
+[  608642ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000d06161a9.js:21
+[  620106ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000d06161a9.js:21
+[  621109ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000d06161a9.js:21
+[  621205ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000002b99d0da.js:18110
+[  621239ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000002b99d0da.js:21
+[  693666ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.shader.const.ts" is not accepted by src/components/space-stage/space-stage.streaks.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.lanes.animation.ts",
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000c2af9de6.js:24
+[  693695ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000c2af9de6.js:18110
+[  693729ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c2af9de6.js:21
+[  740349ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.shader.const.ts" is not accepted by src/components/space-stage/space-stage.blackhole.shader.const.ts,
+├ imported by "src/components/space-stage/space-stage.blackhole.animation.ts",
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.scene.animation.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000aacd577f.js:24
+[  740379ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000aacd577f.js:18128
+[  740413ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000aacd577f.js:21
+[  778440ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000cc2f20a6.js:24
+[  778469ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000cc2f20a6.js:18128
+[  778504ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000cc2f20a6.js:21
+[  814824ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.shader.const.ts" is not accepted by src/components/space-stage/space-stage.streaks.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.lanes.animation.ts",
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000b36664a0.js:24
+[  814853ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b36664a0.js:18128
+[  814889ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b36664a0.js:21
+[ 1370763ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.water.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000153c997a.js:24
+[ 1370793ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000153c997a.js:18023
+[ 1370986ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000153c997a.js:21
+[ 1652391ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.solids.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-0000000016953dab.js:24
+[ 1652439ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000016953dab.js:18023
+[ 1652732ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000016953dab.js:21
+[ 1654480ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.tesseract.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/const/space.const.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-000000007a7ac9b7.js:24
+[ 1654507ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007a7ac9b7.js:18023
+[ 1654548ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007a7ac9b7.js:21
+[ 1669439ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000007a7ac9b7.js:21
+[ 1670443ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000007a7ac9b7.js:21
+[ 1670541ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000ade0f291.js:18023
+[ 1670582ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ade0f291.js:21
+[ 1742193ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.nebula.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000dc72e518.js:24
+[ 1742223ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000dc72e518.js:18023
+[ 1742268ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000dc72e518.js:21
+[ 2501989ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/utils/space.utils.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-0000000018878278.js:24
+[ 2502039ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000018878278.js:17702
+[ 2502070ms] ReferenceError: import_space_picker_module is not defined
+    at new SpacePicker (http://localhost:3100/_bun/client/index-0000000018878278.js:206:34)
+    at src/components/space-picker/space-picker.element.ts (http://localhost:3100/_bun/client/index-0000000018878278.js:266:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000018878278.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000018878278.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-0000000018878278.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000018878278.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-0000000018878278.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000018878278.js:21:8850)
+    at http://localhost:3100/_bun/client/index-0000000018878278.js:24:6630
+    at http://localhost:3100/_bun/client/index-0000000018878278.js:24:6697
+[ 2502066ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000018878278.js:21
+[ 2502257ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000608404b2.js:17702
+[ 2502283ms] ReferenceError: import_space_picker_module is not defined
+    at new SpacePicker (http://localhost:3100/_bun/client/index-00000000608404b2.js:206:34)
+    at src/components/space-picker/space-picker.element.ts (http://localhost:3100/_bun/client/index-00000000608404b2.js:266:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000608404b2.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000608404b2.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000608404b2.js:24:6697
+[ 2502283ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000608404b2.js:21
+[ 2518795ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000047003a47.js:17702
+[ 2518817ms] ReferenceError: import_space_picker_module is not defined
+    at new SpacePicker (http://localhost:3100/_bun/client/index-0000000047003a47.js:206:34)
+    at src/components/space-picker/space-picker.element.ts (http://localhost:3100/_bun/client/index-0000000047003a47.js:266:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8850)
+    at http://localhost:3100/_bun/client/index-0000000047003a47.js:24:6630
+    at http://localhost:3100/_bun/client/index-0000000047003a47.js:24:6697
+[ 2518820ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/report_error:1
+[ 2518820ms] [ERROR] Failed to report error TypeError: Failed to fetch
+    at OZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:19:8714)
+    at http://localhost:3100/_bun/client/index-0000000047003a47.js:24:5808
+    at src/components/space-picker/space-picker.element.ts (http://localhost:3100/_bun/client/index-0000000047003a47.js:266:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000047003a47.js:21:8850)
+    at http://localhost:3100/_bun/client/index-0000000047003a47.js:24:6630 @ http://localhost:3100/_bun/client/index-0000000047003a47.js:19
+[ 2518820ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000047003a47.js:21
+[ 2518851ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000047003a47.js:21
+[ 2518854ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/101100d5fb3420d7.png:1
+[ 2518855ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/4c053af0372ba64a.png:1
+[ 2518856ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/07714829ea565d8e.png:1
+[ 2518856ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/1c70316db1562da5.png:1
+[ 2519854ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000047003a47.js:21
+[ 2519993ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000947812e8.js:17835
+[ 2520013ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000947812e8.js:21
+[ 2923791ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000947812e8.js:21
+[ 2924795ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000947812e8.js:21
+[ 2924922ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000000e353e8c.js:17835
+[ 2924943ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000000e353e8c.js:21
+[ 2982312ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000000e353e8c.js:21
+[ 2983315ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000000e353e8c.js:21
+[ 2983437ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000eb5e9b75.js:17835
+[ 2983456ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000eb5e9b75.js:21
+[ 3533343ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-01000000eb5e9b75.js:21
+[ 3534348ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-01000000eb5e9b75.js:21
+[ 3534450ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000000aba47fc.js:17835
+[ 3534468ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000000aba47fc.js:21
+[ 3559153ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000000aba47fc.js:21
+[ 3560155ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000000aba47fc.js:21
+[ 3560258ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000fa66426a.js:17835
+[ 3560276ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000fa66426a.js:21
+[ 4218647ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "space-stage" has already been used with this registry
+    at self.<computed>.src/components/space-stage/space-stage.element.ts (blob:http://localhost:3100/805765c9-5a4d-42cf-b9be-cd9c0c0ca32c:164:20)
+    at CZ (http://localhost:3100/_bun/client/index-01000000fa66426a.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-01000000fa66426a.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-01000000fa66426a.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-01000000fa66426a.js:24:3745)
+    at blob:http://localhost:3100/805765c9-5a4d-42cf-b9be-cd9c0c0ca32c:1:28 @ http://localhost:3100/_bun/client/index-01000000fa66426a.js:24
+[ 4218730ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.element.ts" is not accepted by src/space.ts,
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-01000000f419efd2.js:24
+[ 4218776ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000f419efd2.js:17836
+[ 4218792ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000f419efd2.js:21
+[ 4247306ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/space.ts" is not accepted by space/index.html, @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:24
+[ 4247350ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:17829
+[ 4247367ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:21
+[ 4276332ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:21
+[ 4277336ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:21
+[ 4279841ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000005bea13a8.js:21
+[ 4279939ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000d0b6aec2.js:17829
+[ 4279956ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000d0b6aec2.js:21
+[ 4497428ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-01000000d0b6aec2.js:21
+[ 4498433ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-01000000d0b6aec2.js:21
+[ 4498553ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b5219448.js:17829
+[ 4498574ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b5219448.js:21
+[ 5477961ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.scene.animation.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000b56c5496.js:24
+[ 5478044ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b56c5496.js:17791
+[ 5478103ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b56c5496.js:21
+[ 5636898ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "space-picker" has already been used with this registry
+    at self.<computed>.src/components/space-picker/space-picker.element.ts (blob:http://localhost:3100/9b21177a-62ba-42cd-8b61-97daf8c2aff1:279:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000b56c5496.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000b56c5496.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000b56c5496.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000b56c5496.js:24:3745)
+    at blob:http://localhost:3100/9b21177a-62ba-42cd-8b61-97daf8c2aff1:1:28 @ http://localhost:3100/_bun/client/index-00000000b56c5496.js:24
+[ 5636961ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-picker/space-picker.element.ts" is not accepted by src/space.ts,
+└ imported by "space/index.html".
+Module "src/shared/const/stage.const.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.element.ts" is not accepted by src/space.ts,
+└ imported by "space/index.html".
+Module "src/shared/utils/space-mono.utils.ts" is not accepted by src/space.ts,
+└ imported by "space/index.html".
+Module "src/shared/const/space.const.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/freeze/freeze.element.ts" is not accepted by src/space.ts,
+└ imported by "space/index.html".
+Module "src/shared/utils/space.utils.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/utils/adopt-styles.utils.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/freeze/freeze.template.html" is not accepted by src/components/freeze/freeze.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/freeze/freeze.module.css" is not accepted by src/components/freeze/freeze.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/utils/math.utils.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.module.css" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.template.html" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.scene.animation.ts" is not accepted by src/components/space-stage/space-stage.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-picker/space-picker.module.css" is not accepted by src/components/space-picker/space-picker.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-picker/space-picker.template.html" is not accepted by src/components/space-picker/space-picker.element.ts,
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/build/three.module.js" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.pipeline.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.eclipse.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/utils/speed.utils.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.water.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/const/speed.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.gate.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.prism.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.parts.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.sky.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/ShaderPass.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/EffectComposer.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.shader.const.ts" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/OutputPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/RenderPass.js" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.glass.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/const/prism.const.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/const/eclipse.const.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.blackhole.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.damascus.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/shared/const/gate.const.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.gate.door.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/objects/Reflector.js" is not accepted by src/components/space-stage/space-stage.water.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.nebula.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.streaks.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.nebula.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.shader.const.ts" is not accepted by src/components/space-stage/space-stage.speed.nebula.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.debris.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/Pass.js" is not accepted by node_modules/three/examples/jsm/postprocessing/ShaderPass.js,
+├ imported by "node_modules/three/examples/jsm/postprocessing/EffectComposer.js",
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/shaders/OutputShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/OutputPass.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/shaders/CopyShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js" is not accepted by node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.damascus.shader.const.ts" is not accepted by src/components/space-stage/space-stage.damascus.animation.ts,
+├ imported by "src/components/space-stage/space-stage.gate.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.blackhole.shader.const.ts" is not accepted by src/components/space-stage/space-stage.blackhole.animation.ts,
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.road.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.debris.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.track.shader.const.ts" is not accepted by src/components/space-stage/space-stage.speed.shader.const.ts,
+├ imported by "src/components/space-stage/space-stage.speed.nebula.animation.ts",
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/examples/jsm/postprocessing/MaskPass.js" is not accepted by node_modules/three/examples/jsm/postprocessing/EffectComposer.js,
+├ imported by "src/components/space-stage/space-stage.pipeline.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "src/components/space-stage/space-stage.speed.studio.animation.ts" is not accepted by src/components/space-stage/space-stage.speed.debris.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html".
+Module "node_modules/three/build/three.core.js" is not accepted by node_modules/three/build/three.module.js,
+├ imported by "src/components/space-stage/space-stage.scene.animation.ts",
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000558a1718.js:24
+[ 5637005ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000558a1718.js:17791
+[ 5637022ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000558a1718.js:21
+[ 5637157ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-0000000045acd441.js:24
+[ 5637197ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000045acd441.js:17791
+[ 5637213ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000045acd441.js:21
+[ 5650620ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000045acd441.js:21
+[ 5651625ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000045acd441.js:21
+[ 5651734ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000e95da8a4.js:17791
+[ 5651750ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000e95da8a4.js:21
+[ 7288201ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000d984e3d0.js:24
+[ 7288243ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000d984e3d0.js:17818
+[ 7288262ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000d984e3d0.js:21
+[ 7293466ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000d984e3d0.js:21
+[ 7294470ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000d984e3d0.js:21
+[ 7294585ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000003e09fe35.js:17818
+[ 7294600ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000003e09fe35.js:21
+[ 8431909ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-000000000681b9d8.js:24
+[ 8431965ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000000681b9d8.js:17837
+[ 8431987ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000000681b9d8.js:21
+[ 8432160ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.scene.animation.ts,
+├ imported by "src/components/space-stage/space-stage.element.ts",
+├ imported by "src/space.ts",
+└ imported by "space/index.html". @ http://localhost:3100/_bun/client/index-00000000c94ce6e2.js:24
+[ 8432218ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000c94ce6e2.js:17837
+[ 8432279ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c94ce6e2.js:21
+[ 8916622ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-020000000c810546.js:21
+[ 8918886ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000c94ce6e2.js:17837
+[ 8918934ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c94ce6e2.js:21
+[ 8935228ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000004e993104.js:17319
+[ 8935257ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000004e993104.js:21
+[ 8935593ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-010000004e993104.js:17319
+[ 9663335ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/room.const.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/base.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-010000008831dced.js:24
+[ 9663337ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-010000008831dced.js:43638:22)
+    at CZ (http://localhost:3100/_bun/client/index-010000008831dced.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-010000008831dced.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-010000008831dced.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-010000008831dced.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-010000008831dced.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-010000008831dced.js:21:8850)
+    at http://localhost:3100/_bun/client/index-010000008831dced.js:24:6630
+    at http://localhost:3100/_bun/client/index-010000008831dced.js:24:6697 @ http://localhost:3100/_bun/client/index-010000008831dced.js:24
+[ 9663348ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000008831dced.js:21
+[ 9679481ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000008831dced.js:21
+[ 9680486ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000008831dced.js:21
+[ 9680918ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000028fa8451.js:17319
+[ 9681034ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000028fa8451.js:21
+[ 9681785ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0000000028fa8451.js:17319
+[ 9723932ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/lamp.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:24
+[ 9724343ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:17319
+[ 9724425ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:21
+[ 9725252ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:17319
+[ 9964054ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:21
+[ 9965060ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:21
+[ 9965363ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:17319
+[ 9965498ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:21
+[10253964ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:17319
+[12121260ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "portal-base" has already been used with this registry
+    at self.<computed>.src/components/base/base.element.ts (blob:http://localhost:3100/d1828c9d-785e-4158-9b1f-0589efe862c3:155:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000fec745ae.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000fec745ae.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000fec745ae.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000fec745ae.js:24:3745)
+    at blob:http://localhost:3100/d1828c9d-785e-4158-9b1f-0589efe862c3:1:28 @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:24
+[12121278ms] [ERROR] ReferenceError: import_base_module is not defined
+    at self.<computed>.src/components/base/base.element.ts (blob:http://localhost:3100/c1ec5b3e-239a-47e8-b871-9be30399abf4:834:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000fec745ae.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000fec745ae.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000fec745ae.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000fec745ae.js:24:3745)
+    at blob:http://localhost:3100/c1ec5b3e-239a-47e8-b871-9be30399abf4:1:28 @ http://localhost:3100/_bun/client/index-00000000fec745ae.js:24
+[12121517ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/portal.const.ts" is not accepted by src/components/base/room.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/room.const.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/base.animation.ts" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/base.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000009e85603c.js:24
+[12121518ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-000000009e85603c.js:43643:22)
+    at CZ (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000009e85603c.js:21:8850)
+    at http://localhost:3100/_bun/client/index-000000009e85603c.js:24:6630
+    at http://localhost:3100/_bun/client/index-000000009e85603c.js:24:6697 @ http://localhost:3100/_bun/client/index-000000009e85603c.js:24
+[12121525ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000009e85603c.js:21
+[12129979ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000009e85603c.js:21
+[12130982ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000009e85603c.js:21
+[12131558ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000021e3f8b0.js:17319
+[12131589ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000021e3f8b0.js:21
+[12132089ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0000000021e3f8b0.js:17319
+[12325644ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.speed.shader.const.ts" is not accepted by src/components/space-stage/space-stage.speed.nebula.animation.ts,
+├ imported by "src/components/space-stage/space-stage.speed.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000049c33546.js:24
+[12326009ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000049c33546.js:17386
+[12326143ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000049c33546.js:21
+[12326523ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0000000049c33546.js:17386
+[12336122ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000049c33546.js:21
+[12337125ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000049c33546.js:21
+[12337471ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000003e10d0ba.js:17386
+[12337508ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000003e10d0ba.js:21
+[12337947ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-000000003e10d0ba.js:17386
+[12392315ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.voyage.light.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000826a5313.js:24
+[12392540ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000826a5313.js:17386
+[12392577ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000826a5313.js:21
+[12393100ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-00000000826a5313.js:17386
+[12475912ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.voyage.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000008adaf912.js:24
+[12476147ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000008adaf912.js:17386
+[12476212ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000008adaf912.js:21
+[12476724ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-000000008adaf912.js:17386
+[12563969ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000008adaf912.js:21
+[12564972ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000008adaf912.js:21
+[12565300ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000ce57bf18.js:17386
+[12565331ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000ce57bf18.js:21
+[12565658ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-01000000ce57bf18.js:17386
+[12979442ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.water.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:24
+[12979559ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979559ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979560ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979560ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979560ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979561ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979561ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979563ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979563ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979573ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979573ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979574ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979574ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979773ms] [ERROR] THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: ShaderMaterial
+
+Program Info Log: FRAGMENT varying vUv does not match any VERTEX varying
+
+ @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17134
+[12979773ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979773ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979773ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979774ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979774ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979775ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979799ms] [ERROR] THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: ShaderMaterial
+
+Program Info Log: Fragment shader is not compiled.
+
+FRAGMENT
+
+ERROR: 0:61: 'undefined' : syntax error
+
+  56: 
+  57: 
+  58: precision highp float;
+  59: uniform float uSeed;
+  60: varying vec2 vUv;
+> 61: undefined
+  62: void main() {
+  63: 	vec2 p = (vUv - 0.5) * 2.0;
+  64: 	vec3 q = vec3(p * 2.2, uSeed);
+  65: 	vec2 warp = vec2(fbm(q + 3.1), fbm(q + 8.7)) - 0.5;
+  66: 	vec3 w = q + vec3(warp * 2.6, 0.0);
+  67: 	float body = smoothstep(0.34, 0.8, fbm(w)); @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17134
+[12979799ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979800ms] [WARNING] WebGL: INVALID_OPERATION: drawElements: no valid shader program in use @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:7333
+[12979800ms] [WARNING] WebGL: INVALID_OPERATION: drawElements: no valid shader program in use @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:7333
+[12979800ms] [WARNING] WebGL: INVALID_OPERATION: drawElements: no valid shader program in use @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:7333
+[12979800ms] [WARNING] WebGL: INVALID_OPERATION: drawElements: no valid shader program in use @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:7333
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979801ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979802ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979802ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979802ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979802ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979802ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979803ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979803ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979821ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979823ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979824ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979825ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979825ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979825ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12979877ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979881ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979882ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:21
+[12979887ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979889ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979895ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979906ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979907ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979912ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979921ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979922ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979929ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979937ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979938ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979945ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979954ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979955ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979961ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979970ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979971ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979979ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979986ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979987ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12979995ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980003ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980004ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980014ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980022ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980023ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980034ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980034ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980034ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980035ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980035ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980065ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980065ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980066ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980088ms] [ERROR] THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: ShaderMaterial
+
+Program Info Log: Fragment shader is not compiled.
+
+FRAGMENT
+
+ERROR: 0:74: 'undefined' : syntax error
+
+  69: uniform float uOuter;
+  70: uniform vec3 uHot;
+  71: uniform vec3 uMid;
+  72: uniform vec3 uCool;
+  73: varying vec2 vUv;
+> 74: undefined
+  75: const float ISCO = 3.0;
+  76: const float TAU = 6.2831853;
+  77: const float SHEAR = 10.0;
+  78: 
+  79: float streak(float az, float r) {
+  80: 	float v = 0.0; @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17134
+[12980088ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980089ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980089ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980089ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980089ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980089ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980118ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980128ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980128ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980129ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980131ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980137ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980145ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980146ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980161ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980166ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980167ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980178ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980187ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980188ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980197ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980205ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980206ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980217ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980227ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980228ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980238ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980247ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980248ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980258ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980267ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980268ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980279ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980287ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980288ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980300ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980308ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980309ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980320ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980320ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980320ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980321ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980321ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'vertexShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980365ms] [WARNING] THREE.Material: parameter 'fragmentShader' has value of undefined. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:17120
+[12980441ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980443ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980444ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980480ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980481ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980482ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980487ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980495ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980496ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980504ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980512ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980512ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980521ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980528ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980529ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980537ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980545ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980546ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980555ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980564ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980564ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980576ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980584ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980585ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980596ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980605ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980606ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980618ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980625ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980626ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980638ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980647ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980648ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980659ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980668ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980669ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980680ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980689ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980690ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980701ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980711ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980712ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980722ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980731ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980732ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980743ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980754ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980755ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980765ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980775ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980776ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980787ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980796ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980797ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980808ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980816ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980817ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980828ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980838ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980839ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980851ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980859ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980861ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980872ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980881ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980882ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980893ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980903ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980904ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980915ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980925ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980926ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980937ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980946ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980947ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980958ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980968ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980969ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980980ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980989ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12980990ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981003ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981012ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981013ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981024ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981034ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981035ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981047ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981055ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981056ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981070ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981079ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981080ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981090ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981101ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981102ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981114ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981123ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981124ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981138ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981146ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981147ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981160ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981169ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981170ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981183ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981192ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981192ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981205ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981215ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981216ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981228ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981238ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981239ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981251ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981262ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981263ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981273ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981283ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981284ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981297ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981306ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981307ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981318ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981329ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981329ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981343ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981351ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981352ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981365ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981375ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981376ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981388ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981398ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981399ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981412ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981421ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981422ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981435ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981445ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981447ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981459ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981468ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981469ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981481ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981490ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981492ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981505ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981515ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981517ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981529ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981539ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981540ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981552ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981562ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981563ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981576ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981585ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981586ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981600ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981610ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981611ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981623ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981633ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981635ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981647ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981658ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981659ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981672ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981681ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981682ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981696ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981705ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981706ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981719ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981729ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981730ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981744ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981754ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981755ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981767ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981779ms] [WARNING] WebGL: INVALID_OPERATION: useProgram: program not valid @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[12981779ms] [WARNING] WebGL: too many errors, no more errors will be reported to the console for this context. @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:10963
+[13064512ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:21
+[13065514ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000005f37a0ac.js:21
+[13065834ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000acdb81bf.js:17332
+[13065865ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000acdb81bf.js:21
+[13066177ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-01000000acdb81bf.js:17332
+[13072528ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/prism.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-010000008ca9aabc.js:24
+[13072758ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000008ca9aabc.js:17332
+[13072793ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000008ca9aabc.js:21
+[13073107ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-010000008ca9aabc.js:17332
+[13141202ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-010000004eabb757.js:24
+[13141441ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000004eabb757.js:17333
+[13141517ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000004eabb757.js:21
+[13141840ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-010000004eabb757.js:17333
+[13169370ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0100000063f47590.js:24
+[13169585ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0100000063f47590.js:17341
+[13169620ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0100000063f47590.js:21
+[13169972ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0100000063f47590.js:17341
+[13190449ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-01000000f6d57e90.js:24
+[13190670ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-01000000f6d57e90.js:17333
+[13190710ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000f6d57e90.js:21
+[13191044ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-01000000f6d57e90.js:17333
+[13404379ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/space.const.ts" is not accepted by src/components/base/view.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-01000000299bf043.js:24
+[13404394ms] [ERROR] Error: Failed to load bundled module 'src/components/space-stage/space-stage.eclipse.animation.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-01000000299bf043.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:8850)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:5989)
+    at src/base.ts (http://localhost:3100/_bun/client/index-01000000299bf043.js:144:9)
+    at CZ (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-01000000299bf043.js:21:8942) @ http://localhost:3100/_bun/client/index-01000000299bf043.js:24
+[13404470ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-01000000299bf043.js:21
+[13405395ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000009d16c690.js:17415
+[13405519ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000009d16c690.js:21
+[13405836ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.infall.light.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:24
+[13406103ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:17415
+[13406156ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:21
+[13406503ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:17415
+[13426786ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:21
+[13427790ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-010000000092b7f0.js:21
+[13428131ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b7f00ca0.js:17415
+[13428162ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b7f00ca0.js:21
+[13428613ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-00000000b7f00ca0.js:17415
+[13475515ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.eclipse.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.infall.shader.const.ts" is not accepted by src/components/space-stage/space-stage.infall.light.animation.ts,
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000008639cf48.js:24
+[13475758ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000008639cf48.js:17415
+[13475812ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000008639cf48.js:21
+[13476222ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-000000008639cf48.js:17415
+[13506143ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.infall.shader.const.ts" is not accepted by src/components/space-stage/space-stage.infall.light.animation.ts,
+├ imported by "src/components/space-stage/space-stage.eclipse.animation.ts",
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000c845b182.js:24
+[13506371ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000c845b182.js:17415
+[13506452ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c845b182.js:21
+[13506842ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-00000000c845b182.js:17415
+[13534421ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.infall.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000086c93246.js:24
+[13534666ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000086c93246.js:17415
+[13534730ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000086c93246.js:21
+[13535136ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0000000086c93246.js:17415
+[13683466ms] [WARNING] THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed. @ http://localhost:3100/_bun/client/index-0000000086c93246.js:17415
+[13683516ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000086c93246.js:21
+[13683867ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000086c93246.js:17415
+[13807287ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.infall.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/shared/const/eclipse.const.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/shared/const/passage.const.ts" is not accepted by src/components/base/base.const.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000bbfcf7e7.js:24
+[13807499ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000bbfcf7e7.js:17410
+[13807567ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000bbfcf7e7.js:21
+[13823701ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.eclipse.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.blackhole.animation.ts" is not accepted by src/components/space-stage/space-stage.eclipse.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/shared/const/space.const.ts" is not accepted by src/components/base/view.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000a4e398b0.js:24
+[13823906ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000a4e398b0.js:17344
+[13823938ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000a4e398b0.js:21
+[13834267ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000a4e398b0.js:21
+[13835270ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000a4e398b0.js:21
+[13835559ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000003370bcec.js:17344
+[13835583ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000003370bcec.js:21
+[13968172ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/space.const.ts" is not accepted by src/components/base/view.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.realm.animation.ts" is not accepted by src/components/space-stage/space-stage.worlds.animation.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000004bc30f38.js:24
+[13968405ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000004bc30f38.js:17409
+[13968441ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000004bc30f38.js:21
+[13984831ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.threshold.light.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000032fd655b.js:24
+[13985031ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000032fd655b.js:17409
+[13985063ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000032fd655b.js:21
+[13995512ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000032fd655b.js:21
+[13996516ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000032fd655b.js:21
+[13996895ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000008ace57f2.js:17409
+[13996930ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000008ace57f2.js:21
+[14039040ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.gate.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.threshold.animation.ts" is not accepted by src/components/space-stage/space-stage.gate.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007d4e578c.js:24
+[14039703ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007d4e578c.js:17409
+[14039861ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007d4e578c.js:21
+[14162642ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007d4e578c.js:17409
+[14162667ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007d4e578c.js:21
+[14258606ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.gate.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000e143c66c.js:24
+[14259722ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000e143c66c.js:17349
+[14259890ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000e143c66c.js:21
+[14279256ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000e143c66c.js:21
+[14280258ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000e143c66c.js:21
+[14280586ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b68f7da6.js:17349
+[14280617ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b68f7da6.js:21
+[14409262ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b68f7da6.js:17349
+[14409285ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b68f7da6.js:21
+[15261478ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.shader.const.ts" is not accepted by src/components/space-stage/space-stage.pipeline.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.sky.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000284eb618.js:24
+[15261807ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000284eb618.js:21
+[15262201ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000284eb618.js:17063
+[15285649ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/space-stage/space-stage.prism.animation.ts" is not accepted by src/components/space-stage/space-stage.realm.animation.ts,
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/space-stage/space-stage.glass.animation.ts" is not accepted by src/components/space-stage/space-stage.prism.animation.ts,
+├ imported by "src/components/space-stage/space-stage.realm.animation.ts",
+├ imported by "src/components/space-stage/space-stage.worlds.animation.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000458d8508.js:24
+[15285861ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000458d8508.js:21
+[15286213ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000458d8508.js:17063
+[15305012ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000458d8508.js:21
+[15306015ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000458d8508.js:21
+[15306294ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000055cc3ed3.js:21
+[15306645ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000055cc3ed3.js:17063
+[15614177ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000055cc3ed3.js:17063
+[15614201ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000055cc3ed3.js:21
+[16266054ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/room.const.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/view.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/base.animation.ts" is not accepted by src/components/base/base.element.ts,
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000001ebe0705.js:24
+[16266057ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-000000001ebe0705.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000001ebe0705.js:21:8850)
+    at http://localhost:3100/_bun/client/index-000000001ebe0705.js:24:6630
+    at http://localhost:3100/_bun/client/index-000000001ebe0705.js:24:6697 @ http://localhost:3100/_bun/client/index-000000001ebe0705.js:24
+[16266058ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001ebe0705.js:21
+[16266219ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-00000000dd34d274.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000dd34d274.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000dd34d274.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000dd34d274.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000dd34d274.js:24
+[16266220ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000dd34d274.js:21
+[16278490ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:24
+[16278491ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21
+[16284855ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21
+[16285859ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000ff25c4cd.js:21
+[16286074ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000018ef240c.js:17063
+[16286250ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000018ef240c.js:21
+[16349633ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.ferro.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/ground.basalt.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/ground.pearls.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html".
+Module "src/components/base/ground.shroud.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:24
+[16349635ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:24
+[16349643ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21
+[16397797ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21
+[16398801ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000c9ee5a05.js:21
+[16399052ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005ff1aaf7.js:17063
+[16399275ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005ff1aaf7.js:21
+[16431490ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.pearls.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000af5655be.js:24
+[16431660ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000af5655be.js:17063
+[16431695ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000af5655be.js:21
+[16457937ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.pearls.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000038f8e8f1.js:24
+[16458120ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000038f8e8f1.js:17063
+[16458159ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000038f8e8f1.js:21
+[16525871ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.maelstrom.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000044fcd6bf.js:24
+[16526051ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000044fcd6bf.js:17063
+[16526093ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000044fcd6bf.js:21
+[16560821ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.animation.ts" is not accepted by src/components/base/base.animation.ts,
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000099efe357.js:24
+[16560997ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000099efe357.js:17063
+[16561044ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000099efe357.js:21
+[18124617ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/base:1
+[18124647ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/favicon.ico:1
+[18124648ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/base:18
+[18212889ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/base:18
+[18213893ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/base:18
+[18216397ms] [INFO] [Bun] Reconnected @ http://localhost:3100/base:18
+[18216487ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/ground.shroud.const.ts" is not accepted by src/components/base/ground.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:24
+[18216854ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:17063
+[18217033ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005f4a1a53.js:21
+[18239156ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.harp.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:24
+[18239431ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:17063
+[18239682ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000007ebaa516.js:21
+[18267109ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.arches.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000653ba575.js:24
+[18267385ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000653ba575.js:17063
+[18268327ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000653ba575.js:21
+[18303905ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.const.ts" is not accepted by src/components/base/ground.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:24
+[18304299ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:17063
+[18304390ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000000f9895ed.js:21
+[18334049ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:24
+[18334332ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:17063
+[18334418ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000e3e845d0.js:21
+[18359755ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.aurora.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:24
+[18360040ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:17063
+[18360105ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000010eaff66.js:21
+[18377851ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.aurora.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000418378ec.js:24
+[18378138ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000418378ec.js:17063
+[18378431ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000418378ec.js:21
+[18417680ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000a20be320.js:24
+[18417986ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000a20be320.js:17063
+[18418224ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000a20be320.js:21
+[18429679ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/scenery.nerve.const.ts" is not accepted by src/components/base/scenery.const.ts,
+├ imported by "src/components/base/ground.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/base.ts",
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24
+[18430002ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:17063
+[18430249ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21
+[18488866ms] [ERROR] ReferenceError: import_base_module is not defined
+    at self.<computed>.src/components/base/base.element.ts (blob:http://localhost:3100/c69ea041-c465-4045-aa11-40c248c1a400:15:22)
+    at CZ (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24:3745)
+    at blob:http://localhost:3100/c69ea041-c465-4045-aa11-40c248c1a400:1:28 @ http://localhost:3100/_bun/client/index-000000006dbc5b9d.js:24
+[18489049ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/base.element.ts" is not accepted by src/base.ts,
+└ imported by "base/index.html". @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24
+[18489051ms] [ERROR] ReferenceError: import_base_module is not defined
+    at src/components/base/base.element.ts (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:43295:22)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24:6697 @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:24
+[18489053ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[18489083ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[18490085ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000ccad63fc.js:21
+[18490424ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000081b6d607.js:17063
+[18490483ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000081b6d607.js:21

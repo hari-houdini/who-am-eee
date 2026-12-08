@@ -1,0 +1,58 @@
+:host {
+	display: block;
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.hero {
+	position: absolute;
+	inset: 0;
+}
+
+.hero__canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	cursor: grab;
+	touch-action: none;
+}
+
+.hero__canvas:active {
+	cursor: grabbing;
+}
+
+/* Drawn inside the edge, where a full-screen focus ring can be seen. */
+.hero__canvas:focus-visible {
+	outline: 2px solid var(--loud);
+	outline-offset: -6px;
+}
+
+/* Heard, not seen: the page's heading, and which face is toward the visitor. */
+.hero__title,
+.hero__facing {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Without WebGL there is no cube, and the heading is all there is to show. */
+:host([data-fallback]) .hero__title {
+	inset: 40% 0 auto;
+	width: auto;
+	height: auto;
+	clip-path: none;
+	padding-inline: 1rem;
+	white-space: normal;
+	text-wrap: balance;
+	text-align: center;
+	font: 400 clamp(3rem, 11vw, 6rem) / 1 var(--font-poster);
+	color: var(--bone);
+}

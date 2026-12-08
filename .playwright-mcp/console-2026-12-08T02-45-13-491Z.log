@@ -1,0 +1,161 @@
+[    2493ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000caffa182.js:21
+[    3104ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000caffa182.js:17076
+[  136598ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "skill-cloud" has already been used with this registry
+    at self.<computed>.src/components/skill-cloud/skill-cloud.element.ts (blob:http://localhost:3100/f4f47750-e1a2-4ca6-953b-9838af4503ad:118:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000caffa182.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000caffa182.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000caffa182.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000caffa182.js:24:3745)
+    at blob:http://localhost:3100/f4f47750-e1a2-4ca6-953b-9838af4503ad:1:28 @ http://localhost:3100/_bun/client/index-00000000caffa182.js:24
+[  136824ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/skill-cloud/skill-cloud.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:24
+[  136863ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42869:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42934:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+[  136863ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42869:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42934:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+[  136863ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42869:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42934:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+[  136863ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42869:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:42934:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21:8942)
+[  136878ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21
+[  137995ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:17076
+[  171561ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21
+[  172577ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000a8b00b8d.js:21
+[  172888ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000139de291.js:21
+[  173035ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000139de291.js:17076
+[  295295ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "skill-cloud" has already been used with this registry
+    at self.<computed>.src/components/skill-cloud/skill-cloud.element.ts (blob:http://localhost:3100/d7b01347-b292-4e8b-a5fc-ce077fc991b2:590:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000139de291.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000139de291.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000139de291.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000139de291.js:24:3745)
+    at blob:http://localhost:3100/d7b01347-b292-4e8b-a5fc-ce077fc991b2:1:28 @ http://localhost:3100/_bun/client/index-00000000139de291.js:24
+[  295507ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/skill-cloud/skill-cloud.const.ts" is not accepted by src/components/skill-cloud/skill-cloud.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/skill-cloud/skill-cloud.ball.animation.ts" is not accepted by src/components/skill-cloud/skill-cloud.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/skill-cloud/skill-cloud.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000727868d0.js:24
+[  295535ms] ReferenceError: import_skill_cloud_module is not defined
+    at new SkillCloud (http://localhost:3100/_bun/client/index-00000000727868d0.js:43100:34)
+    at #sync (http://localhost:3100/_bun/client/index-00000000727868d0.js:42921:33)
+    at HTMLElement.attributeChangedCallback (http://localhost:3100/_bun/client/index-00000000727868d0.js:42910:19)
+    at showSection (http://localhost:3100/_bun/client/index-00000000727868d0.js:69:14)
+    at welcome (http://localhost:3100/_bun/client/index-00000000727868d0.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000727868d0.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000727868d0.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000727868d0.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000727868d0.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000727868d0.js:21:8850)
+[  295562ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000727868d0.js:21
+[  296979ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000727868d0.js:17076
+[  338698ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000727868d0.js:21
+[  339702ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000727868d0.js:21
+[  340162ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005f3e4674.js:21
+[  340358ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005f3e4674.js:17076
+[  382943ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "skill-cloud" has already been used with this registry
+    at self.<computed>.src/components/skill-cloud/skill-cloud.element.ts (blob:http://localhost:3100/383f90ef-8991-4a79-a069-36e8d88a3dde:101:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000005f3e4674.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000005f3e4674.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000005f3e4674.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000005f3e4674.js:24:3745)
+    at blob:http://localhost:3100/383f90ef-8991-4a79-a069-36e8d88a3dde:1:28 @ http://localhost:3100/_bun/client/index-000000005f3e4674.js:24
+[  383113ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/skill-cloud/skill-cloud.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000031a410fb.js:24
+[  383140ms] ReferenceError: import_skill_cloud_module is not defined
+    at new SkillCloud (http://localhost:3100/_bun/client/index-0000000031a410fb.js:43100:34)
+    at #sync (http://localhost:3100/_bun/client/index-0000000031a410fb.js:42921:33)
+    at HTMLElement.attributeChangedCallback (http://localhost:3100/_bun/client/index-0000000031a410fb.js:42910:19)
+    at showSection (http://localhost:3100/_bun/client/index-0000000031a410fb.js:69:14)
+    at welcome (http://localhost:3100/_bun/client/index-0000000031a410fb.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000031a410fb.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000031a410fb.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000031a410fb.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-0000000031a410fb.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000031a410fb.js:21:8850)
+[  383853ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000031a410fb.js:21
+[  384824ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000031a410fb.js:17076
+[  396554ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000031a410fb.js:21
+[  397558ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000031a410fb.js:21
+[  397982ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:21
+[  398107ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:17076
+[  518397ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:21
+[  518883ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:17076
+[  529810ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:21
+[  530233ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000071f6cd03.js:17076
+[ 1082527ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/main.ts" is not accepted by index.html, @ http://localhost:3100/_bun/client/index-0000000012176a21.js:24
+[ 1082831ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000012176a21.js:21
+[ 1082996ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000012176a21.js:17070
+[ 1088970ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/main.ts" is not accepted by index.html, @ http://localhost:3100/_bun/client/index-000000000282297f.js:24
+[ 1089250ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000000282297f.js:21
+[ 1089360ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000000282297f.js:17070
+[ 1114141ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/utils/space.utils.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000eb7c4074.js:24
+[ 1114392ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb7c4074.js:21
+[ 1114478ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb7c4074.js:17070
+[ 1129017ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/shared/const/space.const.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:24
+[ 1129264ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:21
+[ 1129377ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:17070
+[ 1140787ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:21
+[ 1141790ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:21
+[ 1142201ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
+[ 1142293ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
+[ 1383171ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
+[ 1383492ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
+[ 1387174ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
+[ 1388682ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070

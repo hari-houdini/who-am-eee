@@ -1,0 +1,396 @@
+[    1736ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000008175d97b.js:21
+[    1905ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000008175d97b.js:17074
+[  104943ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "face-deck" has already been used with this registry
+    at self.<computed>.src/components/face-deck/face-deck.element.ts (blob:http://localhost:3100/b5e8d630-2f44-4aff-a452-62a2be622d3e:203:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000008175d97b.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000008175d97b.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000008175d97b.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000008175d97b.js:24:3745)
+    at blob:http://localhost:3100/b5e8d630-2f44-4aff-a452-62a2be622d3e:1:28 @ http://localhost:3100/_bun/client/index-000000008175d97b.js:24
+[  104945ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "face-deck" has already been used with this registry
+    at self.<computed>.src/components/face-deck/face-deck.element.ts (blob:http://localhost:3100/3dd968d1-c4e0-4f73-bc61-1e13d18c475c:90:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000008175d97b.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000008175d97b.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000008175d97b.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000008175d97b.js:24:3745)
+    at blob:http://localhost:3100/3dd968d1-c4e0-4f73-bc61-1e13d18c475c:1:28 @ http://localhost:3100/_bun/client/index-000000008175d97b.js:24
+[  105030ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/?look=crystal:1
+[  105035ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/?look=crystal:18
+[  105040ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/favicon.ico:1
+[  115238ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/face-deck/face-deck.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/face-deck/face-deck.template.html" is not accepted by src/components/face-deck/face-deck.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000960ae374.js:24
+[  115263ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000960ae374.js:21
+[  115519ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000960ae374.js:17074
+[  132591ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000960ae374.js:21
+[  133594ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000960ae374.js:21
+[  133740ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005384d080.js:21
+[  133985ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005384d080.js:17074
+[  772210ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "face-deck" has already been used with this registry
+    at self.<computed>.src/components/face-deck/face-deck.element.ts (blob:http://localhost:3100/edbfb85e-8e84-4bbc-8fe9-e3eb7b2eb006:126:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000005384d080.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000005384d080.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000005384d080.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000005384d080.js:24:3745)
+    at blob:http://localhost:3100/edbfb85e-8e84-4bbc-8fe9-e3eb7b2eb006:1:28 @ http://localhost:3100/_bun/client/index-000000005384d080.js:24
+[  772301ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/face-deck/face-deck.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html".
+Module "src/components/face-deck/face-deck.template.html" is not accepted by src/components/face-deck/face-deck.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000a7d2711f.js:24
+[  772317ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:42871:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:42966:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:8942)
+[  772318ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:42871:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:42966:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21:8942)
+[  772333ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000a7d2711f.js:21
+[  772453ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000a7d2711f.js:17075
+[  785595ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42871:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42966:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-000000003278ac2e.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-000000003278ac2e.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+[  785596ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42871:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42966:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-000000003278ac2e.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-000000003278ac2e.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+[  785596ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42871:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:42966:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-000000003278ac2e.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-000000003278ac2e.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-000000003278ac2e.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000003278ac2e.js:21:8942)
+[  785612ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000003278ac2e.js:21
+[  785713ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-000000003278ac2e.js:21
+[  785736ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000003278ac2e.js:17075
+[  786715ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-000000003278ac2e.js:21
+[  786858ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ad20907c.js:21
+[  787091ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000ad20907c.js:17075
+[  899973ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "contact-dial" has already been used with this registry
+    at self.<computed>.src/components/contact-dial/contact-dial.element.ts (blob:http://localhost:3100/99d7f28b-d769-407f-9260-15e2443057da:310:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ad20907c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ad20907c.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000ad20907c.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000ad20907c.js:24:3745)
+    at blob:http://localhost:3100/99d7f28b-d769-407f-9260-15e2443057da:1:28 @ http://localhost:3100/_bun/client/index-00000000ad20907c.js:24
+[  899976ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "contact-dial" has already been used with this registry
+    at self.<computed>.src/components/contact-dial/contact-dial.element.ts (blob:http://localhost:3100/5fd286ee-c50e-48b1-a76d-2fbb2735d8eb:493:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ad20907c.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ad20907c.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000ad20907c.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000ad20907c.js:24:3745)
+    at blob:http://localhost:3100/5fd286ee-c50e-48b1-a76d-2fbb2735d8eb:1:28 @ http://localhost:3100/_bun/client/index-00000000ad20907c.js:24
+[  900030ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c79ac90a28a75b72.css:1
+[  900031ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/b9661b578544f7b3.css:1
+[  900031ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-00000000c50f93db.js:1
+[  900043ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[  900044ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[  900044ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/101100d5fb3420d7.png:1
+[  900045ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/4c053af0372ba64a.png:1
+[ 1103350ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/contact-dial/contact-dial.shader.const.ts" is not accepted by src/components/contact-dial/contact-dial.gl.animation.ts,
+├ imported by "src/components/contact-dial/contact-dial.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/contact-dial/contact-dial.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000418d6162.js:24
+[ 1103389ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000418d6162.js:21
+[ 1103600ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000418d6162.js:17075
+[ 1159693ms] [INFO] Launched external handler for 'mailto:bonjour@harihoudini.com'. @ http://localhost:3100/?look=ripple#infall:1
+[ 1776141ms] TypeError: import_contact_dial_motion.frontOf is not a function
+    at #render (http://localhost:3100/_bun/client/index-00000000418d6162.js:43445:48)
+    at #tick (http://localhost:3100/_bun/client/index-00000000418d6162.js:43395:21)
+    at http://localhost:3100/_bun/client/index-00000000418d6162.js:43396:121
+[ 1776246ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/contact-dial/contact-dial.motion.animation.ts" is not accepted by src/components/contact-dial/contact-dial.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000782248d3.js:24
+[ 1776262ms] ReferenceError: import_contact_dial_module is not defined
+    at new ContactDial (http://localhost:3100/_bun/client/index-00000000782248d3.js:43246:34)
+    at #sync (http://localhost:3100/_bun/client/index-00000000782248d3.js:42951:33)
+    at HTMLElement.attributeChangedCallback (http://localhost:3100/_bun/client/index-00000000782248d3.js:42914:19)
+    at showSection (http://localhost:3100/_bun/client/index-00000000782248d3.js:68:14)
+    at welcome (http://localhost:3100/_bun/client/index-00000000782248d3.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000782248d3.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000782248d3.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000782248d3.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000782248d3.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000782248d3.js:21:8850)
+[ 1776279ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000782248d3.js:21
+[ 1776522ms] ReferenceError: import_contact_dial_module is not defined
+    at new ContactDial (http://localhost:3100/_bun/client/index-0000000005175554.js:43246:34)
+    at #sync (http://localhost:3100/_bun/client/index-0000000005175554.js:42951:33)
+    at HTMLElement.attributeChangedCallback (http://localhost:3100/_bun/client/index-0000000005175554.js:42914:19)
+    at showSection (http://localhost:3100/_bun/client/index-0000000005175554.js:68:14)
+    at welcome (http://localhost:3100/_bun/client/index-0000000005175554.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000005175554.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000005175554.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000005175554.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-0000000005175554.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-0000000005175554.js:21:8850)
+[ 1776537ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000005175554.js:21
+[ 1776844ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000005175554.js:17075
+[ 1790480ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000005175554.js:21
+[ 1791484ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000005175554.js:21
+[ 1791797ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000006b4b35ad.js:21
+[ 1792035ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000006b4b35ad.js:17075
+[ 2277380ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "contact-dial" has already been used with this registry
+    at self.<computed>.src/components/contact-dial/contact-dial.element.ts (blob:http://localhost:3100/0addcd92-1372-44f5-8ee6-7618985339a0:567:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000006b4b35ad.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000006b4b35ad.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000006b4b35ad.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000006b4b35ad.js:24:3745)
+    at blob:http://localhost:3100/0addcd92-1372-44f5-8ee6-7618985339a0:1:28 @ http://localhost:3100/_bun/client/index-000000006b4b35ad.js:24
+[ 2277539ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/contact-dial/contact-dial.shader.const.ts" is not accepted by src/components/contact-dial/contact-dial.gl.animation.ts,
+├ imported by "src/components/contact-dial/contact-dial.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/contact-dial/contact-dial.gl.animation.ts" is not accepted by src/components/contact-dial/contact-dial.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/contact-dial/contact-dial.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000ca86b54f.js:24
+[ 2277565ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42868:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42933:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+[ 2277565ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42868:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42933:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+[ 2277566ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42868:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:42933:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:64:15)
+    at welcome (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:90:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:136:7)
+    at CZ (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21:8942)
+[ 2277656ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21
+[ 2277930ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000ca86b54f.js:17075
+[ 2291325ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21
+[ 2292327ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000ca86b54f.js:21
+[ 2292664ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000099d34ac4.js:21
+[ 2293006ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000099d34ac4.js:17075
+[ 2530102ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "face-deck" has already been used with this registry
+    at self.<computed>.src/components/face-deck/face-deck.element.ts (blob:http://localhost:3100/e2953c58-89da-4aae-a918-5d77b9ce61cc:91:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24:3745)
+    at blob:http://localhost:3100/e2953c58-89da-4aae-a918-5d77b9ce61cc:1:28 @ http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24
+[ 2530103ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "card-carousel" has already been used with this registry
+    at self.<computed>.src/components/card-carousel/card-carousel.element.ts (blob:http://localhost:3100/bf7a663f-16f9-420d-8c72-6e80a815dc9b:469:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24:3745)
+    at blob:http://localhost:3100/bf7a663f-16f9-420d-8c72-6e80a815dc9b:1:28 @ http://localhost:3100/_bun/client/index-0000000099d34ac4.js:24
+[ 2530210ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/9118a0f71b743079.css:1
+[ 2530210ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/99b61df897eb9819.css:1
+[ 2530210ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/b9661b578544f7b3.css:1
+[ 2530210ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-000000005efb23b4.js:1
+[ 2530220ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[ 2530223ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/101100d5fb3420d7.png:1
+[ 2530225ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/4c053af0372ba64a.png:1
+[ 2530225ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[ 2878394ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092:1
+[ 2883053ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/card-carousel/card-carousel.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000056678c51.js:24
+[ 2884399ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000056678c51.js:21
+[ 2888383ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000056678c51.js:17075
+[ 3262822ms] [INFO] [Bun] Server-side code changed, reloading! @ http://localhost:3100/_bun/client/index-0000000056678c51.js:24
+[ 3263008ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000040015098.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000040015098.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000040015098.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000040015098.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+[ 3263008ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000040015098.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000040015098.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000040015098.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000040015098.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+[ 3263008ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000040015098.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000040015098.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000040015098.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000040015098.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+[ 3263008ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000040015098.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000040015098.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000040015098.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000040015098.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000040015098.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000040015098.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000040015098.js:21:8942)
+[ 3263098ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000040015098.js:21
+[ 3263498ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000040015098.js:17076
+[ 3278829ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000020790558.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000020790558.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000020790558.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000020790558.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+[ 3278829ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000020790558.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000020790558.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000020790558.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000020790558.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+[ 3278829ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000020790558.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000020790558.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000020790558.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000020790558.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+[ 3278829ms] ReferenceError: import_face_deck_module is not defined
+    at new FaceDeck (http://localhost:3100/_bun/client/index-0000000020790558.js:42872:34)
+    at src/components/face-deck/face-deck.element.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:42967:20)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+    at b.dynamicImport (http://localhost:3100/_bun/client/index-0000000020790558.js:21:5989)
+    at showSection (http://localhost:3100/_bun/client/index-0000000020790558.js:65:15)
+    at welcome (http://localhost:3100/_bun/client/index-0000000020790558.js:91:7)
+    at src/main.ts (http://localhost:3100/_bun/client/index-0000000020790558.js:137:7)
+    at CZ (http://localhost:3100/_bun/client/index-0000000020790558.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-0000000020790558.js:21:8942)
+[ 3278844ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000020790558.js:21
+[ 3284025ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000020790558.js:17076
+[ 3288398ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000020790558.js:21
+[ 3289411ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000020790558.js:21
+[ 3289599ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000201c4731.js:21
+[ 3289983ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000201c4731.js:17076
+[ 3328282ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "skill-cloud" has already been used with this registry
+    at self.<computed>.src/components/skill-cloud/skill-cloud.element.ts (blob:http://localhost:3100/07a9a0ce-31fb-4266-baff-31c96c0e2d83:120:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000201c4731.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000201c4731.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-00000000201c4731.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-00000000201c4731.js:24:3745)
+    at blob:http://localhost:3100/07a9a0ce-31fb-4266-baff-31c96c0e2d83:1:28 @ http://localhost:3100/_bun/client/index-00000000201c4731.js:24
+[ 3328399ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/skill-cloud/skill-cloud.ball.animation.ts" is not accepted by src/components/skill-cloud/skill-cloud.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/skill-cloud/skill-cloud.element.ts" is not accepted by src/main.ts,
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000cc3d9308.js:24
+[ 3328596ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000cc3d9308.js:21
+[ 3334055ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000cc3d9308.js:17076
+[ 3339406ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000cc3d9308.js:21
+[ 3340408ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000cc3d9308.js:21
+[ 3340604ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005cf3f266.js:21
+[ 3341038ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005cf3f266.js:17076
+[ 3456704ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "skill-cloud" has already been used with this registry
+    at self.<computed>.src/components/skill-cloud/skill-cloud.element.ts (blob:http://localhost:3100/daca38ce-84cc-464c-af24-6b5381e997ce:118:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000005cf3f266.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000005cf3f266.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000005cf3f266.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000005cf3f266.js:24:3745)
+    at blob:http://localhost:3100/daca38ce-84cc-464c-af24-6b5381e997ce:1:28 @ http://localhost:3100/_bun/client/index-000000005cf3f266.js:24
+[ 3456798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/6edcc9da9cc6bd3e.css:1
+[ 3456798ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-00000000b0a2604d.js:1
+[ 3456799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/b9661b578544f7b3.css:1
+[ 3456820ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[ 3456820ms] [ERROR] Manifest fetch from http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json failed, code 404 @ http://localhost:3100/?look=accretion#infall:1
+[ 3456820ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/101100d5fb3420d7.png:1
+[ 3456821ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_bun/asset/4c053af0372ba64a.png:1

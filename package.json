@@ -16,7 +16,9 @@
     "@cloudflare/workers-types": "^4.20260629.1",
     "@types/bun": "latest",
     "@types/figlet": "^1.7.0",
-    "rolldown": "^1.1.1"
+    "@types/three": "^0.187.0",
+    "rolldown": "^1.1.1",
+    "three": "^0.187.0"
   },
   "peerDependencies": {
     "typescript": "^5"

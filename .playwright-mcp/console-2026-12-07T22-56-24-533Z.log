@@ -1,0 +1,41 @@
+[     724ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000005b732556.js:21
+[    3912ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000005b732556.js:17107
+[  365989ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/title.field.animation.ts" is not accepted by src/components/base/title.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.shader.const.ts" is not accepted by src/components/base/title.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000041e576e2.js:24
+[  366014ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000041e576e2.js:21
+[  366529ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000041e576e2.js:17108
+[  417638ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/title.layout.animation.ts" is not accepted by src/components/base/title.field.animation.ts,
+├ imported by "src/components/base/title.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html".
+Module "src/components/base/title.shader.const.ts" is not accepted by src/components/base/title.animation.ts,
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000002383ba7.js:24
+[  417661ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000002383ba7.js:21
+[  418210ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000002383ba7.js:17108
+[  470982ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/base/title.layout.animation.ts" is not accepted by src/components/base/title.field.animation.ts,
+├ imported by "src/components/base/title.animation.ts",
+├ imported by "src/components/base/base.animation.ts",
+├ imported by "src/components/base/base.element.ts",
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-0000000015d457c3.js:24
+[  471005ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000015d457c3.js:21
+[  471432ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000015d457c3.js:17108

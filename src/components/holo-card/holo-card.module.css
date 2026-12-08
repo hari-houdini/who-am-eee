@@ -1,0 +1,543 @@
+:host {
+	display: block;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.holo {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.holo__tilt {
+	width: 100%;
+	height: 100%;
+	transform-origin: 50% 50%;
+	transform-style: preserve-3d;
+}
+
+/* A card with a story turns over to tell it. */
+.holo__turn {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:host([turned]) .holo__turn {
+	transform: rotateY(180deg);
+}
+
+.holo__back {
+	box-sizing: border-box;
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.9rem;
+	padding: clamp(1rem, 9%, 1.5rem);
+	overflow: hidden;
+	border-radius: var(--holo-radius, 1.1rem);
+	background: linear-gradient(
+		165deg,
+		rgb(var(--holo-frost) / 0.17),
+		rgb(var(--holo-shade) / 0.24)
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.18),
+		inset 0 1px 0 rgb(var(--holo-light) / 0.65),
+		inset 0 -1.6rem 2.4rem -1.4rem rgb(var(--holo-frost-edge) / 0.7);
+	color: var(--holo-ink);
+	text-shadow: 0 1px 8px rgb(var(--holo-shade) / 0.9);
+	transform: rotateY(180deg);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+.holo__heading {
+	margin: 0;
+	font: 700 0.62rem / 1.4 var(--font-mono);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--holo-accent, var(--cyan));
+}
+
+.holo__story {
+	margin: 0;
+	font: 400 clamp(0.68rem, 1.7vh, 0.8rem) / 1.6 var(--font-mono);
+}
+
+.holo__face {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: var(--holo-radius, 1.1rem);
+	background: linear-gradient(
+		165deg,
+		var(--holo-face-hi, var(--holo-graphite-hi)),
+		var(--holo-face-lo, var(--holo-graphite)) 55%
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.09),
+		0 1.5rem 3rem -1rem rgb(var(--holo-shade) / 0.7);
+	color: var(--holo-ink);
+	font-family: var(--font-mono);
+	transition: border-radius 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+:host(:focus-visible) .holo__face,
+:host(:focus-visible) .holo__back {
+	outline: 2px solid var(--acid);
+	outline-offset: 4px;
+}
+
+.holo__art {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-position: center;
+	background-size: cover;
+	transform: scale(1.08);
+}
+
+.holo__grain {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	opacity: 0.07;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 160px 160px;
+	mix-blend-mode: screen;
+	pointer-events: none;
+}
+
+.holo__field {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke-linejoin: round;
+}
+
+.holo__weave {
+	stroke: var(--holo-line);
+	stroke-width: 0.16;
+	opacity: 0.45;
+}
+
+.holo__lines {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke-linejoin: round;
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.holo__outline {
+	stroke: var(--holo-line);
+	stroke-width: 0.3;
+}
+
+.holo__etch {
+	stroke: var(--holo-line);
+	stroke-width: 0.12;
+	opacity: 0.55;
+}
+
+.holo__foil {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	opacity: 0;
+	-webkit-mask-size: cover, contain;
+	mask-size: cover, contain;
+	-webkit-mask-position: center, center;
+	mask-position: center, center;
+	-webkit-mask-repeat: no-repeat, no-repeat;
+	mask-repeat: no-repeat, no-repeat;
+	pointer-events: none;
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.holo__sheen {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 320%;
+	height: 320%;
+	background:
+		repeating-linear-gradient(
+			115deg,
+			var(--holo-pearl-a) 0%,
+			var(--holo-pearl-b) 8%,
+			var(--holo-pearl-c) 16%,
+			var(--holo-pearl-d) 24%,
+			var(--holo-pearl-e) 32%,
+			var(--holo-pearl-a) 40%
+		),
+		conic-gradient(
+			from 40deg,
+			var(--holo-pearl-b),
+			var(--holo-pearl-c),
+			var(--holo-pearl-e),
+			var(--holo-pearl-d),
+			var(--holo-pearl-b)
+		);
+	background-blend-mode: overlay;
+	transform: translate3d(-50%, -50%, 0);
+}
+
+.holo__scrim {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 3;
+	height: 58%;
+	background: linear-gradient(transparent, rgb(var(--holo-shade) / 0.78) 70%);
+	pointer-events: none;
+	transition: opacity 0.35s ease;
+}
+
+.holo__glare {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 4;
+	width: 120%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgb(var(--holo-light) / 0.3),
+		rgb(var(--holo-light) / 0.08) 35%,
+		transparent 65%
+	);
+	opacity: 0;
+	mix-blend-mode: soft-light;
+	transform: translate3d(-50%, -50%, 0);
+	pointer-events: none;
+}
+
+.holo__content {
+	box-sizing: border-box;
+	position: relative;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 100%;
+	height: 100%;
+	padding: clamp(0.9rem, 8%, 1.4rem);
+	transition: opacity 0.35s ease;
+}
+
+.holo__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.holo__badge {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 50%;
+	background: var(--holo-ink);
+	color: var(--holo-graphite);
+	font: 700 0.72rem / 1 var(--font-mono);
+	letter-spacing: 0.06em;
+}
+
+/* A link stands where the number would, and brings its own shape. */
+:host([linked]) .holo__badge {
+	width: auto;
+	height: auto;
+	background: none;
+}
+
+.holo__kicker {
+	margin: 0;
+	font: 700 0.62rem / 1.2 var(--font-mono);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--holo-accent, var(--cyan));
+}
+
+.holo__bottom {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	min-width: 0;
+}
+
+.holo__title {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	font-family: var(--font-poster);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.holo__lead {
+	font-size: 0.82rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--holo-accent, var(--cyan));
+}
+
+.holo__rest {
+	font-size: 1.85rem;
+	letter-spacing: 0.01em;
+	overflow-wrap: anywhere;
+}
+
+.holo__line {
+	margin: 0;
+	font: 400 0.76rem / 1.4 var(--font-mono);
+	color: var(--holo-quiet);
+}
+
+.holo__facts,
+.holo__tags {
+	margin: 0;
+	font: 400 0.62rem / 1.5 var(--font-mono);
+	letter-spacing: 0.06em;
+	color: var(--holo-quiet);
+}
+
+.holo__tags {
+	opacity: 0.8;
+}
+
+.holo--gargantua {
+	--holo-face-hi: var(--holo-garg-hi);
+	--holo-face-lo: var(--holo-garg-lo);
+	--holo-pearl-a: var(--holo-garg-a);
+	--holo-pearl-b: var(--holo-garg-b);
+	--holo-pearl-c: var(--holo-garg-c);
+	--holo-pearl-d: var(--holo-garg-d);
+	--holo-pearl-e: var(--holo-garg-e);
+	--holo-line: var(--holo-garg-line);
+}
+
+.holo--mosaic {
+	--holo-face-hi: var(--holo-mosaic-hi);
+	--holo-face-lo: var(--holo-mosaic-lo);
+	--holo-pearl-a: var(--holo-mosaic-a);
+	--holo-pearl-b: var(--holo-mosaic-b);
+	--holo-pearl-c: var(--holo-mosaic-c);
+	--holo-pearl-d: var(--holo-mosaic-d);
+	--holo-pearl-e: var(--holo-mosaic-e);
+	--holo-line: var(--holo-mosaic-line);
+}
+
+.holo--ribbon {
+	--holo-face-hi: var(--holo-ribbon-hi);
+	--holo-face-lo: var(--holo-ribbon-lo);
+	--holo-pearl-a: var(--holo-ribbon-a);
+	--holo-pearl-b: var(--holo-ribbon-b);
+	--holo-pearl-c: var(--holo-ribbon-c);
+	--holo-pearl-d: var(--holo-ribbon-d);
+	--holo-pearl-e: var(--holo-ribbon-e);
+	--holo-line: var(--holo-ribbon-line);
+}
+
+.holo--doppler {
+	--holo-face-hi: var(--holo-doppler-hi);
+	--holo-face-lo: var(--holo-doppler-lo);
+	--holo-pearl-a: var(--holo-doppler-a);
+	--holo-pearl-b: var(--holo-doppler-b);
+	--holo-pearl-c: var(--holo-doppler-c);
+	--holo-pearl-d: var(--holo-doppler-d);
+	--holo-pearl-e: var(--holo-doppler-e);
+	--holo-line: var(--holo-doppler-line);
+}
+
+/*
+ * Over a painting the engraving recedes until the light finds it, and the words
+ * get their own shade.
+ */
+.holo--art .holo__weave {
+	opacity: 0.16;
+}
+
+.holo--art .holo__foil {
+	filter: opacity(0.6);
+}
+
+.holo--art .holo__outline {
+	opacity: 0.5;
+}
+
+.holo--art .holo__etch {
+	opacity: 0.3;
+}
+
+.holo--art .holo__scrim {
+	height: 66%;
+	background: linear-gradient(
+		transparent,
+		rgb(var(--holo-shade) / 0.72) 40%,
+		rgb(var(--holo-shade) / 0.92)
+	);
+}
+
+.holo--art .holo__line,
+.holo--art .holo__facts,
+.holo--art .holo__tags {
+	color: var(--holo-ink);
+}
+
+.holo--art .holo__kicker {
+	text-shadow: 0 1px 6px rgb(var(--holo-shade));
+}
+
+/*
+ * A card inside a face is clear frosted glass: the flight shows through,
+ * softened, with only the heart of its painting held in the pane. A bright cut
+ * edge, a streak of reflection and a glow low in its thickness make it solid.
+ */
+:host([scene]) .holo__face {
+	background: none;
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.18),
+		inset 0 1px 0 rgb(var(--holo-light) / 0.65),
+		inset 1px 0 0 rgb(var(--holo-light) / 0.28),
+		inset 0 -1.6rem 2.4rem -1.4rem rgb(var(--holo-frost-edge) / 0.7),
+		inset 0 0 2.5rem rgb(var(--holo-frost-edge) / 0.1),
+		0 2rem 3rem -1.2rem rgb(var(--holo-shade) / 0.75);
+	text-shadow: 0 1px 8px rgb(var(--holo-shade) / 0.9);
+}
+
+:host([scene][near]:not([turned])) .holo__face,
+:host([scene][near][turned]) .holo__back {
+	backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5) brightness(0.92);
+}
+
+:host([scene]) .holo__face::after {
+	position: absolute;
+	z-index: 4;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(
+		118deg,
+		rgb(var(--holo-light) / 0.2),
+		rgb(var(--holo-light) / 0.05) 22%,
+		transparent 34% 62%,
+		rgb(var(--holo-light) / 0.09) 70%,
+		transparent 78%
+	);
+	content: "";
+	pointer-events: none;
+}
+
+:host([scene]) .holo__grain {
+	opacity: 0.16;
+}
+
+/* The heart of the painting stays; head and foot thin into the glass. */
+:host([scene]) .holo__art {
+	-webkit-mask-image: linear-gradient(
+		transparent,
+		rgb(0 0 0 / 0.65) 45%,
+		transparent 92%
+	);
+	mask-image: linear-gradient(
+		transparent,
+		rgb(0 0 0 / 0.65) 45%,
+		transparent 92%
+	);
+}
+
+/* The engraving stands well back, so as not to cross the painting. */
+/*
+ * A project's object hangs whole inside the pane: its painting is clear around
+ * it already, and thins only where the words begin.
+ */
+:host([scene][linked]) .holo__art {
+	-webkit-mask-image: linear-gradient(
+		var(--ink) 42%,
+		rgb(0 0 0 / 0.4) 58%,
+		transparent 78%
+	);
+	mask-image: linear-gradient(
+		var(--ink) 42%,
+		rgb(0 0 0 / 0.4) 58%,
+		transparent 78%
+	);
+}
+
+:host([scene]) .holo__lines {
+	opacity: 0.14;
+}
+
+:host([scene]) .holo__weave {
+	opacity: 0.08;
+}
+
+:host([scene]) .holo__foil {
+	filter: opacity(0.22);
+}
+
+/* Shade behind the words alone, at head and foot, so the middle stays clear. */
+:host([scene]) .holo__scrim {
+	height: 100%;
+	background: linear-gradient(
+		rgb(var(--holo-shade) / 0.5),
+		transparent 20% 44%,
+		rgb(var(--holo-shade) / 0.35) 74%
+	);
+}
+
+:host([scene]) .holo__line,
+:host([scene]) .holo__facts,
+:host([scene]) .holo__tags {
+	color: var(--holo-ink);
+}
+
+.holo--pink {
+	--holo-accent: var(--pink);
+}
+
+.holo--cyan {
+	--holo-accent: var(--cyan);
+}
+
+.holo--acid {
+	--holo-accent: var(--acid);
+}
+
+.holo--violet {
+	--holo-accent: var(--holo-violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.holo__turn,
+	.holo__face,
+	.holo__lines,
+	.holo__foil,
+	.holo__content {
+		transition: none;
+	}
+}

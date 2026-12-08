@@ -1,0 +1,55 @@
+<div class="holo">
+	<div class="holo__tilt">
+		<div class="holo__turn">
+			<div class="holo__face">
+				<div class="holo__art"></div>
+				<div class="holo__grain"></div>
+				<svg
+					class="holo__field"
+					viewBox="0 0 100 140"
+					preserveAspectRatio="xMidYMid slice"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path class="holo__weave"></path>
+				</svg>
+				<svg
+					class="holo__lines"
+					viewBox="0 0 100 100"
+					preserveAspectRatio="xMidYMid meet"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path class="holo__etch"></path>
+					<path class="holo__outline"></path>
+				</svg>
+				<div class="holo__foil">
+					<div class="holo__sheen"></div>
+				</div>
+				<div class="holo__scrim"></div>
+				<div class="holo__glare"></div>
+				<div class="holo__content">
+					<div class="holo__top">
+						<span class="holo__badge"><slot name="card-badge">00</slot></span>
+						<p class="holo__kicker"><slot name="card-kicker">Card</slot></p>
+					</div>
+					<div class="holo__bottom">
+						<h3 class="holo__title">
+							<span class="holo__lead"
+								><slot name="card-lead">Untitled</slot></span
+							>
+							<span class="holo__rest"><slot name="card-rest"></slot></span>
+						</h3>
+						<p class="holo__line"><slot name="card-line"></slot></p>
+						<p class="holo__facts"><slot name="card-facts"></slot></p>
+						<p class="holo__tags"><slot name="card-tags"></slot></p>
+					</div>
+				</div>
+			</div>
+			<div class="holo__back">
+				<p class="holo__heading"><slot name="card-heading"></slot></p>
+				<p class="holo__story"><slot name="card-story"></slot></p>
+			</div>
+		</div>
+	</div>
+</div>

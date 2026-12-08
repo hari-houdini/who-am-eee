@@ -98,7 +98,7 @@ async function resolveDistFile(
 	pathname: string,
 	accept: string,
 ): Promise<[string, string | null, string]> {
-	const base = pathname === "/" ? `${DIST}/index.html` : `${DIST}${pathname}`;
+	const base = `${DIST}${pathname === "/" ? "/index.html" : pathname}`;
 
 	// Derive MIME type from the original extension — not from the sidecar (.br/.gz)
 	// extension, which Bun would otherwise infer as application/octet-stream.
@@ -118,32 +118,10 @@ async function resolveDistFile(
 }
 
 /**
- * Returns the `Cache-Control` directive for a URL pathname.
- *
- * @param pathname - URL pathname from the incoming request.
- * @returns Cache-Control header value.
+ * `Cache-Control` for everything but HTML. Content-hashed chunks, fonts, images
+ * and vendor assets are safe to cache permanently.
  */
-function cacheControl(pathname: string): string {
-	// index.html must never be cached — its script tags reference content-hashed
-	// chunk filenames that change on every deploy.
-	if (pathname === "/" || pathname === "/index.html") return "no-cache";
-
-	// Content-hashed chunks, fonts, images, and vendor assets are safe to
-	// cache permanently.
-	return "public, max-age=31536000, immutable";
-}
-
-/**
- * Server-pushed preload hints for the root HTML response.
- *
- * @remarks
- * `nebula.webp` is the LCP element background image. It is referenced via CSS
- * `background-image`, which the HTML parser cannot discover early. The `Link:`
- * header instructs the browser to fetch it immediately alongside the HTML,
- * reducing LCP by 400–800 ms vs. waiting for CSS paint.
- */
-const ROOT_LINK_HEADER =
-	"</images/nebula.webp>; rel=preload; as=image; fetchpriority=high";
+const ASSET_CACHE = "public, max-age=31536000, immutable";
 
 /**
  * Production static file server. Reads pre-built assets from `./dist/`,
@@ -183,7 +161,6 @@ const server = Bun.serve({
 
 		const file = Bun.file(filePath);
 		const isHtml = contentType.includes("text/html");
-		const isRoot = url.pathname === "/" || url.pathname === "/index.html";
 
 		if (!(await file.exists())) {
 			// Unknown path — serve index.html so client-side routing can take over.
@@ -207,8 +184,7 @@ const server = Bun.serve({
 		if (isHtml) {
 			// Build the uncompressed base path directly — the nonce injection
 			// requires plain text, so we never serve a compressed sidecar for HTML.
-			const basePath =
-				url.pathname === "/" ? `${DIST}/index.html` : `${DIST}${url.pathname}`;
+			const [basePath] = await resolveDistFile(url.pathname, "");
 			const nonce = generateNonce();
 			const htmlText = await Bun.file(basePath).text();
 			const injected = htmlText.replace(
@@ -217,17 +193,18 @@ const server = Bun.serve({
 			);
 			const htmlHeaders: Record<string, string> = {
 				...buildHtmlHeaders(nonce),
-				"Cache-Control": cacheControl(url.pathname),
+				// Never cached, by whatever path it was asked for: it names chunks
+				// whose hashes change on every deploy.
+				"Cache-Control": "no-cache",
 				"Content-Type": "text/html;charset=utf-8",
 			};
-			if (isRoot) htmlHeaders.Link = ROOT_LINK_HEADER;
 			return new Response(injected, { headers: htmlHeaders });
 		}
 
 		// Non-HTML assets: serve file directly, with compression sidecar if available.
 		const headers: Record<string, string> = {
 			...SECURITY_HEADERS,
-			"Cache-Control": cacheControl(url.pathname),
+			"Cache-Control": ASSET_CACHE,
 			"Content-Type": contentType,
 			Vary: "Accept-Encoding",
 		};

@@ -1,0 +1,189 @@
+/*
+ * Two helices of skills held up in the light-speed space. The host spans the
+ * screen, so only the helices and their icons take the pointer. Nothing dark is
+ * laid behind them: each shape and word carries only a fine shadow of its own.
+ */
+:host {
+	--ball: min(28rem, 43vw, 56vh);
+	display: block;
+	width: 100%;
+}
+
+.clouds {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: clamp(0.5rem, 5vw, 5rem);
+	font-family: var(--font-system);
+	color: var(--loud);
+	text-align: center;
+	text-shadow:
+		0 1px 2px rgb(var(--holo-shade) / 0.85),
+		0 0 12px rgb(var(--holo-shade) / 0.6);
+}
+
+.cloud {
+	--tint: var(--face-nebula-main);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.cloud--managerial {
+	--tint: var(--face-nebula-spark);
+}
+
+.cloud__head,
+.cloud__said {
+	margin: 0;
+	opacity: 0;
+}
+
+.cloud__head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.cloud__title {
+	font-size: clamp(1.15rem, 3vh, 1.75rem);
+	font-weight: 200;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+/* The words stay white over the bright gas; the light is the rule beneath. */
+.cloud__head::after {
+	width: 2.5rem;
+	height: 2px;
+	border-radius: 2px;
+	background: rgb(var(--tint));
+	box-shadow: 0 0 8px rgb(var(--tint));
+	content: "";
+}
+
+.cloud__said {
+	min-height: 1.4em;
+	font: 400 0.8rem / 1.4 var(--font-mono);
+}
+
+.cloud__ball {
+	position: relative;
+	width: var(--ball);
+	height: var(--ball);
+	user-select: none;
+}
+
+.cloud__dust {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	/* The one shadow: it follows the shape, so no cloud of dark forms. */
+	filter: drop-shadow(0 0 2px rgb(var(--holo-shade) / 0.65))
+		drop-shadow(0 2px 7px rgb(var(--holo-shade) / 0.4));
+}
+
+/* Where the helix is taken hold of: as narrow as it is. */
+.cloud__grip {
+	position: absolute;
+	inset: 4% 22%;
+	border-radius: 40%;
+}
+
+.cloud__grip,
+.cloud__item {
+	pointer-events: auto;
+	touch-action: none;
+	cursor: grab;
+}
+
+.cloud__grip:active {
+	cursor: grabbing;
+}
+
+.cloud__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cloud__item {
+	--bead: max(2.25rem, calc(var(--ball) * 0.125));
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--bead);
+	height: var(--bead);
+	margin: calc(var(--bead) / -2) 0 0 calc(var(--bead) / -2);
+}
+
+.cloud__link {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	/* A knot of light the strands pass through. */
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--holo-shade) / 0.8) 40%,
+		rgb(var(--holo-shade) / 0.35) 72%,
+		transparent
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--tint) / 0.75),
+		0 0 0.9rem -0.2rem rgb(var(--tint));
+	color: var(--loud);
+	-webkit-tap-highlight-color: transparent;
+}
+
+.cloud__link:focus-visible {
+	outline: 2px solid var(--loud);
+	outline-offset: 3px;
+}
+
+.cloud__icon {
+	width: 54%;
+	height: 54%;
+	fill: currentcolor;
+}
+
+.cloud__item--on .cloud__link {
+	outline: 1px solid var(--loud);
+	outline-offset: 2px;
+}
+
+/* Stacked on a narrow or upright screen. */
+@media (max-width: 48rem), (max-aspect-ratio: 4 / 5) {
+	:host {
+		--ball: min(88vw, 29vh);
+	}
+
+	.clouds {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.cloud {
+		gap: 0.15rem;
+	}
+
+	.cloud__head {
+		gap: 0.3rem;
+	}
+
+	.cloud__title {
+		font-size: 0.95rem;
+		/* Thin strokes this small are lost on the bright gas. */
+		font-weight: 400;
+	}
+
+	/* A smaller helix needs smaller marks, or they bury it. */
+	.cloud__item {
+		--bead: 2rem;
+	}
+}

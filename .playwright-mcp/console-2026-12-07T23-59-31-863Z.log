@@ -1,0 +1,81 @@
+[     232ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000039215af4.js:21
+[     795ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000039215af4.js:17057
+[    5821ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5821ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5821ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5821ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5822ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5822ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5822ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5822ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5822ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43551
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43505
+[    5829ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43569
+[    5830ms] [WARNING] The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio @ http://localhost:3100/_bun/client/index-0000000039215af4.js:43373
+[  288945ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "src/components/face-nav/face-nav.const.ts" is not accepted by src/components/face-nav/face-nav.element.ts,
+├ imported by "src/main.ts",
+└ imported by "index.html". @ http://localhost:3100/_bun/client/index-00000000b98dd13a.js:24
+[  288952ms] ReferenceError: import_face_nav_module is not defined
+    at new FaceNav (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:46738:34)
+    at src/components/face-nav/face-nav.element.ts (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:46835:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000b98dd13a.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000b98dd13a.js:24:6697
+[  288972ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000b98dd13a.js:21
+[  289251ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000b98dd13a.js:17057
+[  298512ms] ReferenceError: import_face_nav_module is not defined
+    at new FaceNav (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:46738:34)
+    at src/components/face-nav/face-nav.element.ts (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:46835:20)
+    at CZ (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:8942)
+    at nZ (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:8850)
+    at nZ (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21:8850)
+    at http://localhost:3100/_bun/client/index-00000000e19bdadc.js:24:6630
+    at http://localhost:3100/_bun/client/index-00000000e19bdadc.js:24:6697
+[  298618ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21
+[  298794ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000e19bdadc.js:17057
+[  307312ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21
+[  308316ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000e19bdadc.js:21
+[  308423ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:21
+[  308680ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:17057
+[  347643ms] [ERROR] NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "face-nav" has already been used with this registry
+    at self.<computed>.src/components/face-nav/face-nav.element.ts (blob:http://localhost:3100/fcc1754e-8fb9-4610-bb62-dd6921edfed9:171:20)
+    at CZ (http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:21:9051)
+    at m (http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:21:8942)
+    at W1 (http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:24:3745)
+    at blob:http://localhost:3100/fcc1754e-8fb9-4610-bb62-dd6921edfed9:1:28 @ http://localhost:3100/_bun/client/index-000000009c5b7f4f.js:24
+[  347674ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000030117207.js:1
+[  347674ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/b9661b578544f7b3.css:1
+[  347675ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/47eafa3abba317e3.css:1
+[  347682ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1
+[  347687ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/c7eb245c4db0eb59.json:1

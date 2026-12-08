@@ -1,0 +1,264 @@
+:host {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	--card-w: min(17rem, 40vw, 29vh);
+	--card-h: calc(var(--card-w) * 1.4);
+}
+
+.carousel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.25rem;
+	width: 100%;
+}
+
+.carousel__track {
+	box-sizing: border-box;
+	position: relative;
+	width: 100%;
+	height: calc(var(--card-h) * 1.35);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	perspective: 1700px;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/*
+ * The fan places each card with the same transform, fed by numbers the script
+ * computes every frame from a damped place and the intro, so nothing here
+ * transitions: only transform and opacity ever change.
+ */
+.carousel__item {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: var(--layer, 1);
+	width: var(--card-w);
+	height: var(--card-h);
+	margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+	opacity: var(--o, 1);
+	transform: translate3d(
+			calc(var(--x, 0) * var(--card-w)),
+			calc(var(--y, 0) * var(--card-w)),
+			calc(var(--z, 0) * var(--card-w))
+		)
+		rotateY(calc(var(--ry, 0) * 1deg)) rotate(calc(var(--rz, 0) * 1deg))
+		scale(var(--sc, 1));
+	transform-origin: var(--origin, 50% 50%);
+	/* Inside a face the space around the cards takes no pointer; they do. */
+	pointer-events: auto;
+	cursor: pointer;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+.carousel__item--on {
+	cursor: default;
+}
+
+/* The chosen card turns over, so it still asks to be pressed. */
+.carousel--story .carousel__item--on {
+	cursor: pointer;
+}
+
+/* The story as read aloud; on screen it is on the back of the card. */
+.carousel__story {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* A card's way to its repository: a bead of glass where the number would be. */
+.carousel__repo {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: linear-gradient(
+		155deg,
+		rgb(var(--holo-light) / 0.3),
+		rgb(var(--holo-light) / 0.06) 55%,
+		rgb(var(--holo-frost-edge) / 0.22)
+	);
+	box-shadow:
+		inset 0 1px 0 rgb(var(--holo-light) / 0.75),
+		inset 0 0 0 1px rgb(var(--holo-light) / 0.2),
+		0 0.5rem 1rem -0.35rem rgb(var(--holo-shade) / 0.8);
+	color: var(--holo-ink);
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel__repo:hover {
+	transform: scale(1.1);
+}
+
+.carousel__repo:focus-visible {
+	outline: 2px solid var(--holo-ink);
+	outline-offset: 3px;
+}
+
+.carousel__mark {
+	width: 1.35rem;
+	height: 1.35rem;
+	fill: currentcolor;
+	filter: drop-shadow(0 1px 4px rgb(var(--holo-shade) / 0.8));
+}
+
+/* Only the front card's link is live; a press on another brings it forward. */
+.carousel__item:not(.carousel__item--on) .carousel__repo {
+	pointer-events: none;
+}
+
+/* Gone from reach while the card shows its back. */
+.carousel__card[turned] .carousel__repo {
+	visibility: hidden;
+}
+
+.carousel__progress {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.4rem;
+}
+
+.carousel__figure {
+	font-size: 0.95rem;
+	letter-spacing: 0.08em;
+	font-variant-numeric: tabular-nums;
+	color: var(--holo-ink);
+}
+
+.carousel__tube {
+	display: block;
+	width: 4rem;
+	height: 0.35rem;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: rgb(var(--holo-shade) / 0.5);
+	box-shadow: inset 0 0 0 1px rgb(var(--holo-light) / 0.35);
+}
+
+.carousel__tube::after {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: currentcolor;
+	content: "";
+	transform: scaleX(var(--done, 0));
+	transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.carousel__repo {
+		transition: none;
+	}
+}
+
+.carousel--drag .carousel__item {
+	cursor: grabbing;
+}
+
+.carousel--reveal .carousel__item {
+	pointer-events: none;
+}
+
+.carousel__item--gone {
+	pointer-events: none;
+}
+
+.carousel__card {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.carousel {
+	--origin: 50% 165%;
+}
+
+/* Each design hangs the fan from a different pivot, as its space would move. */
+.carousel--gargantua {
+	--origin: 50% 210%;
+}
+
+.carousel--mosaic {
+	--origin: 50% 135%;
+}
+
+.carousel--ribbon {
+	--origin: 50% 175%;
+}
+
+.carousel--doppler {
+	--origin: 50% 150%;
+}
+
+.carousel .carousel__track {
+	height: calc(var(--card-h) * 1.5);
+	overflow: visible;
+}
+
+.carousel__bar {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.carousel__step {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid rgb(var(--void-line) / 0.3);
+	border-radius: 50%;
+	background: none;
+	color: var(--void-title);
+	pointer-events: auto;
+	cursor: pointer;
+	transition: border-color 0.2s ease;
+}
+
+.carousel__step:hover {
+	border-color: var(--void-glow);
+}
+
+.carousel__step:focus-visible {
+	outline: 2px solid var(--acid);
+	outline-offset: 3px;
+}
+
+.carousel__step svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.carousel__count {
+	min-width: 6ch;
+	margin: 0;
+	font: 700 0.85rem / 1 var(--font-mono);
+	letter-spacing: 0.2em;
+	text-align: center;
+	color: var(--void-title);
+}
+
+.carousel__total {
+	font-weight: 400;
+	color: var(--void-quiet);
+}

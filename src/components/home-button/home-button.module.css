@@ -1,0 +1,47 @@
+/*
+ * The way back stands high in the right corner, answering the sound below it.
+ * It surfaces and recedes: a slow fade, drifting in from the edge it lives by.
+ */
+
+/* Kept rendered while hidden, or there would be nothing left to fade. */
+:host([hidden]) {
+	display: contents;
+}
+
+.control--home {
+	top: 0.75rem;
+	right: var(--gutter);
+	/* The delay lets the walk into the space begin first. */
+	transition:
+		opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.15s,
+		transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+		visibility 0s;
+}
+
+/* Gone from pointer and keyboard at once in effect, from sight when faded. */
+:host([hidden]) .control--home {
+	visibility: hidden;
+	opacity: 0;
+	transform: translateX(0.75rem) scale(0.96);
+	pointer-events: none;
+	transition:
+		opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+		transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+		visibility 0s 0.7s;
+}
+
+/* A plain fade moves nothing, so it stays; the drift does not. */
+@media (prefers-reduced-motion: reduce) {
+	.control--home {
+		transition:
+			opacity 0.4s ease,
+			visibility 0s;
+	}
+
+	:host([hidden]) .control--home {
+		transform: none;
+		transition:
+			opacity 0.4s ease,
+			visibility 0s 0.4s;
+	}
+}
