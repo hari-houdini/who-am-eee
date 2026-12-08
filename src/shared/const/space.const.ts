@@ -1,13 +1,7 @@
 import type { SpaceFamily, SpaceId, SpaceSpec } from "../types/space.types";
 
-/** Window event the picker sends to ask for a space; detail is a {@link SpaceId}. */
+/** Window event the face navigation sends to ask for a space; detail is a {@link SpaceId}. */
 const SPACE_PICK_EVENT = "space:pick";
-
-/** Window event the stage sends once a space is showing; detail is a {@link SpaceId}. */
-const SPACE_SHOWN_EVENT = "space:shown";
-
-/** Seconds the fade between two spaces takes each way. */
-const FADE_SECONDS = 0.28;
 
 /** Sky, camera and grade of the Gate. */
 const GATE_SCENE = {
@@ -146,18 +140,7 @@ const SPACE_FAMILIES = [
 	key: string;
 }[];
 
-/** Space shown when the URL names none. */
-const DEFAULT_SPACE: SpaceId = "infall";
-
 /** Ids in picker order. */
 const SPACE_IDS: readonly SpaceId[] = SPACES.map((space) => space.id);
 
-export {
-	DEFAULT_SPACE,
-	FADE_SECONDS,
-	SPACE_FAMILIES,
-	SPACE_IDS,
-	SPACE_PICK_EVENT,
-	SPACE_SHOWN_EVENT,
-	SPACES,
-};
+export { SPACE_FAMILIES, SPACE_IDS, SPACE_PICK_EVENT, SPACES };

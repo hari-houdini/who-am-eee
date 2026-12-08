@@ -70,8 +70,9 @@ Bun runtime, no framework.
   set apart to its two ends; a control alone on its line is centred. So on a wide
   screen the shut ring stands at the left gutter across from Mute, and where Mute
   moves to the top (48rem and under) the ring is centred at the foot.
-  Abstract space (`/space`) is the second destination being designed. The deep
-  ocean (`/ocean`) was discarded. Of the first five spaces the owner kept Gate,
+  The home page is the only page: the design pages `/space` and `/cards` were
+  removed at the owner's request, as the deep ocean (`/ocean`) was before them.
+  Of the first five spaces the owner kept Gate,
   Eclipse and Prism; Halo and Helix are gone. Each space is now settled on one
   variation and all others were removed: Gate is Blades (an endless flight
   through a forest of upright chrome slivers and bars of cold light toward a
@@ -89,22 +90,10 @@ Bun runtime, no framework.
   picture smears toward the edges. Pressing and holding jumps to full speed and
   the cursor bends the run. The spaces have no water: each of the four is an
   endless flight.
-  Cards (`/cards`) is a design page, in the same spirit as `/space`: a holographic
-  card engraved across its whole face, with a picture of one of the settled spaces
-  at its centre, that turns to pearlescent foil under the pointer (after the
-  holographic card example at vgpu.sh). The owner settled on the Fan layout; the
-  other four layouts (Expand, Coverflow, Stack, Ring) were dropped. Four card designs, one
-  for each space: Gargantua (a black hole in amber foil under rings of pull), Mosaic (a slit
-  door in a diamond lattice) and Ribbon (a wrung glass blade over waves of violet
-  foil), and for Lightspeed, Doppler (light streaks painted behind wavefronts,
-  blue ahead and red behind, chosen from five tried). Each bends the Fan its
-  own way. More designs will follow, and the cards
-  are not yet placed in the space canvases. The cards move with the wheel, a
-  trackpad or a swipe, damped so they glide and settle on a card, and play an
-  intro when the carousel comes into view and an outro when it leaves. The
-  intro opens the cards like a hand (Unfold, chosen from five tried).
-  The seven cards are the owner's work, projects and study, using only the
-  evidence on hand.
+  The cards are holographic, engraved across the whole face with a picture of a
+  space at its centre, turning to pearlescent foil under the pointer, and held
+  in a Fan that glides with the wheel, a trackpad or a swipe, opens like a hand
+  on arrival and folds on leaving.
   Each face of the cube is a part of the portfolio, taken one at a time, and the
   navigation calls it by that: Journey (work and study; the Gate), Projects (the
   Prism), Skills (Lightspeed) and Contact (the Eclipse). Journey comes first:

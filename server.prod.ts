@@ -98,11 +98,7 @@ async function resolveDistFile(
 	pathname: string,
 	accept: string,
 ): Promise<[string, string | null, string]> {
-	// A page folder is served by its index.html.
-	const page = pathname.replace(/^(\/|\/space\/?)$/, (path) =>
-		path === "/" ? "/index.html" : `${path.replace(/\/$/, "")}/index.html`,
-	);
-	const base = `${DIST}${page}`;
+	const base = `${DIST}${pathname === "/" ? "/index.html" : pathname}`;
 
 	// Derive MIME type from the original extension — not from the sidecar (.br/.gz)
 	// extension, which Bun would otherwise infer as application/octet-stream.
@@ -122,20 +118,10 @@ async function resolveDistFile(
 }
 
 /**
- * Returns the `Cache-Control` directive for a URL pathname.
- *
- * @param pathname - URL pathname from the incoming request.
- * @returns Cache-Control header value.
+ * `Cache-Control` for everything but HTML. Content-hashed chunks, fonts, images
+ * and vendor assets are safe to cache permanently.
  */
-function cacheControl(pathname: string): string {
-	// index.html must never be cached — its script tags reference content-hashed
-	// chunk filenames that change on every deploy.
-	if (pathname === "/" || pathname === "/index.html") return "no-cache";
-
-	// Content-hashed chunks, fonts, images, and vendor assets are safe to
-	// cache permanently.
-	return "public, max-age=31536000, immutable";
-}
+const ASSET_CACHE = "public, max-age=31536000, immutable";
 
 /**
  * Production static file server. Reads pre-built assets from `./dist/`,
@@ -207,7 +193,9 @@ const server = Bun.serve({
 			);
 			const htmlHeaders: Record<string, string> = {
 				...buildHtmlHeaders(nonce),
-				"Cache-Control": cacheControl(url.pathname),
+				// Never cached, by whatever path it was asked for: it names chunks
+				// whose hashes change on every deploy.
+				"Cache-Control": "no-cache",
 				"Content-Type": "text/html;charset=utf-8",
 			};
 			return new Response(injected, { headers: htmlHeaders });
@@ -216,7 +204,7 @@ const server = Bun.serve({
 		// Non-HTML assets: serve file directly, with compression sidecar if available.
 		const headers: Record<string, string> = {
 			...SECURITY_HEADERS,
-			"Cache-Control": cacheControl(url.pathname),
+			"Cache-Control": ASSET_CACHE,
 			"Content-Type": contentType,
 			Vary: "Accept-Encoding",
 		};

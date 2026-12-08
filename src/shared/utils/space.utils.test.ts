@@ -1,9 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
-	adaptScale,
 	damp,
 	familyForKey,
-	familyOf,
 	getSpace,
 	parseSpaceHash,
 	variantsOf,
@@ -30,9 +28,8 @@ describe("getSpace", () => {
 });
 
 describe("families", () => {
-	test("variantsOf and familyOf agree", () => {
+	test("variantsOf lists a space's own", () => {
 		expect(variantsOf("eclipse")).toHaveLength(1);
-		expect(familyOf("shards")).toBe("prism");
 	});
 	test("letters jump to a space", () => {
 		expect(familyForKey("g")).toBe("blades");
@@ -45,17 +42,6 @@ describe("families", () => {
 describe("light speed", () => {
 	test("is reached by its letter", () => {
 		expect(familyForKey("l")).toBe("nebula");
-		expect(familyOf("nebula")).toBe("speed");
-	});
-});
-
-describe("adaptScale", () => {
-	test("drops when slow, rises when fast, holds between", () => {
-		expect(adaptScale(1.5, 30, 1.6, 0.8)).toBeCloseTo(1.35);
-		expect(adaptScale(0.85, 40, 1.6, 0.8)).toBe(0.8);
-		expect(adaptScale(1, 8, 1.6, 0.8)).toBeCloseTo(1.1);
-		expect(adaptScale(1.58, 8, 1.6, 0.8)).toBe(1.6);
-		expect(adaptScale(1, 16, 1.6, 0.8)).toBe(1);
 	});
 });
 

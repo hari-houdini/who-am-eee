@@ -6,9 +6,6 @@ import type {
 	RevealSpec,
 } from "../types/cards.types";
 
-/** Window event the picker sends to ask for a design; detail is a {@link CardsPick}. */
-const CARDS_PICK_EVENT = "cards:pick";
-
 /** Window event the carousel sends once drawn; detail is the {@link CardThemeId} showing. */
 const CARDS_SHOWN_EVENT = "cards:shown";
 
@@ -116,7 +113,6 @@ const CAREER: readonly CardData[] = [
 
 export {
 	CARD_THEMES,
-	CARDS_PICK_EVENT,
 	CARDS_SHOWN_EVENT,
 	CAREER,
 	DEFAULT_THEME,

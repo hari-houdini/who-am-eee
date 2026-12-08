@@ -63,9 +63,6 @@ const TITLE = document.title;
 /** Set while the visitor is inside a space. */
 let within = false;
 
-/** Set when the spaces' code could not be had. */
-let lost = false;
-
 /**
  * Dresses the page for a space or for the cube. Nothing of the picture changes
  * here: the cube is already drawing the space the visitor stands in.
@@ -88,11 +85,6 @@ function dress(inside: boolean): void {
  * @param id - The space.
  */
 function welcome(id: SpaceId): void {
-	if (lost) {
-		// The space page itself is the fallback.
-		location.assign(`/space#${id}`);
-		return;
-	}
 	dress(true);
 	showSection(id);
 	document.title = `${PASSAGE_SPACES.find((space) => space.id === id)?.name ?? "Space"} | Hari Houdini`;
@@ -180,7 +172,7 @@ import("./components/space-stage/space-stage.worlds.animation")
 		if (cube) cube.worlds = createWorlds;
 		ready("code");
 	})
+	// Without them the faces stay dark, but their sections still open.
 	.catch(() => {
-		lost = true;
 		dispatchEvent(new Event(BOOT_SKIP_EVENT));
 	});

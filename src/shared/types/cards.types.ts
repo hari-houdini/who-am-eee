@@ -59,14 +59,6 @@ type RevealSpec = {
 	order: "centre" | "left" | "right";
 };
 
-/** What the picker asks the page for; anything left out stays as it is. */
-type CardsPick = {
-	/** A card design. */
-	theme?: CardThemeId;
-	/** `true` to play the outro and then the intro again. */
-	replay?: boolean;
-};
-
 /** How the Fan is bent for one card design. */
 type FanTune = {
 	/** Turn between neighbouring cards, in degrees. */
@@ -106,7 +98,6 @@ export type {
 	CardAccent,
 	CardData,
 	CardPose,
-	CardsPick,
 	CardThemeId,
 	CardThemeSpec,
 	FanTune,

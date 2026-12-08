@@ -26,16 +26,6 @@ function getSpace(id: SpaceId): SpaceSpec {
 }
 
 /**
- * Finds which space a variation belongs to.
- *
- * @param id - Variation id.
- * @returns Its family.
- */
-function familyOf(id: SpaceId): SpaceFamily {
-	return getSpace(id).family;
-}
-
-/**
  * Lists a space's variations in order.
  *
  * @param family - The space.
@@ -59,26 +49,6 @@ function familyForKey(key: string): SpaceId | null {
 }
 
 /**
- * Picks a render scale that keeps the frame rate up on weak GPUs.
- *
- * @param scale - Current pixel ratio.
- * @param avgMs - Average frame time over the last window, in ms.
- * @param max - Highest ratio allowed.
- * @param min - Lowest ratio allowed.
- * @returns The ratio to use next: lower when slow, higher when there is spare time.
- */
-function adaptScale(
-	scale: number,
-	avgMs: number,
-	max: number,
-	min: number,
-): number {
-	if (avgMs > 24) return Math.max(min, scale - 0.15);
-	if (avgMs < 13) return Math.min(max, scale + 0.1);
-	return scale;
-}
-
-/**
  * Smoothly chases a target, independent of frame rate.
  *
  * @param current - Value now.
@@ -96,12 +66,4 @@ function damp(
 	return current + (target - current) * (1 - Math.exp(-rate * dt));
 }
 
-export {
-	adaptScale,
-	damp,
-	familyForKey,
-	familyOf,
-	getSpace,
-	parseSpaceHash,
-	variantsOf,
-};
+export { damp, familyForKey, getSpace, parseSpaceHash, variantsOf };
