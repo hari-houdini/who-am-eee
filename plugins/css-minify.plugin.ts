@@ -1,6 +1,31 @@
 import type { BunPlugin } from "bun";
 
 /**
+ * Shrinks a stylesheet without changing what it means.
+ *
+ * @remarks
+ * `+` is left alone: inside `calc()` and its kin it must have a space on both
+ * sides, or the browser throws the whole declaration away.
+ *
+ * @param source - Stylesheet text.
+ * @returns It without comments or spare space.
+ */
+export function minifyCss(source: string): string {
+	return (
+		source
+			// Block comments, multi-line included
+			.replace(/\/\*[\s\S]*?\*\//g, "")
+			// Newlines, tabs and runs of spaces become one space
+			.replace(/\s+/g, " ")
+			// Spaces around structural punctuation
+			.replace(/\s*([{}:;,>~])\s*/g, "$1")
+			// The last semicolon in a block
+			.replace(/;}/g, "}")
+			.trim()
+	);
+}
+
+/**
  * Bun build plugin that minifies Shadow DOM CSS text strings before they are
  * embedded in the JS bundle.
  *
@@ -17,22 +42,9 @@ import type { BunPlugin } from "bun";
 export const cssMinifyPlugin: BunPlugin = {
 	name: "css-minify",
 	setup(build) {
-		build.onLoad({ filter: /\.module\.css$/ }, async (args) => {
-			let css = await Bun.file(args.path).text();
-
-			// Strip block comments (including multi-line)
-			css = css.replace(/\/\*[\s\S]*?\*\//g, "");
-
-			// Collapse all whitespace (newlines, tabs, spaces) to a single space
-			css = css.replace(/\s+/g, " ");
-
-			// Remove spaces around structural punctuation
-			css = css.replace(/\s*([{}:;,>~+])\s*/g, "$1");
-
-			// Remove trailing semicolon immediately before a closing brace
-			css = css.replace(/;}/g, "}");
-
-			return { contents: css.trim(), loader: "text" };
-		});
+		build.onLoad({ filter: /\.module\.css$/ }, async (args) => ({
+			contents: minifyCss(await Bun.file(args.path).text()),
+			loader: "text",
+		}));
 	},
 };
