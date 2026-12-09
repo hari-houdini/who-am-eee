@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { OWNER } from "../const/owner.const";
+import { SKILL_GROUPS } from "../const/skills.const";
 import {
 	describe as describeSite,
 	renderHead,
@@ -32,7 +33,25 @@ describe("renderPerson", () => {
 			jobTitle: OWNER.role,
 			worksFor: { name: "Pixel Toys" },
 			email: "mailto:bonjour@harihoudini.com",
+			address: { addressCountry: OWNER.countryCode },
 		});
+	});
+
+	test("claims only the skills the Skills face shows", () => {
+		const json = renderPerson().replace(/<\/?script[^>]*>/g, "");
+		const shown = SKILL_GROUPS.flatMap((group) =>
+			group.skills.map((skill) => skill.name),
+		);
+		expect(JSON.parse(json).knowsAbout).toEqual(shown);
+	});
+});
+
+describe("the skills in plain text", () => {
+	test("carry each list's note, which says what Managerial means", () => {
+		expect(renderLlms()).toContain(
+			"- Managerial (mid-level and senior, since 2020): Agile",
+		);
+		expect(renderPlain()).toContain("<h3>Technical (non-exhaustive list)</h3>");
 	});
 });
 
