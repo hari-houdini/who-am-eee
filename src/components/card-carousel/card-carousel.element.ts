@@ -414,6 +414,7 @@ class CardCarousel extends HTMLElement {
 		this.#watcher = null;
 		clearTimeout(this.#settle);
 		this.#loop.halt();
+		this.#carry(false);
 	}
 
 	/** Nothing to do: styles and listeners stay with the element. */
@@ -580,13 +581,17 @@ class CardCarousel extends HTMLElement {
 
 	/**
 	 * Tells the cards whether they are on the move, so they can set aside what
-	 * is too dear to move and nobody can make out in motion.
+	 * is too dear to move and nobody can make out in motion, and the page behind
+	 * them (`data-shifting` on the root) can ease off.
 	 *
 	 * @param moving - `true` while the fan looks to be moving.
 	 */
 	#carry(moving: boolean): void {
 		if (moving === this.#carried) return;
 		this.#carried = moving;
+		// The stage behind draws at half rate while cards move: seen through them,
+		// and on a phone its full-rate frames are what the cards then wait on.
+		document.documentElement.toggleAttribute("data-shifting", moving);
 		for (const card of Array.from(
 			this.shadowRoot?.querySelectorAll(".carousel__card") ?? [],
 		)) {

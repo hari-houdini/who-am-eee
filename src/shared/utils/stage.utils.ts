@@ -71,7 +71,21 @@ function runStage(
 		scene.frame(time, dt, pointer);
 	};
 
+	/** Whether the last frame was held back while cards were moving. */
+	let held = false;
+
 	const loop = (now: number): void => {
+		// While cards move over the stage every other frame is let pass; the next
+		// takes the time of both, so it moves as fast as before.
+		if (document.documentElement.hasAttribute("data-shifting")) {
+			held = !held;
+			if (held) {
+				frameId = requestAnimationFrame(loop);
+				return;
+			}
+		} else {
+			held = false;
+		}
 		const taken = previous ? (now - previous) / 1000 : 1 / 60;
 		const dt = Math.min(Math.max(taken, 1 / 240), 1 / 30);
 		previous = now;
