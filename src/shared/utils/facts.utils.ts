@@ -55,6 +55,22 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * @param text - Any text.
+ * @returns It, safe inside a double-quoted attribute.
+ */
+function escapeAttr(text: string): string {
+	return escapeHtml(text).replaceAll('"', "&quot;");
+}
+
+/**
+ * @returns What the page says about itself in a search result and in a link
+ * preview: who, what job, where, and what it is made from.
+ */
+function describe(): string {
+	return `Portfolio of ${OWNER.name} (${OWNER.alias}), ${OWNER.role} at ${JOB ? placeOf(JOB) : ""}. ${OWNER.craft[0]?.toUpperCase()}${OWNER.craft.slice(1)}.`;
+}
+
+/**
  * @returns The whole of `llms.txt`.
  */
 function renderLlms(): string {
@@ -78,7 +94,7 @@ function renderLlms(): string {
 	);
 	return `# ${OWNER.alias}
 
-> The portfolio of ${OWNER.name}, a ${JOB?.line.replace(/\.$/, "")}. The home
+> The portfolio of ${OWNER.name} (${OWNER.alias}), a ${OWNER.role}. The home
 > page is its only page: a WebGL cube whose four faces lead to Journey,
 > Projects, Skills and Contact.
 
@@ -118,7 +134,15 @@ function renderPerson(): string {
 		"@type": "Person",
 		name: OWNER.name,
 		alternateName: OWNER.alias,
-		jobTitle: JOB?.line.replace(/\.$/, ""),
+		jobTitle: OWNER.role,
+		description: describe(),
+		knowsAbout: [
+			"TypeScript",
+			"WebGL",
+			"Web components",
+			"Bun",
+			"Web performance",
+		],
 		url: OWNER.url,
 		email: email?.href,
 		worksFor: JOB && { "@type": "Organization", name: placeOf(JOB) },
@@ -137,46 +161,89 @@ function renderPerson(): string {
 }
 
 /**
- * @param heading - The list's heading.
- * @param items - Each entry as HTML.
- * @returns A heading and list, indented for the no-script text.
+ * @returns The page's title, description and the tags that preview it, which
+ * must all say the same thing.
  */
-function list(heading: string, items: readonly string[]): string {
-	const entries = items.map((item) => `\t\t\t\t\t<li>${item}</li>`).join("\n");
-	return `\t\t\t\t<h2>${heading}</h2>\n\t\t\t\t<ul>\n${entries}\n\t\t\t\t</ul>`;
+function renderHead(): string {
+	const title = escapeAttr(OWNER.title);
+	const text = escapeAttr(describe());
+	const image = `${OWNER.url}images/og-image.webp`;
+	return [
+		`\t\t<title>${escapeHtml(OWNER.title)}</title>`,
+		`\t\t<meta name="description" content="${text}">`,
+		`\t\t<link rel="canonical" href="${OWNER.url}">`,
+		`\t\t<meta property="og:type" content="website">`,
+		`\t\t<meta property="og:url" content="${OWNER.url}">`,
+		`\t\t<meta property="og:title" content="${title}">`,
+		`\t\t<meta property="og:description" content="${text}">`,
+		`\t\t<meta property="og:image" content="${image}">`,
+		`\t\t<meta property="og:image:width" content="1200">`,
+		`\t\t<meta property="og:image:height" content="630">`,
+		`\t\t<meta property="og:image:type" content="image/webp">`,
+		`\t\t<meta property="og:image:alt" content="${escapeAttr(`${OWNER.alias}: the cube whose four faces open the portfolio of ${OWNER.name}`)}">`,
+		`\t\t<meta property="og:site_name" content="${escapeAttr(OWNER.alias)}">`,
+		`\t\t<meta name="twitter:card" content="summary_large_image">`,
+		`\t\t<meta name="twitter:title" content="${title}">`,
+		`\t\t<meta name="twitter:description" content="${text}">`,
+		`\t\t<meta name="twitter:image" content="${image}">`,
+	].join("\n");
 }
 
 /**
- * @returns The `<noscript>` element for the page's body.
+ * @param heading - The heading's text.
+ * @param body - What follows it, as HTML.
+ * @returns A section with its heading, indented for the page.
+ */
+function part(heading: string, body: string): string {
+	return `\t\t\t<section>\n\t\t\t\t<h2>${heading}</h2>\n${body}\n\t\t\t</section>`;
+}
+
+/**
+ * @returns The page's readable text, which stays in the page whether or not a
+ * script runs: hidden from the eye behind the picture, and plain text to a
+ * search engine or a screen reader. It says what the four faces say, in the
+ * owner's own words.
  */
 function renderPlain(): string {
 	const link = (href: string, text: string): string =>
 		`<a href="${href}">${escapeHtml(text)}</a>`;
-	return `\t\t<noscript>
-			<div class="plain">
-				<h1>${OWNER.alias}</h1>
-				<p>
-					${OWNER.name}, ${JOB?.line.replace(/\.$/, "")}. This site is drawn
-					with JavaScript; here is what it says.
-				</p>
-${list(
-	"Journey",
-	PHASES.map((phase) => escapeHtml(lineOf(phase))),
-)}
-${list(
-	"Projects",
-	PROJECTS.map((project) =>
-		link(project.url, `${project.lead} ${project.rest}`),
-	),
-)}
-${list(
-	"Contact",
-	SOCIALS.map((social) =>
-		link(social.href, social.id === "email" ? social.handle : social.label),
-	),
-)}
-			</div>
-		</noscript>`;
+	const item = (html: string): string => `\t\t\t\t\t<li>${html}</li>`;
+	const journey = PHASES.map((phase) =>
+		item(
+			`<h3>${escapeHtml(placeOf(phase))}</h3> <p>${escapeHtml(phase.line)} ${escapeHtml(phase.facts)}. ${escapeHtml(phase.story ?? "")} ${escapeHtml(phase.tags.replaceAll(" / ", ", "))}.</p>`,
+		),
+	);
+	const projects = PROJECTS.map((project) =>
+		item(
+			`<h3>${link(project.url, `${project.lead} ${project.rest}`)}</h3> <p>${escapeHtml(project.tagline)} ${escapeHtml(project.overview)} Built with ${escapeHtml(project.stack.join(", "))}.</p>`,
+		),
+	);
+	const skills = SKILL_GROUPS.map((group) =>
+		item(
+			`<h3>${escapeHtml(group.title)}</h3> <p>${escapeHtml(group.skills.map((skill) => skill.name).join(", "))}.</p>`,
+		),
+	);
+	const contact = SOCIALS.map((social) =>
+		item(
+			link(social.href, social.id === "email" ? social.handle : social.label),
+		),
+	);
+	const ul = (items: string[]): string =>
+		`\t\t\t\t<ul>\n${items.join("\n")}\n\t\t\t\t</ul>`;
+	return `\t\t<section class="outline">
+\t\t\t<h1>${escapeHtml(OWNER.name)} (${escapeHtml(OWNER.alias)})</h1>
+\t\t\t<p>${escapeHtml(describe())}</p>
+${part("Journey", ul(journey))}
+${part("Projects", ul(projects))}
+${part("Skills", ul(skills))}
+${part("Contact", ul(contact))}
+\t\t</section>
+\t\t<noscript>
+\t\t\t<style>
+\t\t\t\t.outline { position: fixed; z-index: 11; inset: 0; overflow: auto; width: auto; height: auto; margin: 0; padding: 2rem var(--gutter); clip-path: none; white-space: normal; background: var(--ink); color: var(--bone); font-family: var(--font-system); line-height: 1.5; }
+\t\t\t\t.outline a { color: var(--cyan); }
+\t\t\t</style>
+\t\t</noscript>`;
 }
 
 /**
@@ -206,10 +273,22 @@ function replaceBlock(page: string, name: string, block: string): string {
  */
 function renderPage(page: string): string {
 	return replaceBlock(
-		replaceBlock(page, "person", renderPerson()),
+		replaceBlock(
+			replaceBlock(page, "head", renderHead()),
+			"person",
+			renderPerson(),
+		),
 		"plain",
 		renderPlain(),
 	);
 }
 
-export { renderLlms, renderPage, renderPerson, renderPlain, replaceBlock };
+export {
+	describe,
+	renderHead,
+	renderLlms,
+	renderPage,
+	renderPerson,
+	renderPlain,
+	replaceBlock,
+};

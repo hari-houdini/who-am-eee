@@ -1,6 +1,6 @@
 # Hari Houdini
 
-> The portfolio of Hari Hara Sudhan Shaktivel, a Senior Web Engineer. The home
+> The portfolio of Hari Hara Sudhan Shaktivel (Hari Houdini), a Senior TypeScript Web Engineer. The home
 > page is its only page: a WebGL cube whose four faces lead to Journey,
 > Projects, Skills and Contact.
 

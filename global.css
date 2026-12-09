@@ -279,20 +279,18 @@
 		transform: none;
 	}
 
-	/* What a visitor without JavaScript reads, above the veil that never lifts. */
-	.plain {
-		position: fixed;
-		z-index: 11;
-		inset: 0;
-		overflow: auto;
-		padding: 2rem var(--gutter);
-		background: var(--ink);
-		color: var(--bone);
-		font-family: var(--font-system);
-		line-height: 1.5;
-	}
-
-	.plain a {
-		color: var(--cyan);
+	/*
+	 * The page's words, for whatever does not look at the picture: search
+	 * engines and screen readers. A visitor without JavaScript sees them in full
+	 * (the page's own no-script style), above the veil that never lifts.
+	 */
+	.outline {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 }

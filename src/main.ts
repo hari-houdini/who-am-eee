@@ -20,6 +20,7 @@ import { REDRAW_EVENT } from "./shared/const/stage.const";
 import type { BootStep } from "./shared/types/boot.types";
 import type { WorldsFactory } from "./shared/types/passage.types";
 import type { SpaceId } from "./shared/types/space.types";
+import { eventForLink, measure } from "./shared/utils/measure.utils";
 import { parseSpaceHash } from "./shared/utils/space.utils";
 
 /** Leads from a space back out to the cube. */
@@ -87,6 +88,7 @@ function dress(inside: boolean): void {
 function welcome(id: SpaceId): void {
 	dress(true);
 	showSection(id);
+	measure.record({ kind: "opened", section: id });
 	document.title = `${PASSAGE_SPACES.find((space) => space.id === id)?.name ?? "Space"} | Hari Houdini`;
 	// The way out takes the focus on arrival, not on a hop between spaces.
 	if (!within) back?.focus({ preventScroll: true });
@@ -133,6 +135,17 @@ addEventListener("popstate", () => {
 	else if (!location.hash) walkOut();
 });
 back?.addEventListener("click", leave);
+// Links inside the cards and the station are in shadow trees; the event still
+// carries them.
+addEventListener("click", (e) => {
+	const link = e
+		.composedPath()
+		.find(
+			(node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement,
+		);
+	const event = link && eventForLink(link, location.origin);
+	if (event) measure.record(event);
+});
 window.addEventListener("keydown", (e) => {
 	if (e.key === "Escape" && within) leave();
 });

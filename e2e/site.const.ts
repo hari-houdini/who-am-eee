@@ -7,7 +7,7 @@ const LOCATORS = {
 	navButtonInside: ".faces__item",
 	navShownInside: ".faces__item--on",
 	deckCardsInside: ".deck__cards",
-	plain: ".plain",
+	plain: ".outline",
 	cube: "portal-base",
 	cubeCanvasInside: "canvas",
 	openDeck: (space: string) => `face-deck[space="${space}"][open]`,
