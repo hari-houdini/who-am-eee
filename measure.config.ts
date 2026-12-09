@@ -28,3 +28,11 @@ for (const host of hosts) {
 	console.log(`  cards  http://${host}:${PORT}/?measure=cards#blades`);
 	console.log(`  cube   http://${host}:${PORT}/?measure=cube`);
 }
+console.log("\nTo see what each cost adds to a card swap, open these as well:");
+for (const host of hosts.slice(0, 1)) {
+	for (const off of ["stage", "blur", "blend", "shadow"]) {
+		console.log(
+			`  without ${off.padEnd(6)} http://${host}:${PORT}/?measure=cards&off=${off}#blades`,
+		);
+	}
+}

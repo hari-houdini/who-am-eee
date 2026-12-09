@@ -26,6 +26,8 @@ type ProbeReport = {
 	worst: number;
 	/** Frames that kept the visitor waiting more than a tenth of a second. */
 	stalls: number;
+	/** Costs switched off for this run with `&off=`, to see what each one adds. */
+	off: string;
 	/** Where the script time of a frame went: each loop's share, dearest first. */
 	loops: string[];
 	/** Script errors, policy refusals, and anything that stopped the run. */
@@ -43,6 +45,23 @@ function runProbe(): void {
 	const asked = new URLSearchParams(location.search).get("measure");
 	if (asked !== "cards" && asked !== "cube") return;
 	const scenario: Scenario = asked;
+	// `&off=stage,blur,blend,shadow` turns costs off one by one, to see what each
+	// adds. The stage stops by the same switch the page's own reduced-motion
+	// and frozen modes use.
+	const off = new URLSearchParams(location.search).get("off") ?? "";
+	const switched = off.split(",");
+	const rules: Record<string, string> = {
+		blur: "*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}",
+		blend:
+			"*{mix-blend-mode:normal!important;background-blend-mode:normal!important}",
+		shadow: "*{box-shadow:none!important;text-shadow:none!important}",
+	};
+	const css = switched
+		.map((name) => rules[name])
+		.filter(Boolean)
+		.join("");
+	if (switched.includes("stage"))
+		document.documentElement.setAttribute("data-frozen", "");
 	const errors: string[] = [];
 	window.addEventListener("error", (event) =>
 		errors.push(String(event.message)),
@@ -104,6 +123,18 @@ function runProbe(): void {
 		if (!ready()) errors.push("the page never became ready");
 		// Let the arrival finish: it is not what is being measured.
 		await wait(3000);
+		if (css) {
+			const roots: (Document | ShadowRoot)[] = [document];
+			for (let i = 0; i < roots.length; i++) {
+				const root = roots[i] as Document | ShadowRoot;
+				for (const element of Array.from(root.querySelectorAll("*")))
+					if (element.shadowRoot) roots.push(element.shadowRoot);
+				const style = document.createElement("style");
+				style.textContent = css;
+				(root instanceof Document ? document.head : root).appendChild(style);
+			}
+			await wait(500);
+		}
 		counting = true;
 		if (ready() && scenario === "cards") {
 			for (let i = 0; i < 12; i++) {
@@ -139,6 +170,7 @@ function runProbe(): void {
 			p95: at(0.95),
 			worst: at(1),
 			stalls: sorted.filter((gap) => gap > 100).length,
+			off,
 			loops: Array.from(spent)
 				.sort((a, b) => b[1] - a[1])
 				.slice(0, 6)
