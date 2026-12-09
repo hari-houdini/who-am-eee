@@ -57,8 +57,8 @@ describe("body", () => {
 });
 
 describe("SKILL_GROUPS", () => {
-	test("keeps both of the previous site's lists whole", () => {
-		expect(SKILL_GROUPS.map((group) => group.skills.length)).toEqual([14, 12]);
+	test("keeps both of the previous site's lists whole, with WebGL and Web Components added", () => {
+		expect(SKILL_GROUPS.map((group) => group.skills.length)).toEqual([16, 12]);
 		for (const { skills } of SKILL_GROUPS) {
 			for (const skill of skills) {
 				expect(skill.paths.length).toBeGreaterThan(0);

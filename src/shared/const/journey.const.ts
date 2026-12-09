@@ -24,7 +24,7 @@ const JOURNEY: readonly CardData[] = [
 		kicker: "Work",
 		lead: "Zoho",
 		rest: "Corporation",
-		line: "Technical Membership Staff.",
+		line: "Member Technical Staff.",
 		facts: "2018 to 2021",
 		tags: "Ember.js / SASS / Hugo / Jest",
 		accent: "acid",

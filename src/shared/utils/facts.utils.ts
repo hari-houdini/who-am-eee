@@ -11,6 +11,7 @@ import { PROJECTS } from "../const/project.const";
 import { SKILL_GROUPS } from "../const/skills.const";
 import { SOCIALS } from "../const/socials.const";
 import type { CardData } from "../types/cards.types";
+import type { SkillGroup } from "../types/skill.types";
 import type { SpaceId } from "../types/space.types";
 
 /** What each section holds, in a few words. */
@@ -67,7 +68,17 @@ function escapeAttr(text: string): string {
  * preview: who, what job, where, and what it is made from.
  */
 function describe(): string {
-	return `Portfolio of ${OWNER.name} (${OWNER.alias}), ${OWNER.role} at ${JOB ? placeOf(JOB) : ""}. ${OWNER.craft[0]?.toUpperCase()}${OWNER.craft.slice(1)}.`;
+	return `Portfolio of ${OWNER.name} (${OWNER.alias}), ${OWNER.role} at ${JOB ? placeOf(JOB) : ""}, ${OWNER.country}. ${OWNER.craft[0]?.toUpperCase()}${OWNER.craft.slice(1)}.`;
+}
+
+/**
+ * @param group - A list of skills.
+ * @returns Its heading with its note, as the face shows them together: the note
+ * is what tells a reader that "Managerial" means what a senior holds a team to.
+ */
+function headingOf(group: SkillGroup): string {
+	const note = group.note.replace(/^\*+\s*/, "");
+	return `${group.title} (${note[0]?.toLowerCase()}${note.slice(1)})`;
 }
 
 /**
@@ -85,7 +96,7 @@ function renderLlms(): string {
 	const unfinished = PROJECTS.every((project) => project.progress < 100);
 	const skills = SKILL_GROUPS.map(
 		(group) =>
-			`- ${group.title}: ${group.skills.map((skill) => skill.name).join(", ")}`,
+			`- ${headingOf(group)}: ${group.skills.map((skill) => skill.name).join(", ")}`,
 	);
 	const contact = SOCIALS.map((social) =>
 		social.id === "email"
@@ -136,14 +147,11 @@ function renderPerson(): string {
 		alternateName: OWNER.alias,
 		jobTitle: OWNER.role,
 		description: describe(),
-		knowsAbout: [
-			"TypeScript",
-			"WebGL",
-			"Web components",
-			"Bun",
-			"Web performance",
-		],
+		knowsAbout: SKILL_GROUPS.flatMap((group) =>
+			group.skills.map((skill) => skill.name),
+		),
 		url: OWNER.url,
+		address: { "@type": "PostalAddress", addressCountry: OWNER.countryCode },
 		email: email?.href,
 		worksFor: JOB && { "@type": "Organization", name: placeOf(JOB) },
 		alumniOf: PHASES.filter((phase) => phase.kicker === "Study").map(
@@ -220,7 +228,7 @@ function renderPlain(): string {
 	);
 	const skills = SKILL_GROUPS.map((group) =>
 		item(
-			`<h3>${escapeHtml(group.title)}</h3> <p>${escapeHtml(group.skills.map((skill) => skill.name).join(", "))}.</p>`,
+			`<h3>${escapeHtml(headingOf(group))}</h3> <p>${escapeHtml(group.skills.map((skill) => skill.name).join(", "))}.</p>`,
 		),
 	);
 	const contact = SOCIALS.map((social) =>

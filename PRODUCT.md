@@ -120,7 +120,7 @@ Bun runtime, no framework.
   controls take the pointer, so pressing and holding beside them still jumps the
   flight.
   Skills (inside Lightspeed, `<skill-cloud>`): the previous site's two lists as
-  two turning double helices of icons, headed just "Technical" (14) and
+  two turning double helices of icons, headed just "Technical" (16) and
   "Managerial" (12), with no subtitle (the previous site's "Dark Matter" and
   "Grey Matter" are dropped). Each icon links out in a new tab; the one pointed at
   is named under its helix. The chosen body is Fibre: each strand a braid of
