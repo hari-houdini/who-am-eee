@@ -6,6 +6,7 @@ import {
 	ShaderMaterial,
 	SRGBColorSpace,
 	Vector2,
+	type Vector4,
 	type WebGLRenderer,
 	WebGLRenderTarget,
 } from "three";
@@ -25,6 +26,17 @@ import {
 } from "./space-stage.shader.const";
 
 /**
+ * Keeps drawing into a target to a box of it, from the next time it is bound.
+ *
+ * @param target - Where drawing goes.
+ * @param box - Pixels as x, y, width and height, or `null` for all of them.
+ */
+function limit(target: WebGLRenderTarget, box: Vector4 | null): void {
+	target.scissorTest = box !== null;
+	if (box) target.scissor.copy(box);
+}
+
+/**
  * Draws the scene with smoothed edges, then copies it on, cleared of broken
  * pixels. Smoothing lives here alone: in the composer's own buffers every later
  * pass over the screen would pay for it again.
@@ -39,6 +51,8 @@ class ScenePass extends Pass {
 	scene: Scene | null = null;
 	/** What to draw it through. */
 	camera: Camera | null = null;
+	/** The pixels to draw, or `null` for all of them. */
+	box: Vector4 | null = null;
 	/** Copies the scene on. */
 	readonly guard = new ShaderMaterial({
 		uniforms: { tDiffuse: { value: this.target.texture } },
@@ -54,10 +68,17 @@ class ScenePass extends Pass {
 
 	override render(renderer: WebGLRenderer, next: WebGLRenderTarget): void {
 		if (!this.scene || !this.camera) return;
+		limit(this.target, this.box);
 		renderer.setRenderTarget(this.target);
 		renderer.render(this.scene, this.camera);
+		// Outside the box the scene is stale, and the bloom must not pick it up.
+		limit(next, null);
+		renderer.setRenderTarget(next);
+		if (this.box) renderer.clear();
+		limit(next, this.box);
 		renderer.setRenderTarget(next);
 		this.#quad.render(renderer);
+		limit(next, null);
 	}
 
 	override dispose(): void {
@@ -100,6 +121,13 @@ function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 		vertexShader: BILLBOARD_VERT,
 		fragmentShader: FX_FRAG,
 	});
+	// The last pass is the dearest after the scene, so it keeps to the box too.
+	const lensed = fx.render.bind(fx);
+	fx.render = (drawer, write, read, ...rest) => {
+		limit(write, first.box);
+		lensed(drawer, write, read, ...rest);
+		limit(write, null);
+	};
 	composer.addPass(fx);
 	const uniforms = fx.uniforms as {
 		uTime: { value: number };
@@ -126,10 +154,17 @@ function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 			composer.setSize(width, height);
 			bloom.resolution.set(width * ratio * 0.5, height * ratio * 0.5);
 		},
-		render(realm: Realm, time: number, dt: number, frozen: boolean): void {
+		render(
+			realm: Realm,
+			time: number,
+			dt: number,
+			frozen: boolean,
+			box: Vector4 | null = null,
+		): void {
 			const { grade } = realm.spec;
 			first.scene = realm.scene;
 			first.camera = realm.camera;
+			first.box = box;
 			renderer.toneMappingExposure = grade.exposure;
 			bloom.strength = grade.bloom;
 			bloom.radius = grade.radius;
@@ -149,4 +184,4 @@ function createPipeline(renderer: WebGLRenderer, toScreen: boolean) {
 	};
 }
 
-export { createPipeline };
+export { createPipeline, limit };

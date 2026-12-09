@@ -5,13 +5,15 @@ import {
 	Scene,
 	ShaderMaterial,
 	Vector2,
+	Vector4,
 	WebGLRenderer,
 	WebGLRenderTarget,
 } from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import { PASSAGE_SPACES } from "../../shared/const/passage.const";
-import type { Worlds } from "../../shared/types/passage.types";
-import { createPipeline } from "./space-stage.pipeline.animation";
+import type { Pane, Worlds } from "../../shared/types/passage.types";
+import { covers, paddedPane } from "./space-stage.pane.animation";
+import { createPipeline, limit } from "./space-stage.pipeline.animation";
 import { createRealm, type Realm } from "./space-stage.realm.animation";
 import { BILLBOARD_VERT } from "./space-stage.shader.const";
 
@@ -48,7 +50,9 @@ function createWorlds(
 	});
 	const quad = new FullScreenQuad(keep);
 	const realms: (Realm | null)[] = PASSAGE_SPACES.map(() => null);
-	const drawn = PASSAGE_SPACES.map(() => false);
+	/** Per face: the part of the screen its picture has, once it has one. */
+	const drawn: (Pane | undefined)[] = [];
+	const box = new Vector4();
 	const pictures = PASSAGE_SPACES.map(
 		() => new WebGLRenderTarget(2, 2, { depthBuffer: false }),
 	);
@@ -94,7 +98,7 @@ function createWorlds(
 			pipeline.resize(width, height, 1);
 			for (const [face, picture] of pictures.entries()) {
 				picture.setSize(width, height);
-				drawn[face] = false;
+				drawn[face] = undefined;
 				realms[face]?.resize(width, height);
 			}
 			renderer.resetState();
@@ -131,14 +135,27 @@ function createWorlds(
 				frozen,
 				view,
 			});
-			pipeline.render(realm, time, dt, frozen);
+			const pane = input.pane ? paddedPane(input.pane) : undefined;
+			if (pane) {
+				const left = Math.floor(pane.x * width);
+				const foot = Math.floor(pane.y * height);
+				box.set(
+					left,
+					foot,
+					Math.ceil((pane.x + pane.w) * width) - left,
+					Math.ceil((pane.y + pane.h) * height) - foot,
+				);
+			}
+			const part = pane ? box : null;
+			pipeline.render(realm, time, dt, frozen, part);
 			(keep.uniforms as { tDiffuse: { value: unknown } }).tDiffuse.value =
 				pipeline.texture();
+			limit(picture, part);
 			renderer.setRenderTarget(picture);
 			quad.render(renderer);
 			renderer.setRenderTarget(null);
 			renderer.resetState();
-			drawn[face] = true;
+			drawn[face] = pane ?? { x: 0, y: 0, w: 1, h: 1 };
 		},
 		texture(face) {
 			const picture = pictures[face];
@@ -147,6 +164,10 @@ function createWorlds(
 				__webglTexture?: WebGLTexture;
 			};
 			return held.__webglTexture ?? null;
+		},
+		holds(face, pane) {
+			const had = drawn[face];
+			return had !== undefined && covers(had, pane);
 		},
 		dispose() {
 			for (const realm of realms) realm?.dispose();

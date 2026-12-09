@@ -1,0 +1,10 @@
+[   18542ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:21
+[   23183ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:17109
+[   34326ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:21
+[   38763ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:17109
+[   47822ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:21
+[   52227ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:17109
+[  103876ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:21
+[  108182ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:17109
+[  117201ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:21
+[  122400ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-000000001fe1f676.js:17109

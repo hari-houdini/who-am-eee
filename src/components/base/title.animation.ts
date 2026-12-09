@@ -48,7 +48,8 @@ function stepReveal(reveal: Reveal, wanted: boolean, dt: number): Reveal {
  * @param gl - Context.
  * @param canvas - The cube's canvas.
  * @param onCube - Whether a point in the stage pointer's measure is on the cube.
- * @returns `resize`, `draw` once a frame after the room, and `destroy`.
+ * @returns `resize`, `prepare` before the first showing, `draw` once a frame
+ * after the room, and `destroy`.
  * @remarks A touch screen has no hover: a tap beside the cube shows the title
  * for a few seconds. Keyboard focus on the cube shows it too.
  */
@@ -130,6 +131,80 @@ function createTitle(
 		redraw();
 	};
 	document.documentElement.addEventListener("pointerleave", away, { signal });
+	/**
+	 * Draws the three passes at whatever the reveal has reached.
+	 *
+	 * @param frame - Where the camera is.
+	 * @param beside - Whether the cursor is off the cube.
+	 * @param focused - Whether the cube holds keyboard focus.
+	 */
+	const render = (
+		{ time, dt, sight, fit, lift }: TitleFrame,
+		beside: boolean,
+		focused: boolean,
+	): void => {
+		if (!small) return;
+		const words = set();
+		const aspect = size[0] / size[1];
+		// With no cursor the light drifts above the name by itself.
+		const goal = cursor ?? [
+			Math.sin(time * 0.5) * aspect * 0.4,
+			words.anchor + 0.2,
+		];
+		const ease = reduced.matches ? 1 : 1 - Math.exp(-dt * 7);
+		light = [
+			light[0] + (goal[0] - light[0]) * ease,
+			light[1] + (goal[1] - light[1]) * ease,
+		];
+		// The plane leans a little after the cursor.
+		const swing = 0.09;
+		const full = !beside && (focused || lingerFor > 0) ? 1 : 0;
+		const share = (program: Program): void => {
+			program.use();
+			bindTexture(gl, program.at("uName"), 0, wordsName);
+			bindTexture(gl, program.at("uRole"), 1, wordsRole);
+			gl.uniform1f(program.at("uAspect"), aspect);
+			gl.uniform1f(program.at("uTime"), time);
+			gl.uniform1f(program.at("uLevel"), reveal.level);
+			gl.uniform1f(program.at("uDraw"), reveal.draw);
+			gl.uniform1f(program.at("uFull"), full);
+			gl.uniform1f(program.at("uNameW"), words.nameWeight);
+			gl.uniform1f(program.at("uRoleW"), words.roleWeight);
+			gl.uniform1f(program.at("uAnchor"), words.anchor);
+			gl.uniform2f(program.at("uLight"), light[0], light[1]);
+			gl.uniform2f(
+				program.at("uTilt"),
+				(light[1] - words.anchor) * swing * 0.5,
+				(-light[0] / aspect) * swing,
+			);
+			gl.uniform4f(
+				program.at("uSight"),
+				sight.yaw,
+				sight.pitch,
+				sight.dist,
+				sight.rise,
+			);
+			gl.uniform2f(program.at("uCube"), lift, fit);
+		};
+		const [glow, rays] = small;
+		gl.disable(gl.BLEND);
+		bindTarget(gl, glow);
+		share(emit);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+		bindTarget(gl, rays);
+		share(shafts);
+		bindTexture(gl, shafts.at("uEmit"), 2, glow.texture);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+		bindTarget(gl, null);
+		share(paint);
+		bindTexture(gl, paint.at("uRays"), 2, rays.texture);
+		gl.enable(gl.BLEND);
+		gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+		gl.disable(gl.BLEND);
+		gl.activeTexture(gl.TEXTURE0);
+	};
+
 	return {
 		resize(width: number, height: number): void {
 			size = [width, height];
@@ -142,7 +217,21 @@ function createTitle(
 			const h = Math.max(1, Math.round(height / SHRINK));
 			small = [createTarget(gl, w, h), createTarget(gl, w, h)];
 		},
-		draw({ time, dt, sight, fit, lift, open }: TitleFrame): void {
+		/**
+		 * Does the work of a first showing while nobody is watching: lays out the
+		 * letters and runs each program once, which took a quarter of a second at
+		 * the first tap. The caller must draw over the whole canvas afterwards.
+		 *
+		 * @param frame - Where the camera is.
+		 */
+		prepare(frame: TitleFrame): void {
+			const was = reveal;
+			reveal = { level: 1, draw: 1 };
+			render(frame, false, false);
+			reveal = was;
+		},
+		draw(frame: TitleFrame): void {
+			const { dt, open } = frame;
 			const focused = canvas.matches(":focus-visible");
 			const beside = cursor !== null && !onCube(cursor[0], cursor[1]);
 			const wanted = open && (beside || focused || lingerFor > 0);
@@ -150,66 +239,8 @@ function createTitle(
 			reveal = reduced.matches
 				? { level: wanted ? 1 : 0, draw: 1 }
 				: stepReveal(reveal, wanted, dt);
-			if (reveal.level <= 0 || !small) return;
-			const words = set();
-			const aspect = size[0] / size[1];
-			// With no cursor the light drifts above the name by itself.
-			const goal = cursor ?? [
-				Math.sin(time * 0.5) * aspect * 0.4,
-				words.anchor + 0.2,
-			];
-			const ease = reduced.matches ? 1 : 1 - Math.exp(-dt * 7);
-			light = [
-				light[0] + (goal[0] - light[0]) * ease,
-				light[1] + (goal[1] - light[1]) * ease,
-			];
-			// The plane leans a little after the cursor.
-			const swing = 0.09;
-			const full = !beside && (focused || lingerFor > 0) ? 1 : 0;
-			const share = (program: Program): void => {
-				program.use();
-				bindTexture(gl, program.at("uName"), 0, wordsName);
-				bindTexture(gl, program.at("uRole"), 1, wordsRole);
-				gl.uniform1f(program.at("uAspect"), aspect);
-				gl.uniform1f(program.at("uTime"), time);
-				gl.uniform1f(program.at("uLevel"), reveal.level);
-				gl.uniform1f(program.at("uDraw"), reveal.draw);
-				gl.uniform1f(program.at("uFull"), full);
-				gl.uniform1f(program.at("uNameW"), words.nameWeight);
-				gl.uniform1f(program.at("uRoleW"), words.roleWeight);
-				gl.uniform1f(program.at("uAnchor"), words.anchor);
-				gl.uniform2f(program.at("uLight"), light[0], light[1]);
-				gl.uniform2f(
-					program.at("uTilt"),
-					(light[1] - words.anchor) * swing * 0.5,
-					(-light[0] / aspect) * swing,
-				);
-				gl.uniform4f(
-					program.at("uSight"),
-					sight.yaw,
-					sight.pitch,
-					sight.dist,
-					sight.rise,
-				);
-				gl.uniform2f(program.at("uCube"), lift, fit);
-			};
-			const [glow, rays] = small;
-			gl.disable(gl.BLEND);
-			bindTarget(gl, glow);
-			share(emit);
-			gl.drawArrays(gl.TRIANGLES, 0, 3);
-			bindTarget(gl, rays);
-			share(shafts);
-			bindTexture(gl, shafts.at("uEmit"), 2, glow.texture);
-			gl.drawArrays(gl.TRIANGLES, 0, 3);
-			bindTarget(gl, null);
-			share(paint);
-			bindTexture(gl, paint.at("uRays"), 2, rays.texture);
-			gl.enable(gl.BLEND);
-			gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-			gl.drawArrays(gl.TRIANGLES, 0, 3);
-			gl.disable(gl.BLEND);
-			gl.activeTexture(gl.TEXTURE0);
+			if (reveal.level <= 0) return;
+			render(frame, beside, focused);
 		},
 		destroy(): void {
 			controller.abort();

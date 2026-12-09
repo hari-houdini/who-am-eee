@@ -11,7 +11,9 @@
     "facts": "bun run facts.config.ts",
     "test:e2e": "bun run build:prod && E2E=1 bun test ./e2e",
     "serve": "bun run build && bun run start",
-    "serve:prod": "bun run build:prod && bun run preview.config.ts"
+    "serve:prod": "bun run build:prod && bun run preview.config.ts",
+    "test:browsers": "bun run build:prod && E2E=1 bun test ./e2e/cross-browser.test.ts",
+    "measure": "bun run build:prod && bun run measure.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.0",
@@ -33,5 +35,9 @@
     "@effect/platform-node": ">=4.0.0-beta.84|| >=4.0.0",
     "alchemy": "^2.0.0-beta.58",
     "effect": ">=4.0.0-beta.84|| >=4.0.0"
-  }
+  },
+  "browserslist": [
+    "defaults and fully supports es6-module",
+    "maintained node versions"
+  ]
 }

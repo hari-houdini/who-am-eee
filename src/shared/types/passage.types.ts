@@ -24,6 +24,21 @@ type WorldView = {
 	fit: number;
 };
 
+/**
+ * A box on the screen, in parts of its width and height from the bottom left
+ * corner.
+ */
+type Pane = {
+	/** Left edge. */
+	x: number;
+	/** Bottom edge. */
+	y: number;
+	/** Width. */
+	w: number;
+	/** Height. */
+	h: number;
+};
+
 /** What the visitor is doing to the space behind a face during one frame. */
 type WorldInput = {
 	/** Cursor in NDC x, -1 to 1. */
@@ -38,6 +53,8 @@ type WorldInput = {
 	frozen: boolean;
 	/** How the space is being looked into. */
 	view: WorldView;
+	/** The only part of the screen it will be seen in; all of it if absent. */
+	pane?: Pane | undefined;
 };
 
 /**
@@ -74,6 +91,12 @@ type Worlds = {
 	 * @returns Its last picture, or `null` before it has one.
 	 */
 	texture: (face: number) => WebGLTexture | null;
+	/**
+	 * @param face - Which face's space.
+	 * @param pane - Part of the screen to be seen; all of it if absent.
+	 * @returns Whether its last picture has all of that part.
+	 */
+	holds: (face: number, pane?: Pane) => boolean;
 	/** Frees every space. */
 	dispose: () => void;
 };
@@ -84,4 +107,4 @@ type WorldsFactory = (
 	gl: WebGL2RenderingContext,
 ) => Worlds;
 
-export type { WorldInput, Worlds, WorldsFactory, WorldView };
+export type { Pane, WorldInput, Worlds, WorldsFactory, WorldView };

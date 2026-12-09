@@ -18,6 +18,7 @@ import {
 } from "../../shared/utils/holo.utils";
 import { createLoop } from "../../shared/utils/mark.utils";
 import { artUrlFor, sceneUrlFor } from "./holo-card.art.animation";
+import { foilUrlFor } from "./holo-card.foil.animation";
 import styles from "./holo-card.module.css" with { type: "text" };
 import template from "./holo-card.template.html" with { type: "text" };
 
@@ -49,7 +50,8 @@ type Motion = {
  * card clear glass over it; `near` also blurs what is behind, which is kept to
  * the cards at the front; `turned` shows the back, filled by the `card-heading`
  * and `card-story` slots; and `linked` means the `card-badge` slot is a link,
- * which wears its own shape.
+ * which wears its own shape. `moving`, set by whatever is carrying the card,
+ * sets its dearer layers aside.
  *
  * @customElement holo-card
  */
@@ -77,6 +79,9 @@ class HoloCard extends HTMLElement {
 
 	/** The painting asked for last. */
 	#scene = "";
+
+	/** The design whose pearl was asked for last. */
+	#pearl: CardThemeId | null = null;
 
 	/** `true` while the page's freeze control is on. */
 	#frozen = false;
@@ -185,7 +190,28 @@ class HoloCard extends HTMLElement {
 		const theme = this.#theme();
 		for (const id of THEMES) holo.classList.toggle(`holo--${id}`, id === theme);
 		this.#draw(theme);
+		this.#paintPearl(theme);
 		this.#paintScene();
+	}
+
+	/**
+	 * Gives the sheen its picture. The colours come from the style sheet, which
+	 * only answers once the card is on the page.
+	 *
+	 * @param theme - The design.
+	 */
+	#paintPearl(theme: CardThemeId): void {
+		const holo = this.shadowRoot?.querySelector(".holo");
+		if (!holo || !this.isConnected || this.#pearl === theme) return;
+		const style = getComputedStyle(holo);
+		const colours = ["a", "b", "c", "d", "e"].map((name) =>
+			style.getPropertyValue(`--holo-pearl-${name}`).trim(),
+		);
+		this.#pearl = theme;
+		foilUrlFor(colours).then((url) => {
+			if (!url || !this.#sheen || theme !== this.#pearl) return;
+			this.#sheen.style.backgroundImage = `url("${url}")`;
+		});
 	}
 
 	/** Paints the scene named by `scene`, keeping the old until it is ready. */
@@ -319,13 +345,19 @@ class HoloCard extends HTMLElement {
 			const dy = reduced ? 0 : -y * hover * 2.4;
 			this.#art.style.transform = `translate3d(${dx.toFixed(2)}%, ${dy.toFixed(2)}%, 0) scale(1.08)`;
 		}
-		if (this.#foil) this.#foil.style.opacity = (hover * 0.92).toFixed(3);
+		// A layer nobody can see still costs a frame to put together.
+		const lit = hover > SETTLE ? "visible" : "hidden";
+		if (this.#foil) {
+			this.#foil.style.visibility = lit;
+			this.#foil.style.opacity = (hover * 0.92).toFixed(3);
+		}
 		if (this.#sheen) {
 			this.#sheen.style.transform = `translate3d(${(-50 - x * 9).toFixed(2)}%, ${(-50 - y * 9).toFixed(2)}%, 0)`;
 		}
 		if (this.#glare) {
 			const px = (x * this.#size.width * 0.5).toFixed(1);
 			const py = (y * this.#size.height * 0.5).toFixed(1);
+			this.#glare.style.visibility = lit;
 			this.#glare.style.opacity = (hover * 0.85).toFixed(3);
 			this.#glare.style.transform = `translate3d(calc(-50% + ${px}px), calc(-50% + ${py}px), 0)`;
 		}

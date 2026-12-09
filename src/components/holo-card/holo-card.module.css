@@ -164,6 +164,7 @@
 	z-index: 2;
 	overflow: hidden;
 	opacity: 0;
+	visibility: hidden;
 	-webkit-mask-size: cover, contain;
 	mask-size: cover, contain;
 	-webkit-mask-position: center, center;
@@ -180,25 +181,20 @@
 	left: 50%;
 	width: 320%;
 	height: 320%;
-	background:
-		repeating-linear-gradient(
-			115deg,
-			var(--holo-pearl-a) 0%,
-			var(--holo-pearl-b) 8%,
-			var(--holo-pearl-c) 16%,
-			var(--holo-pearl-d) 24%,
-			var(--holo-pearl-e) 32%,
-			var(--holo-pearl-a) 40%
-		),
-		conic-gradient(
-			from 40deg,
-			var(--holo-pearl-b),
-			var(--holo-pearl-c),
-			var(--holo-pearl-e),
-			var(--holo-pearl-d),
-			var(--holo-pearl-b)
-		);
-	background-blend-mode: overlay;
+	/*
+	 * The pearl is a picture painted once (holo-card.foil.animation.ts). These
+	 * bands stand in until it arrives. Blending gradients here is far too dear.
+	 */
+	background-image: repeating-linear-gradient(
+		115deg,
+		var(--holo-pearl-a) 0%,
+		var(--holo-pearl-b) 8%,
+		var(--holo-pearl-c) 16%,
+		var(--holo-pearl-d) 24%,
+		var(--holo-pearl-e) 32%,
+		var(--holo-pearl-a) 40%
+	);
+	background-size: 100% 100%;
 	transform: translate3d(-50%, -50%, 0);
 }
 
@@ -229,6 +225,7 @@
 		transparent 65%
 	);
 	opacity: 0;
+	visibility: hidden;
 	mix-blend-mode: soft-light;
 	transform: translate3d(-50%, -50%, 0);
 	pointer-events: none;
@@ -532,7 +529,36 @@
 	--holo-accent: var(--holo-violet);
 }
 
+/*
+ * While the fan moves, the lit layers and the grain are set aside: Mobile Safari
+ * repaints each of them every frame, which halves the frame rate. They come back
+ * softly as it stops.
+ */
+:host([moving]) .holo__foil,
+:host([moving]) .holo__glare,
+:host([moving]) .holo__grain {
+	display: none;
+}
+
+.holo__foil,
+.holo__glare,
+.holo__grain {
+	animation: holo-return 0.35s ease;
+}
+
+@keyframes holo-return {
+	from {
+		opacity: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.holo__foil,
+	.holo__glare,
+	.holo__grain {
+		animation: none;
+	}
+
 	.holo__turn,
 	.holo__face,
 	.holo__lines,

@@ -134,10 +134,26 @@ function smoothDamp(
 }
 
 export type { Spring };
+
+/** Nearer than this to where it is heading, in cards, a fan looks still. */
+const STILL = 0.02;
+
+/**
+ * The spring takes far longer to finish than the eye takes to see it stop.
+ *
+ * @param spring - Where the fan is.
+ * @param target - Where it is heading.
+ * @returns Whether it looks at rest.
+ */
+function looksStill(spring: Spring, target: number): boolean {
+	return Math.abs(spring.value - target) < STILL;
+}
+
 export {
 	atEdge,
 	clampPosition,
 	flingTo,
+	looksStill,
 	rubberBand,
 	settleOn,
 	smoothDamp,

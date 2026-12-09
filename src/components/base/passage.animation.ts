@@ -1,5 +1,5 @@
 import { PASSAGE_SPAN } from "../../shared/const/passage.const";
-import type { WorldView } from "../../shared/types/passage.types";
+import type { Pane, WorldView } from "../../shared/types/passage.types";
 import { BASE, FACE_TILT, LENS } from "./base.const";
 import { walk } from "./ground.animation";
 import type { Ray } from "./ground.types";
@@ -101,6 +101,56 @@ function faceHit(ray: Ray, lift: number): number | null {
 	return (to[0] ?? 0) < 0 ? 1 : 3;
 }
 
+/** The door's edges on its face, as `portal.const.ts` cuts them. */
+const DOOR = { left: -0.42, right: 0.42, foot: -1, head: 0.64 } as const;
+
+/**
+ * The part of the screen a face's door takes up. Outside the cube a space is
+ * seen nowhere else, its reflections included, so it need not be drawn
+ * anywhere else.
+ *
+ * @param face - 0 front, 1 right, 2 back, 3 left.
+ * @param lens - The traced camera.
+ * @param aspect - Screen width over height.
+ * @returns The box round the door, cut to the screen, or `undefined` if the
+ * door reaches too near the eye to be boxed.
+ */
+function doorPane(face: number, lens: Lens, aspect: number): Pane | undefined {
+	const turned = (face * Math.PI) / 2;
+	const nx = Math.sin(turned);
+	const nz = Math.cos(turned);
+	const angle = lens.yaw + FACE_TILT;
+	const ca = Math.cos(angle);
+	const sa = Math.sin(angle);
+	const cp = Math.cos(lens.pitch);
+	const sp = Math.sin(lens.pitch);
+	const across: number[] = [];
+	const upward: number[] = [];
+	for (const x of [DOOR.left, DOOR.right]) {
+		for (const y of [DOOR.foot, DOOR.head]) {
+			const lx = (nx + nz * x) * BASE.half;
+			const lz = (nz - nx * x) * BASE.half;
+			const cx = ca * lx + sa * lz;
+			const cz = ca * lz - sa * lx;
+			const cy = y * BASE.half + lens.lift - lens.rise;
+			const depth = lens.dist - (sp * cy + cp * cz);
+			if (depth < SKIN) return undefined;
+			const reach = (LENS / depth) * lens.fit * 0.5;
+			across.push((cx * reach) / aspect + 0.5);
+			upward.push((cp * cy - sp * cz) * reach + 0.5);
+		}
+	}
+	const clamp = (v: number) => Math.max(0, Math.min(1, v));
+	const x = clamp(Math.min(...across));
+	const y = clamp(Math.min(...upward));
+	return {
+		x,
+		y,
+		w: clamp(Math.max(...across)) - x,
+		h: clamp(Math.max(...upward)) - y,
+	};
+}
+
 /**
  * Moves a passage on by one frame.
  *
@@ -200,6 +250,7 @@ function spaceView(face: number, lens: Lens, dive?: number): WorldView {
 export type { Lens, Passage, Pose };
 export {
 	AFAR,
+	doorPane,
 	faceHit,
 	PASSAGE_SECONDS,
 	passagePose,

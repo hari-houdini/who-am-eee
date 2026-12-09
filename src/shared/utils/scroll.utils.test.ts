@@ -3,6 +3,7 @@ import {
 	atEdge,
 	clampPosition,
 	flingTo,
+	looksStill,
 	rubberBand,
 	settleOn,
 	smoothDamp,
@@ -117,5 +118,12 @@ describe("smoothDamp", () => {
 		for (let i = 0; i < 30; i++) slow = smoothDamp(slow, 1, 0.34, 1 / 30);
 		for (let i = 0; i < 60; i++) fast = smoothDamp(fast, 1, 0.34, 1 / 60);
 		expect(fast.value).toBeCloseTo(slow.value, 2);
+	});
+});
+
+describe("looksStill", () => {
+	test("calls a fan still before its spring has finished", () => {
+		expect(looksStill({ value: 1.99, velocity: 0.05 }, 2)).toBe(true);
+		expect(looksStill({ value: 1.8, velocity: 0.5 }, 2)).toBe(false);
 	});
 });

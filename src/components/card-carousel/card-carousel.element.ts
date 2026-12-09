@@ -29,6 +29,7 @@ import {
 	atEdge,
 	clampPosition,
 	flingTo,
+	looksStill,
 	rubberBand,
 	settleOn,
 	smoothDamp,
@@ -264,6 +265,9 @@ class CardCarousel extends HTMLElement {
 	/** `true` once a drag has ended, so the click that follows is ignored. */
 	#swiped = false;
 
+	/** `true` while the cards are told they are moving. */
+	#carried = false;
+
 	/** Takes frames until the cards have come to rest. */
 	#loop = createLoop((dt) => this.#tick(dt));
 
@@ -307,6 +311,7 @@ class CardCarousel extends HTMLElement {
 		);
 		// An attribute set before this ran has "dressed" an empty track.
 		this.#dressed = "";
+		this.#carried = false;
 		shadow
 			.querySelector(".carousel__step--prev")
 			?.addEventListener("click", () => this.step(-1), { signal });
@@ -563,11 +568,30 @@ class CardCarousel extends HTMLElement {
 			Math.abs(this.#spring.velocity) < 0.002;
 		const revealing =
 			this.#direction === 1 ? this.#reveal < 1 : this.#reveal > 0;
+		this.#carry(
+			revealing || this.#dragging || !looksStill(this.#spring, this.#target),
+		);
 		if (count > 0 && (!settled || revealing || this.#dragging)) return true;
 		this.#spring = { value: this.#target, velocity: 0 };
 		this.#render();
 		this.#willChange(false);
 		return false;
+	}
+
+	/**
+	 * Tells the cards whether they are on the move, so they can set aside what
+	 * is too dear to move and nobody can make out in motion.
+	 *
+	 * @param moving - `true` while the fan looks to be moving.
+	 */
+	#carry(moving: boolean): void {
+		if (moving === this.#carried) return;
+		this.#carried = moving;
+		for (const card of Array.from(
+			this.shadowRoot?.querySelectorAll(".carousel__card") ?? [],
+		)) {
+			card.toggleAttribute("moving", moving);
+		}
 	}
 
 	/**

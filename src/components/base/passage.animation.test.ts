@@ -4,6 +4,7 @@ import { BASE, FACE_TILT } from "./base.const";
 import type { Ray } from "./ground.types";
 import {
 	AFAR,
+	doorPane,
 	faceHit,
 	PASSAGE_SECONDS,
 	passagePose,
@@ -139,5 +140,28 @@ describe("faceHit", () => {
 		expect(faceHit({ from: [0, 2, 0.01], to: [0, -1, 0] }, 0)).toBe(-1);
 		expect(faceHit({ from: [0, 0, 2], to: [0, 0, 1] }, 0)).toBeNull();
 		expect(faceHit({ from: [2, 0, 2], to: [0, 0, -1] }, 0)).toBeNull();
+	});
+});
+
+describe("doorPane", () => {
+	const lens = { yaw: 0, pitch: 0, dist: 2.2, rise: 0, lift: 0.5, fit: 1 };
+
+	test("boxes a small part of the screen for the face ahead", () => {
+		const pane = doorPane(0, lens, 1);
+		expect(pane?.w).toBeLessThan(0.4);
+		expect(pane?.h).toBeLessThan(0.5);
+		expect(pane?.w).toBeGreaterThan(0.05);
+	});
+
+	test("narrows on a wider screen", () => {
+		const square = doorPane(0, lens, 1);
+		const wide = doorPane(0, lens, 2);
+		expect(wide?.w).toBeCloseTo((square?.w ?? 0) / 2, 6);
+	});
+
+	test("gives up when the eye is at the door", () => {
+		expect(
+			doorPane(0, { ...lens, yaw: -FACE_TILT, dist: BASE.half }, 1),
+		).toBeUndefined();
 	});
 });

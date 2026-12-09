@@ -23,7 +23,7 @@ import {
 } from "./base.schedule.animation";
 import type { Light, Triple } from "./base.types";
 import { createGround } from "./ground.animation";
-import { spaceView } from "./passage.animation";
+import { doorPane, spaceView } from "./passage.animation";
 import { lightRig, SPREAD } from "./rig.animation";
 import { BLIT_FS, MOTE_FS, MOTE_VS, ROOM_FS } from "./room.const";
 import { smokeNoise } from "./smoke.animation";
@@ -251,18 +251,28 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 					report(`face${cold}` as BootStep);
 				}
 			} else if (worlds) {
+				const seen = inside ? [] : facesSeen(pose.yaw, pitch, pose.dist);
+				// A space in sight is drawn only about its door, until the eye sets
+				// out through it.
+				const paneOf = (face: number) =>
+					seen.includes(face) && !(face === pose.face && enter > 0)
+						? doorPane(face, lens, aspect)
+						: undefined;
 				const drawings = drawingsFor({
 					front: pose.face,
-					seen: inside ? [] : facesSeen(pose.yaw, pitch, pose.dist),
+					seen,
 					moving,
 					count,
-					empty: (face) => !worlds?.texture(face),
+					empty: (face) =>
+						!worlds?.texture(face) ||
+						(seen.includes(face) && !worlds.holds(face, paneOf(face))),
 				});
 				for (const { face, pace, led } of drawings) {
 					worlds.draw(face, dt * pace, {
 						...input,
 						active: led && input.active,
 						view: viewOf(face),
+						pane: paneOf(face),
 					});
 				}
 			}
@@ -283,6 +293,16 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 				return;
 			}
 			turning.look({ ...lens, rise });
+			const heading = {
+				time,
+				dt,
+				sight: { yaw: pose.yaw, pitch, dist: pose.dist, rise },
+				fit: frame,
+				lift,
+				open: !veiled && enter === 0,
+			};
+			// Behind the loading screen, and drawn over by the room just after.
+			if (trace === "last") title.prepare(heading);
 			ground.step(
 				time,
 				dt,
@@ -380,14 +400,7 @@ function createBaseScene({ gl, canvas, root }: SceneContext): Scene {
 			}
 			gl.disable(gl.BLEND);
 			gl.bindVertexArray(null);
-			title.draw({
-				time,
-				dt,
-				sight: { yaw: pose.yaw, pitch, dist: pose.dist, rise },
-				fit: frame,
-				lift,
-				open: !veiled && enter === 0,
-			});
+			title.draw(heading);
 			if (count === 1) report("cube");
 		},
 		destroy() {

@@ -157,3 +157,38 @@ Module "src/shared/const/space.const.ts" is not accepted by src/components/face-
 [ 3654181ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-00000000bf777a35.js:21
 [ 3654488ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-00000000eb922549.js:21
 [ 3654833ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-00000000eb922549.js:17070
+[ 4279722ms] [ERROR] Error: Failed to load bundled module 'src/main.ts'. This is not a dynamic import, and therefore is a bug in Bun's bundler.
+    at UZ (http://localhost:3100/_bun/client/index-000000000c63a39f.js:24:1260)
+    at m (http://localhost:3100/_bun/client/index-000000000c63a39f.js:21:8432)
+    at nZ (http://localhost:3100/_bun/client/index-000000000c63a39f.js:21:9363)
+    at m (http://localhost:3100/_bun/client/index-000000000c63a39f.js:21:8850)
+    at W1 (http://localhost:3100/_bun/client/index-000000000c63a39f.js:24:383)
+    at globalThis.<computed> (http://localhost:3100/_bun/client/index-000000000c63a39f.js:24:3745)
+    at blob:http://localhost:3100/2b4aeb07-88eb-4951-a801-42c9b6693b66:1:28 @ http://localhost:3100/_bun/client/index-000000000c63a39f.js:24
+[ 4279742ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/?look=sails:1
+[ 4279822ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/favicon.ico:1
+[ 4279826ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/?look=sails:18
+[ 4279920ms] [WARNING] [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
+
+Module "index.html" is a root module that does not self-accept. @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:24
+[ 4280080ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[ 4280412ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:17070
+[ 4441938ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[ 4442964ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[ 4443265ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[ 4443543ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:17070
+[ 6900819ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[ 6901840ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[18705132ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000090f38bc1.js:21
+[18705276ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[18705543ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:17070
+[20593744ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[20594776ms] [INFO] [Bun] Reconnected @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[20595102ms] [INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[20595277ms] [WARNING] THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum". @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:17070
+[22520032ms] [WARNING] [Bun] Hot-module-reloading socket disconnected, reconnecting... @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[22521037ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[55591175ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/asset/1c70316db1562da5.png:1
+[59783696ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[59786199ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21
+[59788813ms] [ERROR] WebSocket connection to 'ws://localhost:3100/_bun/hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3100/_bun/client/index-0000000052acd69d.js:21

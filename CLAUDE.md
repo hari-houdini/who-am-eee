@@ -533,6 +533,11 @@ Playwright (`playwright-core`, driving the installed Chrome) is used only for
   serves it (`bun run serve:prod` starts the same server). They are skipped unless `E2E` is set, so `bun test` stays quick.
   They need a local Chrome and a real graphics chip, and do not run in CI.
 - All tests (builds first): `bun run test:e2e`
+- Frame rates across browsers (builds first): `bun run test:browsers`. It runs
+  Chrome, and also Firefox (when yours is closed), Safari (once "Allow Remote
+  Automation" is on) and Mobile Safari (when a simulator is booted).
+  `ONLY=ios,chrome` picks some. The targets are `browserslist` in `package.json`.
+- A real phone: `bun run measure`, then open the printed addresses on it.
 - A single file: `E2E=1 bun test ./e2e/smoke.test.ts`
 - A single test: `E2E=1 bun test ./e2e/smoke.test.ts -t "opens Journey"`
 - If you are unsure whether a locator or a flow works, write a

@@ -42,4 +42,10 @@ const BUDGETS = [
 	},
 ] as const;
 
-export { BUDGETS, LOCATORS, SECTIONS };
+/**
+ * The slowest the cards and cube may run in any browser, in milliseconds a
+ * frame: never under 30 a second typically, and rarely under 14.
+ */
+const FRAME_LIMITS = { median: 34, p95: 70 } as const;
+
+export { BUDGETS, FRAME_LIMITS, LOCATORS, SECTIONS };
