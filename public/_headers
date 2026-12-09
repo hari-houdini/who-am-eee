@@ -6,11 +6,13 @@
 #   font-src needs data: because the build inlines Passero One into the CSS.
 #   script-src and connect-src let in Cloudflare Web Analytics, whose beacon
 #   Cloudflare adds to the page on its way out.
+#   connect-src also lets in the site's own Counterscale Worker
+#   (src/shared/const/counterscale.const.ts), which counts sections as pages.
 # Cloudflare's JavaScript Detections script is refused on purpose. It is written
 # into the page and changes every visit, so only 'unsafe-inline' in script-src
 # would let it run, and that would let any injected script run.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://counterscale.hari-houdini.workers.dev; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   X-XSS-Protection: 1; mode=block

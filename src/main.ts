@@ -10,6 +10,7 @@ import {
 	BOOT_SKIP_EVENT,
 	BOOT_STEP_EVENT,
 } from "./shared/const/boot.const";
+import { COUNTERSCALE } from "./shared/const/counterscale.const";
 import {
 	PASSAGE_RETURN_EVENT,
 	PASSAGE_SPACES,
@@ -20,6 +21,7 @@ import { REDRAW_EVENT } from "./shared/const/stage.const";
 import type { BootStep } from "./shared/types/boot.types";
 import type { WorldsFactory } from "./shared/types/passage.types";
 import type { SpaceId } from "./shared/types/space.types";
+import { fetchNet, startCounterscale } from "./shared/utils/counterscale.utils";
 import { eventForLink, measure } from "./shared/utils/measure.utils";
 import { parseSpaceHash } from "./shared/utils/space.utils";
 
@@ -149,6 +151,17 @@ addEventListener("click", (e) => {
 window.addEventListener("keydown", (e) => {
 	if (e.key === "Escape" && within) leave();
 });
+// Before the first welcome, so a link straight to a section counts it too.
+const counted = startCounterscale(
+	COUNTERSCALE,
+	{
+		hostname: location.hostname,
+		search: location.search,
+		referrer: document.referrer,
+	},
+	fetchNet,
+);
+if (counted) measure.add(counted);
 if (linked) welcome(linked);
 
 /**
