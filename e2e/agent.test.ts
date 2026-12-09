@@ -35,7 +35,7 @@ describe.skipIf(!Bun.env.E2E)("what an agent is served", () => {
 	test("sends the security headers and keeps hashed files for good", async () => {
 		const page = await fetch(site.url);
 		expect(page.headers.get("content-security-policy")).toContain(
-			"script-src 'self' https://static.cloudflareinsights.com;",
+			"script-src 'self' https://static.cloudflareinsights.com ",
 		);
 		expect(page.headers.get("x-content-type-options")).toBe("nosniff");
 		const chunk = (await page.text()).match(/\.\/(chunks\/[^"]+\.js)/)?.[1];

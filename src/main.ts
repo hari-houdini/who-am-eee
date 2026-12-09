@@ -10,6 +10,7 @@ import {
 	BOOT_SKIP_EVENT,
 	BOOT_STEP_EVENT,
 } from "./shared/const/boot.const";
+import { CLARITY } from "./shared/const/clarity.const";
 import { COUNTERSCALE } from "./shared/const/counterscale.const";
 import {
 	PASSAGE_RETURN_EVENT,
@@ -21,6 +22,8 @@ import { REDRAW_EVENT } from "./shared/const/stage.const";
 import type { BootStep } from "./shared/types/boot.types";
 import type { WorldsFactory } from "./shared/types/passage.types";
 import type { SpaceId } from "./shared/types/space.types";
+import type { ClarityQueue } from "./shared/utils/clarity.utils";
+import { loadScript, startClarity } from "./shared/utils/clarity.utils";
 import { fetchNet, startCounterscale } from "./shared/utils/counterscale.utils";
 import { eventForLink, measure } from "./shared/utils/measure.utils";
 import { parseSpaceHash } from "./shared/utils/space.utils";
@@ -162,6 +165,24 @@ const counted = startCounterscale(
 	fetchNet,
 );
 if (counted) measure.add(counted);
+// Clarity's tag waits until the cube is up, so it never slows the first frames;
+// what happens before then waits in its queue.
+const recorded = startClarity(CLARITY, {
+	hostname: location.hostname,
+	scope: window as { clarity?: ClarityQueue },
+	load: (src) => {
+		let loaded = false;
+		const go = (): void => {
+			if (loaded) return;
+			loaded = true;
+			loadScript(src);
+		};
+		addEventListener(BOOT_DONE_EVENT, go, { once: true });
+		// A boot that never finishes must not keep Clarity out.
+		setTimeout(go, 10_000);
+	},
+});
+if (recorded) measure.add(recorded);
 if (linked) welcome(linked);
 
 /**
