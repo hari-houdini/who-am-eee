@@ -1,15 +1,15 @@
-/* The mute button stands low in the right corner. */
+/*
+ * The mute button stands high in the left corner. Mirrored, to keep its mark at
+ * the outer edge.
+ */
 .control--sound {
-	top: var(--sound-top, auto);
-	right: var(--sound-right, var(--gutter));
-	bottom: var(--sound-bottom, var(--control-foot));
-	left: var(--sound-left, auto);
-	/* In a left corner it is mirrored, to keep the mark at the outer edge. */
-	flex-direction: var(--sound-order, row);
+	top: 0.75rem;
+	left: var(--gutter);
+	flex-direction: row-reverse;
 }
 
 .control--sound .control__label {
 	/* Wide enough for either word, so the mark never shifts. */
 	min-width: 7em;
-	text-align: var(--sound-align, right);
+	text-align: left;
 }

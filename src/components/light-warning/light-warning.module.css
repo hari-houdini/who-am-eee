@@ -1,0 +1,285 @@
+/*
+ * The light warning. It waits under the loading screen in the same dark, so
+ * when that lifts nothing seems to change; then Umbra, a sphere of black
+ * velvet with its corona, grows out of the loading screen's last dot, the words
+ * come up in its dark (under it on a narrow screen), and the whole gives way to
+ * the cube. Afterwards a note stays on the controls' line.
+ *
+ * Nothing here pulses or blinks: each change is one slow ease.
+ */
+
+.warning {
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+	--fall: cubic-bezier(0.4, 0, 0.2, 1);
+	/* Where the words stand below the sphere's centre, when under it. */
+	--below: 37vmin;
+	/* How far the sphere stands above centre; NARROW_LIFT in the constants. */
+	--lift: 0vmin;
+	position: fixed;
+	z-index: 9;
+	inset: 0;
+	font-family: var(--font-system);
+	color: var(--bone);
+}
+
+@media (max-width: 40rem), (max-aspect-ratio: 4 / 5) {
+	.warning {
+		--lift: 20vmin;
+	}
+}
+
+.warning--away {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.warning__dark,
+.warning__scene {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.warning__dark {
+	background: var(--ink);
+	transition: opacity 1.3s var(--fall) 0.55s;
+}
+
+.warning__scene {
+	display: block;
+	opacity: 0;
+	transition: opacity 1.6s var(--ease);
+}
+
+.warning--entering .warning__scene,
+.warning--shown .warning__scene {
+	opacity: 1;
+}
+
+.warning--lifting .warning__dark {
+	opacity: 0;
+}
+
+/* Gone, it is clear, so that asked for again it rises from nothing. */
+.warning--away .warning__dark {
+	opacity: 0;
+}
+
+/* Asked for again over the cube, the dark comes without waiting. */
+.warning--again .warning__dark {
+	transition-duration: 0.7s;
+	transition-delay: 0s;
+}
+
+.warning--again.warning--lifting .warning__dark {
+	transition-delay: 0.3s;
+}
+
+.warning--lifting .warning__scene {
+	opacity: 0;
+	transition: opacity 1.2s var(--fall) 0.5s;
+}
+
+.warning__panel {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* The words sit in the dark of the sphere. */
+.warning__copy {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(24rem, 54vmin);
+	transform: translate(-50%, -50%);
+	text-align: center;
+	text-wrap: balance;
+	pointer-events: auto;
+}
+
+/*
+ * A soft pool of dark under the words, so they hold over the corona when they
+ * stand below the sphere; within it, the sphere is dark enough.
+ */
+.warning__copy::before {
+	display: none;
+	position: absolute;
+	z-index: -1;
+	inset: -2.5rem -3rem;
+	content: "";
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--veil) / 0.72),
+		rgb(var(--veil) / 0.4) 60%,
+		transparent
+	);
+}
+
+.warning__title,
+.warning__body {
+	margin: 0;
+	opacity: 0;
+	filter: blur(8px);
+	transform: translateY(0.75rem);
+	transition:
+		opacity 1.2s var(--ease),
+		filter 1.4s var(--ease),
+		transform 1.4s var(--ease);
+}
+
+.warning__title {
+	font-size: clamp(1.55rem, 1rem + 2.1vw, 2.5rem);
+	font-weight: 300;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	color: var(--loud);
+}
+
+.warning__body {
+	max-width: 44ch;
+	margin: 1rem auto 0;
+	font-size: clamp(0.92rem, 0.86rem + 0.25vw, 1.02rem);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--bone-dim);
+	transition-delay: 0.18s;
+}
+
+.warning--shown .warning__title,
+.warning--shown .warning__body {
+	opacity: 1;
+	filter: blur(0);
+	transform: none;
+}
+
+.warning--lifting .warning__title,
+.warning--lifting .warning__body {
+	opacity: 0;
+	filter: blur(6px);
+	transform: translateY(-0.4rem);
+	transition:
+		opacity 0.7s var(--fall),
+		filter 0.7s var(--fall),
+		transform 0.9s var(--fall);
+}
+
+/* Continue: alone on the controls' line, so centred on it. */
+.warning__go {
+	bottom: var(--control-foot);
+	left: 50%;
+	padding-inline: 1rem;
+	opacity: 0;
+	transform: translateX(-50%);
+	transition: opacity 1s var(--ease) 0.5s;
+	pointer-events: auto;
+}
+
+.warning--shown .warning__go {
+	opacity: 1;
+}
+
+.warning--lifting .warning__go {
+	opacity: 0;
+	transition: opacity 0.5s var(--fall);
+}
+
+/* The time left before the cube, as a hairline that shortens. */
+.warning__time {
+	position: relative;
+	width: 3.5rem;
+	height: 1px;
+	background: rgb(var(--void-line) / 0.18);
+}
+
+.warning__left {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, var(--loud), rgb(var(--boot-cyan)));
+	box-shadow: 0 0 6px rgb(var(--boot-cyan) / 0.6);
+	transform-origin: left;
+}
+
+/* Asked for again, it waits to be dismissed: no time runs out. */
+.warning--kept .warning__time {
+	display: none;
+}
+
+/* Too narrow for words within the sphere: they go below it instead. */
+@media (max-width: 40rem), (max-aspect-ratio: 4 / 5) {
+	.warning__copy {
+		top: calc(50% + var(--below) - var(--lift));
+		width: min(32rem, 100% - 2 * var(--gutter));
+		transform: translateX(-50%);
+	}
+
+	.warning__copy::before {
+		display: block;
+	}
+}
+
+/* ---- The note, on the controls' line between the faces and the sound. ---- */
+
+/*
+ * Low in the right corner, on every page, across from the ring. Its padding
+ * sets the mark as far in as Home's above it.
+ */
+.note {
+	right: calc(var(--gutter) - 1rem);
+	bottom: var(--control-foot);
+	white-space: nowrap;
+	padding-inline: 1rem;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(0.5rem);
+	transition:
+		opacity 1.4s var(--ease, ease),
+		transform 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+		visibility 0s 1.4s;
+}
+
+.note--shown {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition:
+		opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+		transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+		visibility 0s;
+}
+
+@media (max-width: 48rem) {
+	.note {
+		min-height: 2rem;
+		font-size: 0.6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.warning__title,
+	.warning__body,
+	.warning--shown .warning__title,
+	.warning--shown .warning__body,
+	.warning--lifting .warning__title,
+	.warning--lifting .warning__body {
+		filter: none;
+		transform: none;
+		transition: opacity 0.5s linear;
+	}
+
+	.warning .warning__scene,
+	.warning .warning__dark,
+	.warning--lifting .warning__scene,
+	.warning .warning__go {
+		transition: opacity 0.5s linear;
+	}
+
+	.note,
+	.note--shown {
+		transform: none;
+		transition:
+			opacity 0.5s linear,
+			visibility 0s;
+	}
+}

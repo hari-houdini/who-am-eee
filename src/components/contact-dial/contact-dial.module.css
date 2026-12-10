@@ -5,7 +5,8 @@
  * fades for itself.
  */
 :host {
-	--dial: min(32rem, 92vw, 54vh);
+	/* Sized to the room the controls leave, not the whole screen. */
+	--dial: min(32rem, var(--room-w, 100vw) * 0.92, var(--room-h, 100vh) * 0.6);
 	display: block;
 	width: 100%;
 }
@@ -236,6 +237,12 @@
 	}
 
 	:host {
-		--dial: min(32rem, 92vw, 48vh);
+		--dial: min(
+			32rem,
+			var(--room-w, 100vw) *
+			0.92,
+			var(--room-h, 100vh) *
+			0.62
+		);
 	}
 }

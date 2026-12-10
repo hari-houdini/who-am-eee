@@ -172,8 +172,6 @@ class FaceNav extends HTMLElement {
 			},
 			{ signal },
 		);
-		// The name's size changes with the screen's.
-		window.addEventListener("resize", () => this.#measure(), { signal });
 		window
 			.matchMedia("(prefers-reduced-motion: reduce)")
 			.addEventListener("change", () => this.#animate(), { signal });
@@ -242,22 +240,7 @@ class FaceNav extends HTMLElement {
 			entry.item.style.setProperty("--home", `${home}deg`);
 		}
 		this.#reveal();
-		this.#measure();
 		this.#animate();
-	}
-
-	/**
-	 * Tells the stylesheet how wide the shown face's name is, so that a shut ring
-	 * can be centred by picture and name together.
-	 */
-	#measure(): void {
-		const name =
-			this.#entries[this.#face]?.button.querySelector<HTMLElement>(
-				".faces__name",
-			);
-		this.shadowRoot
-			?.querySelector<HTMLElement>(".faces")
-			?.style.setProperty("--name", `${name?.offsetWidth ?? 0}px`);
 	}
 
 	/**

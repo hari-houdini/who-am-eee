@@ -7,7 +7,8 @@
 	z-index: 2;
 	display: flex;
 	align-items: center;
-	gap: 0.7rem;
+	/* A layout short of room keeps the marks and drops the words to their names. */
+	gap: calc(0.7rem * var(--control-words, 1));
 	min-height: 2.75rem;
 	padding: 0.25rem;
 	border: 0;
@@ -39,7 +40,13 @@
 	outline-offset: 4px;
 }
 
+/*
+ * Dropped by shrinking to nothing, never hidden, so the button keeps its name for
+ * whatever reads it aloud.
+ */
 .control__label {
+	font-size: calc(1em * var(--control-words, 1));
+	letter-spacing: 0.22em;
 	text-align: right;
 	transition: color 0.3s ease;
 }

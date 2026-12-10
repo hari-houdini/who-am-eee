@@ -32,6 +32,19 @@
 		--gutter: clamp(1.25rem, 4vw, 3.5rem);
 		/* How high the lowest controls stand; they share one centre line. */
 		--control-foot: max(1rem, env(safe-area-inset-bottom));
+		/*
+		 * The bands the controls keep at the head and the foot, and the room they
+		 * leave between them. A space keeps to the room, so nothing it holds
+		 * passes under a control.
+		 */
+		--band-top: 4rem;
+		--band-foot: calc(var(--control-foot) + 3.75rem);
+		--room-top: var(--band-top);
+		--room-right: 0px;
+		--room-bottom: var(--band-foot);
+		--room-left: 0px;
+		--room-h: calc(100vh - var(--room-top) - var(--room-bottom));
+		--room-w: calc(100vw - var(--room-left) - var(--room-right));
 		--fab: clamp(5.5rem, 14vmin, 7.5rem);
 		--veil: 8 5 15;
 		/* The loading screen: system type, and light borrowed from the spaces. */
@@ -150,6 +163,16 @@
 		:root[data-boot="leaving"] .stage--base {
 			transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.25s;
 		}
+
+		/* The light warning stands between the two: the cube waits behind it. */
+		:root[data-warning="on"] .stage--base {
+			transform: scale(1.08);
+			transition: none;
+		}
+
+		:root[data-warning="lifting"] .stage--base {
+			transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+		}
 	}
 
 	.stage {
@@ -246,15 +269,29 @@
 		gap: 1.25rem;
 	}
 
-	/* On a narrow screen the navigation fills the foot, so the sound goes up. */
-	@media (max-width: 48rem) {
-		sound-scape {
-			--sound-top: 0.75rem;
-			--sound-right: auto;
-			--sound-bottom: auto;
-			--sound-left: var(--gutter);
-			--sound-order: row-reverse;
-			--sound-align: left;
+	/*
+	 * The controls stand one to a corner, on every page: Mute high on the left,
+	 * Home high on the right, the ring of faces low on the left, the light
+	 * warning's note low on the right. A space keeps to the room between the
+	 * bands they hold (set in the base layer). On a small phone the controls wear
+	 * their marks alone, so that the ring's name and the note's word never meet.
+	 */
+	@media (max-width: 30rem) {
+		:root {
+			--control-words: 0;
+		}
+	}
+
+	/*
+	 * A phone on its side has no height to spare, so a space takes the full
+	 * height between the corners instead, and keeps clear of the sides.
+	 */
+	@media (max-height: 30rem) and (min-aspect-ratio: 3 / 2) {
+		:root {
+			--room-top: 0.75rem;
+			--room-bottom: 0.75rem;
+			--room-left: calc(var(--gutter) + 10rem);
+			--room-right: calc(var(--gutter) + 10rem);
 		}
 	}
 
