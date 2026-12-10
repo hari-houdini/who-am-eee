@@ -83,4 +83,13 @@ describe("the security policy", () => {
 		expect(sources("connect-src")).toContain("https://*.clarity.ms");
 		expect(sources("script-src")).not.toContain("'unsafe-inline'");
 	});
+
+	test("does not use require-corp, which refuses Clarity's tag", async () => {
+		const headers = await Bun.file(
+			new URL("../../../public/_headers", import.meta.url),
+		).text();
+		// www.clarity.ms/tag/* sends no Cross-Origin-Resource-Policy header.
+		expect(headers).toContain("Cross-Origin-Embedder-Policy: credentialless");
+		expect(headers).not.toContain("Cross-Origin-Embedder-Policy: require-corp");
+	});
 });

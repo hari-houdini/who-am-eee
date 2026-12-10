@@ -12,6 +12,11 @@
 #   (src/shared/const/clarity.const.ts): its tag and script come from
 #   www.clarity.ms and scripts.clarity.ms, and it reports to *.clarity.ms and
 #   c.bing.com. The page adds the tag itself, so no inline script is needed.
+#   Cross-Origin-Embedder-Policy is credentialless, not require-corp. Clarity's
+#   tag (www.clarity.ms/tag/*) is sent with no Cross-Origin-Resource-Policy
+#   header, so require-corp refuses it in every browser. credentialless lets
+#   such a script load but strips cookies from the request, and the page stays
+#   cross-origin isolated where the browser supports it.
 # Cloudflare's JavaScript Detections script is refused on purpose. It is written
 # into the page and changes every visit, so only 'unsafe-inline' in script-src
 # would let it run, and that would let any injected script run.
@@ -24,7 +29,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Embedder-Policy: credentialless
   Cross-Origin-Resource-Policy: same-site
 
 # The name of everything here changes with its contents.
