@@ -188,7 +188,7 @@ function renderHead(): string {
 		`\t\t<meta property="og:image:width" content="1200">`,
 		`\t\t<meta property="og:image:height" content="630">`,
 		`\t\t<meta property="og:image:type" content="image/webp">`,
-		`\t\t<meta property="og:image:alt" content="${escapeAttr(`${OWNER.alias}: the cube whose four faces open the portfolio of ${OWNER.name}`)}">`,
+		`\t\t<meta property="og:image:alt" content="${escapeAttr(`${OWNER.alias}, ${OWNER.role}: threads of light run across black velvet to a far-off cube with one lit door`)}">`,
 		`\t\t<meta property="og:site_name" content="${escapeAttr(OWNER.alias)}">`,
 		`\t\t<meta name="twitter:card" content="summary_large_image">`,
 		`\t\t<meta name="twitter:title" content="${title}">`,
