@@ -1,5 +1,6 @@
 import {
 	BOOT_DONE_EVENT,
+	BOOT_LEAVE_EVENT,
 	BOOT_SKIP_EVENT,
 	BOOT_STEP_EVENT,
 	BOOT_STEPS,
@@ -110,7 +111,7 @@ class BootVeil extends HTMLElement {
 			(e) => this.#take((e as CustomEvent<BootStep>).detail),
 			{ signal },
 		);
-		addEventListener(BOOT_SKIP_EVENT, () => this.#leave(), { signal });
+		addEventListener(BOOT_SKIP_EVENT, () => this.#leave(true), { signal });
 		this.#wait(() => this.#leave(), PATIENCE_MS);
 		this.#sweep(
 			sample(CREEP_SECONDS, (t) => creep(t).at),
@@ -206,10 +207,15 @@ class BootVeil extends HTMLElement {
 		this.#wait(() => this.#leave(), last.seconds * 1000);
 	}
 
-	/** Lifts the screen, then removes it. */
-	#leave(): void {
+	/**
+	 * Lifts the screen, then removes it.
+	 *
+	 * @param skipped - Whether it lifts because there is nothing to wait for.
+	 */
+	#leave(skipped = false): void {
 		if (this.#leaving) return;
 		this.#leaving = true;
+		dispatchEvent(new CustomEvent(BOOT_LEAVE_EVENT, { detail: { skipped } }));
 		document.documentElement.dataset.boot = "leaving";
 		this.shadowRoot?.querySelector(".boot")?.classList.add("boot--leaving");
 		const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,5 +1,7 @@
 // First, so it is listening before anything reports.
 import "./components/boot-veil/boot-veil.element";
+// Straight after, to be waiting under the loading screen when it lifts.
+import "./components/light-warning/light-warning.element";
 // Before the cube, to hear which face it first shows.
 import "./components/face-nav/face-nav.element";
 import "./components/base/base.element";

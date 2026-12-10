@@ -1,0 +1,35 @@
+<div class="warning">
+	<div class="warning__dark"></div>
+	<canvas class="warning__scene" aria-hidden="true"></canvas>
+	<div
+		class="warning__panel"
+		role="alertdialog"
+		aria-modal="true"
+		aria-labelledby="warning-title"
+		aria-describedby="warning-body"
+	>
+		<div class="warning__copy">
+			<h2 class="warning__title" id="warning-title">Flashing lights ahead</h2>
+			<p class="warning__body" id="warning-body">
+				Journey and Projects fly through bright, fast light that strobes as it
+				passes. If light affects you, take care going in, or give those two a
+				miss.
+			</p>
+		</div>
+		<button class="control warning__go" type="button">
+			<span class="control__label">Continue</span>
+			<span class="warning__time" aria-hidden="true">
+				<span class="warning__left"></span>
+			</span>
+		</button>
+	</div>
+</div>
+<button
+	class="control note"
+	type="button"
+	part="note"
+	aria-label="Flashing lights: read the warning again"
+>
+	<span class="control__label">Flashing lights</span>
+	<canvas class="control__mark" aria-hidden="true"></canvas>
+</button>

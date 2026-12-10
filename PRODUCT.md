@@ -127,6 +127,13 @@ Bun runtime, no framework.
   hair-thin light that knots and opens as it climbs. Nothing dark is laid behind,
   only a fine shadow that follows the shape. The other clouds and helices were
   discarded.
+  A light warning follows the loading screen, because friends found Journey
+  and Projects too flashy (`<light-warning>`). The chosen design is Umbra: a
+  sphere of black velvet grows out of the loader's last dot, holding a light
+  back so only its corona escapes, with the warning in its dark; it then fades
+  to the cube. A "Flashing lights" note stays centred on the cube's controls'
+  line and brings the warning back. Nothing in it flashes. The other four
+  designs (Lens, Gauze, Iris, Pane) were discarded.
 
 ## Brand Commitments
 

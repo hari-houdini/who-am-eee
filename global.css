@@ -150,6 +150,16 @@
 		:root[data-boot="leaving"] .stage--base {
 			transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.25s;
 		}
+
+		/* The light warning stands between the two: the cube waits behind it. */
+		:root[data-warning="on"] .stage--base {
+			transform: scale(1.08);
+			transition: none;
+		}
+
+		:root[data-warning="lifting"] .stage--base {
+			transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+		}
 	}
 
 	.stage {
@@ -244,6 +254,27 @@
 		display: flex;
 		align-items: center;
 		gap: 1.25rem;
+	}
+
+	/* The light warning's note belongs to the cube; inside a space it goes. */
+	.space-page light-warning::part(note) {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	/*
+	 * On a narrow screen the navigation has the controls' line to itself, so the
+	 * note takes the very foot and the line rises to make room for it.
+	 */
+	@media (max-width: 48rem) {
+		:root:not(.space-page) {
+			--control-foot: calc(max(1rem, env(safe-area-inset-bottom)) + 2.5rem);
+		}
+
+		light-warning {
+			--note-foot: max(0.25rem, env(safe-area-inset-bottom));
+		}
 	}
 
 	/* On a narrow screen the navigation fills the foot, so the sound goes up. */

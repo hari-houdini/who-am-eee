@@ -188,3 +188,30 @@ Into the scene the owner chose Seam, then replaced its swinging doors: the line
 stands upright, shrinks to a tiny dot, and the dark fades to the cube. The other
 four ways in are removed. Aesthetic asked for: rich, very abstract, Apple-like;
 hence the system typeface here and nowhere else on the page.
+
+## Light warning
+
+Friends found Journey and Projects too flashy, so the owner asked for a warning
+for light-sensitive visitors: shown as the loading ends, fading to the cube, and
+kept at the foot of the cube afterwards. Aesthetic asked for: 3D, rich,
+graphics-intensive, hyper-realistic, very abstract. Of five (Lens, Umbra, Gauze,
+Iris, Pane) the owner chose Umbra and had the others removed.
+
+Umbra (`<light-warning>`): as the loading screen's line gathers into its dot, a
+sphere of black velvet grows out of that dot, holding a light back so that only
+its corona escapes, leaning slowly toward the pointer. "Flashing lights ahead"
+and its two sentences sit in the sphere's dark (under it, the sphere lifted, on
+a narrow or tall screen). Continue stands alone, centred on the controls' line,
+with a hairline that shortens as the words' time runs out (about 7 s, paused
+while the pointer is on the words). Continue, Escape or a press off the words
+carries on at once. The cube waits slightly forward behind it and settles as it
+lifts. It shows on every visit, a link straight into a space included, and is
+skipped only when the spaces cannot load.
+
+Afterwards a note, "Flashing lights" with a small crescent mark, stands centred
+on the cube's controls' line between the faces and Mute; on a narrow screen it
+takes the very foot and the line rises above it. Pressing it brings the warning
+back, to stay until dismissed. Inside a space it is hidden.
+
+Nothing in the warning may itself flash: every change is one slow ease, and no
+fine or regular pattern is drawn that could shimmer.
