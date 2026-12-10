@@ -200,7 +200,10 @@ class LightWarning extends HTMLElement {
 		window.addEventListener(
 			"keydown",
 			(e) => {
-				if (e.key === "Escape" && this.#state === "shown") {
+				if (
+					e.key === "Escape" &&
+					(this.#state === "shown" || this.#state === "entering")
+				) {
 					e.stopImmediatePropagation();
 					this.#lift();
 				}

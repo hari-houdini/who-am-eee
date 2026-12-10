@@ -4,7 +4,8 @@
  * laid behind them: each shape and word carries only a fine shadow of its own.
  */
 :host {
-	--ball: min(28rem, 43vw, 56vh);
+	/* Sized to the room the controls leave, not the whole screen. */
+	--ball: min(28rem, var(--room-w, 100vw) * 0.43, var(--room-h, 100vh) * 0.56);
 	display: block;
 	width: 100%;
 }
@@ -160,7 +161,13 @@
 /* Stacked on a narrow or upright screen. */
 @media (max-width: 48rem), (max-aspect-ratio: 4 / 5) {
 	:host {
-		--ball: min(88vw, 29vh);
+		--ball: min(
+			var(--room-w, 100vw) *
+			0.88,
+			29vh,
+			(var(--room-h, 100vh) - 6rem) *
+			0.5
+		);
 	}
 
 	.clouds {

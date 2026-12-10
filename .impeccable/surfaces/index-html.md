@@ -215,3 +215,13 @@ back, to stay until dismissed. Inside a space it is hidden.
 
 Nothing in the warning may itself flash: every change is one slow ease, and no
 fine or regular pattern is drawn that could shimmer.
+
+## Controls (Corners)
+
+Asked for: Mute, the light warning's note, the ring of faces and Home must never overlap a space's own controls (the Journey cards' counter sat under the ring on a 560×460 window), on every device and browser. Five layouts were drawn — Frame (as before), Dock (one foot line), Corners, Rails (down the sides when wide) and Tuck (marks only). The owner chose **Corners** and discarded the rest, and asked for the warning's note on every page, spaces included.
+
+- One control to a corner on every page: Mute high left, Home high right, the ring low left, the note low right.
+- The controls hold a band at the head and one at the foot (`--band-top`, `--band-foot` in global.css). A space keeps to the room between them (`--room-*`, `--room-h`, `--room-w`), which face-deck pads to and the cards, helices and dial size from, so nothing it holds passes under a control.
+- On a phone on its side (no more than 30rem tall, 3:2 or wider) the space takes the full height and keeps clear of the sides instead.
+- At 30rem wide and under, Mute, Home and the note show their marks only (`--control-words: 0`); the label shrinks to nothing rather than hiding, so each button keeps its name for screen readers.
+- Open, the ring lays a pool of dark under itself, so whatever of a space it rises over falls back behind it.

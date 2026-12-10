@@ -1,34 +1,65 @@
 /*
  * The four faces, each a picture and a name. Shut, only the face shown is there,
- * in a halo, on the same line as the other controls. Open, a ring of all four
- * rises from it, the others barely there until reached for. The face shown wears
- * its name beside it, like the other controls do.
- *
- * Shut, it stands at the gutter, across from the Mute button on their one line.
- * The ring needs room both sides, so it glides in as it opens.
+ * in a halo, low in the left corner. Open, a ring of all four rises from it, the
+ * others barely there until reached for. The face shown wears its name beside
+ * it, like the other controls do. The ring needs room both sides, so it glides
+ * in as it opens.
  */
 .faces {
 	--radius: 4rem;
 	--span: 12.5rem;
+	/*
+	 * Where the shown face's picture stands, shut: its halo's edge as far in
+	 * from the left as the Home mark's from the right, on the foot's line.
+	 */
+	--at-x: calc(var(--gutter) + 2.17rem);
+	--at-y: calc(var(--control-foot) + 1.375rem);
+	/* Open, the ring keeps clear of both edges, so it may glide in to fit. */
+	--left: clamp(
+		max(0.5rem, var(--gutter) - 1rem),
+		var(--at-x) -
+		var(--span) /
+		2,
+		100vw -
+		var(--span) -
+		0.5rem
+	);
 	position: fixed;
 	z-index: 2;
-	/* Puts the foot of the ring on the controls' centre line. */
-	bottom: calc(
-		var(--control-foot) +
-		1.375rem +
-		var(--radius) -
-		var(--span) /
-		2
-	);
-	left: calc(var(--gutter) + 0.5rem);
+	/* Puts the foot of the ring on the picture's line. */
+	bottom: calc(var(--at-y) + var(--radius) - var(--span) / 2);
+	left: var(--left);
 	/* Only what can be pressed takes the pointer. */
 	pointer-events: none;
 	transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The halo's edge as far in from the left as the Mute mark's from the right. */
+/*
+ * Open, the ring lays a pool of dark under itself, so that whatever of a space
+ * it rises over falls back behind it rather than tangling with its faces.
+ */
+.faces::before {
+	position: absolute;
+	inset: -2.5rem;
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		rgb(var(--veil) / 0.88) 58%,
+		transparent
+	);
+	content: "";
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.5s ease;
+}
+
+.faces--open::before {
+	opacity: 1;
+}
+
+/* Shut, the ring slides so that the picture stands where it was placed. */
 .faces--shut {
-	transform: translateX(calc(-1 * var(--radius) - 0.58rem));
+	transform: translateX(calc(var(--at-x) - var(--left) - var(--span) / 2));
 }
 
 .faces__list {
@@ -221,20 +252,6 @@
 	.faces__item {
 		font-size: 0.56rem;
 		letter-spacing: 0.12em;
-	}
-}
-
-/*
- * Where global.css lifts the Mute button to the top, the foot is the ring's
- * alone: it stands centred, shut by the picture and name together, as measured.
- */
-@media (max-width: 48rem) {
-	.faces {
-		left: calc(50% - var(--span) / 2);
-	}
-
-	.faces--shut {
-		transform: translateX(calc(-0.29rem - var(--name, 0px) / 2));
 	}
 }
 

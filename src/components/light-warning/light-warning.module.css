@@ -221,14 +221,18 @@
 
 /* ---- The note, on the controls' line between the faces and the sound. ---- */
 
+/*
+ * Low in the right corner, on every page, across from the ring. Its padding
+ * sets the mark as far in as Home's above it.
+ */
 .note {
-	bottom: var(--note-foot, var(--control-foot));
-	left: 50%;
+	right: calc(var(--gutter) - 1rem);
+	bottom: var(--control-foot);
 	white-space: nowrap;
 	padding-inline: 1rem;
 	opacity: 0;
 	visibility: hidden;
-	transform: translate(-50%, 0.5rem);
+	transform: translateY(0.5rem);
 	transition:
 		opacity 1.4s var(--ease, ease),
 		transform 1.6s cubic-bezier(0.16, 1, 0.3, 1),
@@ -238,7 +242,7 @@
 .note--shown {
 	opacity: 1;
 	visibility: visible;
-	transform: translate(-50%, 0);
+	transform: none;
 	transition:
 		opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
 		transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
@@ -273,7 +277,7 @@
 
 	.note,
 	.note--shown {
-		transform: translateX(-50%);
+		transform: none;
 		transition:
 			opacity 0.5s linear,
 			visibility 0s;
